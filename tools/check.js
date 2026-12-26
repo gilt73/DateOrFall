@@ -120,6 +120,14 @@ check('evening: content has no slash forms and no repeated text', fail => {
   }
 });
 
+check('evening: no text that is also in gamecontent.json', fail => {
+  const c = JSON.parse(read('evening.html').match(/<script type="application\/json" id="content">([\s\S]*?)<\/script>/)[1]);
+  const game = new Set([...items().map(i => norm(String(i.t))), ...content().this_or_that.flatMap(p => [p.opt1, p.opt2]).map(v => norm(String(v)))]);
+  // the text is the string itself, or the longest string in the entry
+  for (const [kind, list] of Object.entries(c)) for (const x of list)
+    for (const s of [x].flat()) if (typeof s === 'string' && s.length > 8 && game.has(norm(s))) fail(`${kind}: ${s}`);
+});
+
 check('version: the same everywhere', fail => {
   const html = read('index.html');
   const version = html.match(/<meta name="app-version" content="([^"]+)"/)?.[1];
