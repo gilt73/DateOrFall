@@ -3,8 +3,8 @@
     "short_name": "דייט או חובה",
     "start_url": "./index.html",
     "display": "standalone",
-    "background_color": "#050510",
-    "theme_color": "#050510",
+    "background_color": "#5c1024",
+    "theme_color": "#5c1024",
     "icons": [
         {
             "src": "./icon.png",
