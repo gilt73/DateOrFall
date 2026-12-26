@@ -11,7 +11,7 @@
       "id": 502,
       "type": "dare",
       "content": "תעשה את ההליכה הכי סקסית שלך עד הבר/מטבח וחזרה.",
-      "level": "all",
+      "level": "couple",
       "gender": "male"
     },
     {
@@ -20,6 +20,13 @@
       "content": "תני לי את המבט שאת עושה כשאת רוצה משהו בטירוף.",
       "level": "all",
       "gender": "female"
+    },
+    {
+      "id": 504,
+      "type": "truth",
+      "content": "כמה כסף הוצאת על הדייט הזה (כולל בגדים/הכנות) לפני שהגעת?",
+      "level": "date",
+      "gender": "unisex"
     },
     {
       "id": 505,
@@ -32,7 +39,7 @@
       "id": 506,
       "type": "truth",
       "content": "מה ה\"טייפ\" (Type) שלך בדרך כלל? האם אני עונה עליו?",
-      "level": "all",
+      "level": "date",
       "gender": "unisex"
     },
     {
@@ -43,51 +50,65 @@
       "gender": "male"
     },
     {
+      "id": 508,
+      "type": "truth",
+      "content": "אם היינו נכנסים להריון הערב (בטעות), איך היית מגיבה?",
+      "level": "couple",
+      "gender": "female"
+    },
+    {
       "id": 509,
       "type": "dare",
       "content": "תוריד חולצה ל-2 הדקות הקרובות.",
-      "level": "all",
+      "level": "spicy",
       "gender": "male"
     },
     {
       "id": 510,
       "type": "dare",
       "content": "תעשי לי מסאז' בקרקפת עד התור הבא.",
-      "level": "all",
+      "level": "couple",
       "gender": "female"
     },
     {
       "id": 511,
       "type": "truth",
       "content": "מה הפנטזיה המינית שאתה מתבייש לבקש ממני?",
-      "level": "hot",
+      "level": "spicy",
       "gender": "male"
     },
     {
       "id": 512,
       "type": "truth",
       "content": "מתי בפעם האחרונה הרגשת שאני לוקח\\ת אותך כמובן מאליו?",
-      "level": "wild",
+      "level": "couple",
       "gender": "unisex"
     },
     {
       "id": 513,
       "type": "dare",
       "content": "נשק\\י אותי כאילו אנחנו בסרט הוליוודי (עם הטיה לאחור).",
-      "level": "hot",
+      "level": "couple",
       "gender": "unisex"
     },
     {
       "id": 514,
       "type": "dare",
       "content": "תזמיני לנו פיצה/קינוח עכשיו, על חשבונך, בלי לשאול אותי מה בא לי.",
-      "level": "all",
+      "level": "couple",
       "gender": "female"
     },
     {
       "id": 515,
       "type": "truth",
       "content": "מה הדבר הכי מביך שקרה לך בזמן סקס?",
+      "level": "spicy",
+      "gender": "unisex"
+    },
+    {
+      "id": 516,
+      "type": "dare",
+      "content": "תעמוד על הכיסא ותכריז \"אני המלך/מלכה של הדייט הזה!\".",
       "level": "all",
       "gender": "unisex"
     },
@@ -95,70 +116,70 @@
       "id": 517,
       "type": "truth",
       "content": "האם אי פעם חיטטת לי בטלפון כשישנתי/התקלחתי?",
-      "level": "hot",
+      "level": "couple",
       "gender": "unisex"
     },
     {
       "id": 518,
       "type": "dare",
       "content": "תניח את היד על הירך שלי למשך כל הסיבוב הבא.",
-      "level": "hot",
+      "level": "spicy",
       "gender": "male"
     },
     {
       "id": 519,
       "type": "truth",
       "content": "מי מאיתנו לדעתך יזדקן טוב יותר?",
-      "level": "all",
+      "level": "couple",
       "gender": "unisex"
     },
     {
       "id": 520,
       "type": "dare",
       "content": "תעשי חיקוי של אמא שלי (בלי להעליב!).",
-      "level": "all",
+      "level": "couple",
       "gender": "female"
     },
     {
       "id": 521,
       "type": "truth",
       "content": "אם היית צריך\\ה לבחור: סקס כל יום או אוכל גורמה כל יום?",
-      "level": "all",
+      "level": "spicy",
       "gender": "unisex"
     },
     {
       "id": 522,
       "type": "dare",
       "content": "תן לי להריח לך את בית השחי (רק לרגע!).",
-      "level": "all",
+      "level": "couple",
       "gender": "male"
     },
     {
       "id": 523,
       "type": "truth",
       "content": "מה הדבר היחיד שתציל\\י מהבית אם תהיה שריפה (חוץ ממני ומהילדים)?",
-      "level": "all",
+      "level": "couple",
       "gender": "unisex"
     },
     {
       "id": 524,
       "type": "dare",
       "content": "תלחשי לי באוזן משהו גס מאוד.",
-      "level": "all",
+      "level": "spicy",
       "gender": "female"
     },
     {
       "id": 525,
       "type": "truth",
       "content": "מה הרושם הראשוני שהיה לך עלי, והתברר כטעות מוחלטת?",
-      "level": "all",
+      "level": "couple",
       "gender": "unisex"
     },
     {
       "id": 526,
       "type": "dare",
       "content": "תבקש מהמלצר \"מים בטעם של אהבה\".",
-      "level": "all",
+      "level": "date",
       "gender": "male"
     },
     {
@@ -172,21 +193,21 @@
       "id": 528,
       "type": "dare",
       "content": "תרקדי ריקוד בטן קצר (גם אם את לא יודעת).",
-      "level": "all",
+      "level": "couple",
       "gender": "female"
     },
     {
       "id": 529,
       "type": "truth",
       "content": "איזה הרגל שלי את\\ה שונא\\ת בסתר?",
-      "level": "all",
+      "level": "couple",
       "gender": "unisex"
     },
     {
       "id": 530,
       "type": "dare",
       "content": "תעשה לי \"שק קמח\" סביב הסלון.",
-      "level": "all",
+      "level": "couple",
       "gender": "male"
     }
   ],
@@ -230,7 +251,7 @@
       "id": 106,
       "type": "truth",
       "content": "מתי הבנת בפעם הראשונה ש\"וואלה, יש פה משהו בינינו\"?",
-      "level": "all",
+      "level": "couple",
       "gender": "unisex"
     },
     {
@@ -244,7 +265,7 @@
       "id": 108,
       "type": "truth",
       "content": "איזה הרגל שלי מעצבן אותך, אבל למדת לחיות איתו בשלום?",
-      "level": "all",
+      "level": "couple",
       "gender": "unisex"
     },
     {
@@ -258,42 +279,42 @@
       "id": 110,
       "type": "truth",
       "content": "אם היינו צריכים לבזבז 10,000 ש\"ח הערב רק על הנאה (בלי חשבונות/ילדים), מה היינו עושים?",
-      "level": "all",
+      "level": "couple",
       "gender": "unisex"
     },
     {
       "id": 111,
       "type": "truth",
       "content": "מה הדבר הכי סקסי שעשיתי בשנה האחרונה בלי שהתכוונתי?",
-      "level": "all",
+      "level": "couple",
       "gender": "unisex"
     },
     {
       "id": 112,
       "type": "truth",
       "content": "אם היינו נפגשים היום בפעם הראשונה (בגרסה הנוכחית שלנו), הייתי מתחיל\\ה איתך?",
-      "level": "all",
+      "level": "couple",
       "gender": "unisex"
     },
     {
       "id": 113,
       "type": "truth",
       "content": "מה הריב הכי מטופש שהיה לנו אי פעם? (בונוס על חיקויים).",
-      "level": "all",
+      "level": "couple",
       "gender": "unisex"
     },
     {
       "id": 114,
       "type": "truth",
       "content": "אם היית צריך\\ה להחליף את המשפחה שלי במשפחה של סדרת טלוויזיה, במי היית בוחר\\ת?",
-      "level": "all",
+      "level": "couple",
       "gender": "unisex"
     },
     {
       "id": 115,
       "type": "truth",
       "content": "מה הזיכרון המשותף שלנו שאת\\ה הכי רוצה לשמור לעת זקנה?",
-      "level": "all",
+      "level": "couple",
       "gender": "unisex"
     },
     {
@@ -307,70 +328,70 @@
       "id": 202,
       "type": "dare",
       "content": "תעשה\\י חיקוי של איך אני נראה\\ית כשאני כועס\\ת.",
-      "level": "all",
+      "level": "couple",
       "gender": "unisex"
     },
     {
       "id": 203,
       "type": "dare",
       "content": "תן\\י לי לראות את ה\"פתקים\" (Notes) בטלפון שלך.",
-      "level": "all",
+      "level": "couple",
       "gender": "unisex"
     },
     {
       "id": 204,
       "type": "dare",
       "content": "שים\\י שיר רומנטי בטלפון והזמן\\י אותי לסלואו צמוד באמצע הסלון/רחוב.",
-      "level": "all",
+      "level": "couple",
       "gender": "unisex"
     },
     {
       "id": 205,
       "type": "dare",
       "content": "מסאז' בכפות הרגליים. 3 דקות. בלי קיטורים.",
-      "level": "all",
+      "level": "couple",
       "gender": "unisex"
     },
     {
       "id": 206,
       "type": "dare",
       "content": "תתקשר\\י לאמא שלך וספר\\י לה כמה אני מדהים\\ה (בלי להסביר למה).",
-      "level": "all",
+      "level": "couple",
       "gender": "unisex"
     },
     {
       "id": 207,
       "type": "dare",
       "content": "תעצום\\י עיניים, אני נותן\\ת לך לטעום משהו מהמקרר. תנחש\\י מה זה.",
-      "level": "all",
+      "level": "couple",
       "gender": "unisex"
     },
     {
       "id": 208,
       "type": "dare",
       "content": "שחזר\\י את הנשיקה הראשונה שלנו. בדיוק כמו שהייתה (כולל המבוכה).",
-      "level": "all",
+      "level": "couple",
       "gender": "unisex"
     },
     {
       "id": 209,
       "type": "dare",
       "content": "תעשה\\י לי \"שק קמח\" לחדר השינה/למכונית.",
-      "level": "all",
+      "level": "spicy",
       "gender": "unisex"
     },
     {
       "id": 210,
       "type": "dare",
       "content": "תמצא\\י תמונה שלנו מלפני 3 שנים ותחקה\\י את הפוזה עכשיו.",
-      "level": "all",
+      "level": "couple",
       "gender": "unisex"
     },
     {
       "id": 211,
       "type": "dare",
       "content": "תכתוב\\י לי מכתב אהבה קצר (3 משפטים) על נייר טואלט ותקריא\\י אותו דרמטית.",
-      "level": "all",
+      "level": "couple",
       "gender": "unisex"
     },
     {
@@ -379,44 +400,192 @@
       "content": "תנסה\\י ללקק את המרפק שלך.",
       "level": "all",
       "gender": "unisex"
+    },
+    {
+      "id": 301,
+      "type": "truth",
+      "content": "מה הרגע שידעת שאת\\ה אוהב\\ת את [שם]?",
+      "level": "couple",
+      "gender": "unisex",
+      "personalized": true
+    },
+    {
+      "id": 302,
+      "type": "truth",
+      "content": "מה הדבר הכי מצחיק ש[שם] עשה\\ת שאף פעם לא תשכח\\י?",
+      "level": "couple",
+      "gender": "unisex",
+      "personalized": true
+    },
+    {
+      "id": 303,
+      "type": "truth",
+      "content": "אם [שם] היה\\ת דמות בסרט — מי הית\\ה השחקן\\ית שמגלמ\\ת אותו\\ה?",
+      "level": "all",
+      "gender": "unisex",
+      "personalized": true
+    },
+    {
+      "id": 304,
+      "type": "truth",
+      "content": "מה ה'שפה הסודית' שיש בינך לבין [שם] שאף אחד אחר לא מבין?",
+      "level": "couple",
+      "gender": "unisex",
+      "personalized": true
+    },
+    {
+      "id": 305,
+      "type": "truth",
+      "content": "ספר\\י ל[שם] על רגע אחד שבו הית\\ה גאה\\ה בו\\ה בסתר.",
+      "level": "couple",
+      "gender": "unisex",
+      "personalized": true
+    },
+    {
+      "id": 306,
+      "type": "dare",
+      "content": "תגיד\\י ל[שם] משפט אחד שמעולם לא העזת\\י להגיד בקול.",
+      "level": "all",
+      "gender": "unisex",
+      "personalized": true
+    },
+    {
+      "id": 307,
+      "type": "dare",
+      "content": "חקה\\י את [שם] בזמן שינה — כולל רעשים.",
+      "level": "couple",
+      "gender": "unisex",
+      "personalized": true
+    },
+    {
+      "id": 308,
+      "type": "dare",
+      "content": "שלח\\י ל[שם] הודעת קול עם מחמאה שאת\\ה מתבייש\\ת לומר פנים אל פנים.",
+      "level": "all",
+      "gender": "unisex",
+      "personalized": true
     }
   ],
   "this_or_that": [
     {
       "opt1": "סושי",
       "opt2": "פיצה",
-      "img1": "https://images.unsplash.com/photo-1579871494447-9811cf80d66c",
-      "img2": "https://images.unsplash.com/photo-1513104890138-7c749659a591"
+      "img1": "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=800",
+      "img2": "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=800"
     },
     {
       "opt1": "בטן גב",
       "opt2": "טיול בעיר",
-      "img1": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e",
-      "img2": "https://images.unsplash.com/photo-1449824913935-59a10b8d2000"
+      "img1": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800",
+      "img2": "https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=800"
     },
     {
       "opt1": "סרט בבית",
       "opt2": "מסיבה",
-      "img1": "https://images.unsplash.com/photo-1536440136628-849c177e76a1",
-      "img2": "https://images.unsplash.com/photo-1492684223066-81342ee5ff30"
+      "img1": "https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=800",
+      "img2": "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=800"
     },
     {
       "opt1": "מתוק",
       "opt2": "מלוח",
-      "img1": "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e",
-      "img2": "https://images.unsplash.com/photo-1518977676601-b53f82aba655"
+      "img1": "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=800",
+      "img2": "https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=800"
     },
     {
       "opt1": "ספונטני",
       "opt2": "מתוכנן",
-      "img1": "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800",
-      "img2": "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b"
+      "img1": "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=800",
+      "img2": "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=800"
     },
     {
       "opt1": "זריחה",
       "opt2": "שקיעה",
-      "img1": "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8",
-      "img2": "https://images.unsplash.com/photo-1472214103451-9374bd1c798e"
+      "img1": "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=800",
+      "img2": "https://images.unsplash.com/photo-1472214103451-9374bd1c798e?w=800"
+    },
+    {
+      "opt1": "קפה",
+      "opt2": "תה",
+      "img1": "https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=800",
+      "img2": "https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=800"
+    },
+    {
+      "opt1": "ים",
+      "opt2": "הרים",
+      "img1": "https://images.unsplash.com/photo-1505118380757-91f5f5632de0?w=800",
+      "img2": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800"
+    },
+    {
+      "opt1": "כלב",
+      "opt2": "חתול",
+      "img1": "https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=800",
+      "img2": "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=800"
+    },
+    {
+      "opt1": "נטפליקס",
+      "opt2": "קולנוע",
+      "img1": "https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?w=800",
+      "img2": "https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=800"
+    },
+    {
+      "opt1": "פסטה",
+      "opt2": "שווארמה",
+      "img1": "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=800",
+      "img2": "https://images.unsplash.com/photo-1529006557810-274b9b2fc783?w=800"
+    },
+    {
+      "opt1": "בוקר",
+      "opt2": "לילה",
+      "img1": "https://images.unsplash.com/photo-1495107334309-fcf20504a5ab?w=800",
+      "img2": "https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=800"
+    },
+    {
+      "opt1": "חדר כושר",
+      "opt2": "יוגה",
+      "img1": "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800",
+      "img2": "https://images.unsplash.com/photo-1575052814086-f385e2e2ad1b?w=800"
+    },
+    {
+      "opt1": "גלידה",
+      "opt2": "עוגה",
+      "img1": "https://images.unsplash.com/photo-1501443762994-82bd5dace89a?w=800",
+      "img2": "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=800"
+    },
+    {
+      "opt1": "חוף ישראל",
+      "opt2": "חוץ לארץ",
+      "img1": "https://images.unsplash.com/photo-1598894946190-21c4b1d6f5ca?w=800",
+      "img2": "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=800"
+    },
+    {
+      "opt1": "ריקוד",
+      "opt2": "שירה",
+      "img1": "https://images.unsplash.com/photo-1504609773096-104ff2c73ba4?w=800",
+      "img2": "https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=800"
+    },
+    {
+      "opt1": "שבת בבית",
+      "opt2": "לצאת החוצה",
+      "img1": "https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=800",
+      "img2": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800"
+    },
+    {
+      "opt1": "ספר",
+      "opt2": "פודקאסט",
+      "img1": "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=800",
+      "img2": "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?w=800"
+    },
+    {
+      "opt1": "גשם",
+      "opt2": "שמש",
+      "img1": "https://images.unsplash.com/photo-1428592953211-077101b2021b?w=800",
+      "img2": "https://images.unsplash.com/photo-1501854140801-50d01698950b?w=800"
+    },
+    {
+      "opt1": "אוטו",
+      "opt2": "קטנוע",
+      "img1": "https://images.unsplash.com/photo-1502877338535-766e1452684a?w=800",
+      "img2": "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800"
     }
   ],
   "timer_missions": [
@@ -493,70 +662,70 @@
     {
       "id": 611,
       "content": "לנשק אותי ב-3 מקומות שונים בפנים (לא בפה).",
-      "level": "all",
+      "level": "couple",
       "gender": "unisex",
       "type": "task"
     },
     {
       "id": 612,
       "content": "למצוא תמונה מהחתונה/טיול גדול שלנו ולהראות לי.",
-      "level": "all",
+      "level": "couple",
       "gender": "unisex",
       "type": "task"
     },
     {
       "id": 613,
       "content": "להוריד את הגרביים של עצמך בעזרת הרגליים בלבד.",
-      "level": "all",
+      "level": "couple",
       "gender": "unisex",
       "type": "task"
     },
     {
       "id": 614,
       "content": "לתת לי את הטלפון שלך פתוח לרווחה (Unlock).",
-      "level": "all",
+      "level": "couple",
       "gender": "unisex",
       "type": "task"
     },
     {
       "id": 615,
       "content": "לעשות לי מסאז' בכפות הרגליים (מהר!).",
-      "level": "all",
+      "level": "couple",
       "gender": "unisex",
       "type": "task"
     },
     {
       "id": 616,
       "content": "להגיד 5 דברים שאני עושה בבית שמעצבנים אותך.",
-      "level": "all",
+      "level": "couple",
       "gender": "unisex",
       "type": "task"
     },
     {
       "id": 617,
       "content": "לפתוח כפתור אחד בחולצה/מכנס.",
-      "level": "all",
+      "level": "spicy",
       "gender": "unisex",
       "type": "task"
     },
     {
       "id": 618,
       "content": "לשחזר את הצעת הנישואין שלנו (בגרסת הילוך מהיר).",
-      "level": "all",
+      "level": "couple",
       "gender": "unisex",
       "type": "task"
     },
     {
       "id": 619,
       "content": "לרוץ למטבח ולהביא לי כוס מים.",
-      "level": "all",
+      "level": "couple",
       "gender": "unisex",
       "type": "task"
     },
     {
       "id": 620,
       "content": "ללקק לי את האוזן (כן, שמעת נכון).",
-      "level": "all",
+      "level": "spicy",
       "gender": "unisex",
       "type": "task"
     },
@@ -577,7 +746,7 @@
     {
       "id": 623,
       "content": "להזמין לנו צ'ייסר/משקה מהברמן.",
-      "level": "all",
+      "level": "date",
       "gender": "unisex",
       "type": "task"
     },
@@ -591,21 +760,79 @@
     {
       "id": 625,
       "content": "להגיד לי \"אני אוהב\\ת אותך\" ב-3 שפות שונות.",
-      "level": "all",
+      "level": "couple",
       "gender": "unisex",
       "type": "task"
     }
   ],
   "lotto": {
     "actions": [
-      "נשיקה ב...",
-      "ליטוף ב...",
-      "נשיפה ב..."
+      {
+        "text": "נשיקה ב...",
+        "level": "couple"
+      },
+      {
+        "text": "ליטוף ב...",
+        "level": "couple"
+      },
+      {
+        "text": "נשיפה ב...",
+        "level": "couple"
+      },
+      {
+        "text": "עיסוי ב...",
+        "level": "all"
+      },
+      {
+        "text": "לחיצה ב...",
+        "level": "all"
+      },
+      {
+        "text": "נגיעה ב...",
+        "level": "all"
+      },
+      {
+        "text": "חיבוק ב...",
+        "level": "all"
+      },
+      {
+        "text": "נשיקת פרפר ב...",
+        "level": "couple"
+      }
     ],
     "parts": [
-      "צוואר",
-      "אוזן",
-      "כף יד"
+      {
+        "text": "צוואר",
+        "level": "couple"
+      },
+      {
+        "text": "אוזן",
+        "level": "couple"
+      },
+      {
+        "text": "כף יד",
+        "level": "all"
+      },
+      {
+        "text": "מצח",
+        "level": "all"
+      },
+      {
+        "text": "כתף",
+        "level": "all"
+      },
+      {
+        "text": "שפתיים",
+        "level": "couple"
+      },
+      {
+        "text": "ראש",
+        "level": "all"
+      },
+      {
+        "text": "גב",
+        "level": "all"
+      }
     ]
   }
 }
