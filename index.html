@@ -10,14 +10,14 @@
 <meta name="theme-color" content="#5c1024">
 
 <!-- Asset URLs carry ?v=<version>; increment_version.ps1 updates them -->
-<meta name="app-version" content="2.0.2">
+<meta name="app-version" content="2.0.3">
 
 <title>דייט או חובה</title>
 <meta property="og:title" content="דייט או חובה">
 <meta property="og:description" content="המשחק ששבר לדייטים את הקרח">
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icon.png?v=2.0.2">
-<link rel="icon" type="image/png" href="icon.png?v=2.0.2">
+<link rel="apple-touch-icon" href="icon.png?v=2.0.3">
+<link rel="icon" type="image/png" href="icon.png?v=2.0.3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@500;700;800&family=Suez+One&display=swap">
@@ -240,7 +240,7 @@ const screens = {
         <button data-go="slot"><svg viewBox="0 0 84 62"><rect x="12" y="6" width="54" height="52" rx="11" fill="var(--btn)"/><rect x="19" y="18" width="19" height="26" rx="3" fill="var(--obj)"/><rect x="41" y="18" width="19" height="26" rx="3" fill="var(--obj)"/><g fill="var(--mark)"><g transform="translate(20.500 23) scale(.33)">${HEART}</g><g transform="translate(42.500 23) scale(.33)">${HEART}</g></g><path d="M69 38V16" stroke="var(--soft)" stroke-width="5"/><circle cx="69" cy="13" r="7" fill="var(--mark)"/></svg>${GAMES.slot}</button>
         <button data-go="pick"><svg viewBox="0 0 84 62"><rect x="8" y="6" width="42" height="26" rx="7" fill="var(--obj)" stroke="var(--edge)"/><rect x="38" y="34" width="42" height="26" rx="7" fill="var(--mark2)" transform="rotate(16 59 47)"/><path d="m20 19 6 6 12-13" fill="none" stroke="var(--mark)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>${GAMES.pick}</button>
       </div>
-      <footer>כבר אלפי זוגות שיחקו<br><a href="https://gilt73.github.io/GT-AI-Studio/" target="_blank" rel="noopener"><img src="GT_logo.png?v=2.0.2" alt="">G.T AI Studio</a><br>גרסה ${VERSION}</footer>`;
+      <footer>כבר אלפי זוגות שיחקו<br><a href="https://gilt73.github.io/GT-AI-Studio/" target="_blank" rel="noopener"><img src="GT_logo.png?v=2.0.3" alt="">G.T AI Studio</a><br>גרסה ${VERSION}</footer>`;
     showPlayers();
     // the die turns slowly so its sides show; it is the only thing moving here
     const spin = $('.spin'); let id, t0;
@@ -503,6 +503,6 @@ async function start() {
 start();
 }
 </script>
-<!-- increment_version.ps1 reads the version here --><div hidden><span id="app-version">2.0.2</span></div>
+<!-- increment_version.ps1 reads the version here --><div hidden><span id="app-version">2.0.3</span></div>
 </body>
 </html>
