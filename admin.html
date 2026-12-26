@@ -1,722 +1,572 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Panel — דייט או חובה</title>
-
-    <link rel="preconnect" href="https://cdn.tailwindcss.com">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
-
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;700;900&display=swap" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: { sans: ['Heebo', 'sans-serif'] },
-                    colors: { brand: { deep: '#050510', neonBlue: '#00f3ff', neonPink: '#ff00ff', purple: '#9d00ff' } }
-                }
-            }
-        }
-    </script>
-
-    <style>
-        body {
-            background-color: #050510;
-            color: white;
-            font-family: 'Heebo', sans-serif;
-        }
-
-        .glass {
-            background: rgba(255, 255, 255, 0.03);
-            backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-        }
-
-        .neon-blue { color: #00f3ff; text-shadow: 0 0 10px rgba(0, 243, 255, 0.7); }
-        .neon-pink { color: #ff00ff; text-shadow: 0 0 10px rgba(255, 0, 255, 0.7); }
-
-        .btn-neon {
-            background: transparent;
-            border: 1px solid #00f3ff;
-            color: #00f3ff;
-            transition: all 0.2s;
-        }
-        .btn-neon:hover {
-            background: #00f3ff;
-            color: black;
-            box-shadow: 0 0 15px rgba(0, 243, 255, 0.6);
-        }
-
-        .btn-pink {
-            background: transparent;
-            border: 1px solid #ff00ff;
-            color: #ff00ff;
-            transition: all 0.2s;
-        }
-        .btn-pink:hover {
-            background: #ff00ff;
-            color: black;
-            box-shadow: 0 0 15px rgba(255, 0, 255, 0.6);
-        }
-
-        .btn-danger {
-            background: transparent;
-            border: 1px solid #ff4444;
-            color: #ff4444;
-            transition: all 0.2s;
-        }
-        .btn-danger:hover { background: #ff4444; color: white; }
-
-        .filter-active {
-            background: #00f3ff !important;
-            color: black !important;
-            box-shadow: 0 0 12px rgba(0, 243, 255, 0.5);
-            border-color: #00f3ff !important;
-        }
-
-        .card-truth { border-color: rgba(0, 243, 255, 0.25); }
-        .card-dare  { border-color: rgba(255, 0, 255, 0.25); }
-
-        input, textarea, select {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            color: white;
-            border-radius: 8px;
-            padding: 8px 12px;
-            width: 100%;
-            outline: none;
-            font-family: 'Heebo', sans-serif;
-            font-size: 14px;
-        }
-        input:focus, textarea:focus, select:focus {
-            border-color: #00f3ff;
-            box-shadow: 0 0 8px rgba(0, 243, 255, 0.3);
-        }
-        select option { background: #0a0a1a; }
-
-        .modal-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.75);
-            backdrop-filter: blur(4px);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 50;
-        }
-
-        .tag-truth   { background: rgba(0, 243, 255, 0.12); color: #00f3ff; }
-        .tag-dare    { background: rgba(255, 0, 255, 0.12); color: #ff00ff; }
-        .tag-male    { background: rgba(0, 120, 255, 0.12); color: #5599ff; }
-        .tag-female  { background: rgba(255, 100, 150, 0.12); color: #ff6699; }
-        .tag-unisex  { background: rgba(157, 0, 255, 0.12); color: #cc66ff; }
-
-        .question-row { transition: background 0.15s; }
-        .question-row:hover { background: rgba(255, 255, 255, 0.025); }
-
-        ::-webkit-scrollbar { width: 5px; }
-        ::-webkit-scrollbar-track { background: #050510; }
-        ::-webkit-scrollbar-thumb { background: rgba(0, 243, 255, 0.2); border-radius: 3px; }
-
-        .toast {
-            position: fixed;
-            bottom: 24px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: rgba(0, 243, 255, 0.15);
-            border: 1px solid rgba(0, 243, 255, 0.4);
-            color: #00f3ff;
-            padding: 10px 20px;
-            border-radius: 12px;
-            font-size: 14px;
-            font-weight: 700;
-            z-index: 100;
-            backdrop-filter: blur(10px);
-            animation: fadeInUp 0.3s ease;
-        }
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateX(-50%) translateY(10px); }
-            to   { opacity: 1; transform: translateX(-50%) translateY(0); }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<!-- The page holds a GitHub token in memory: no third-party scripts, and requests only to the hosts below -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https: data:; connect-src https://api.github.com https://api.anthropic.com https://gilt73.github.io; form-action 'none'; base-uri 'none'">
+<title>ניהול תוכן — דייט או חובה</title>
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&display=swap">
+<style>
+:root{--bg:#0b0b16;--panel:#141424;--raise:#1d1d31;--line:#2c2c45;--text:#f1f0f7;--dim:#a5a3bb;--blue:#3fd9e6;--pink:#ff6bd6;--all:#a5a3bb;--date:#3fd9e6;--couple:#ffb84d;--spicy:#ff6b6b;--ok:#5fe0a0}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 Heebo,Arial,sans-serif}
+h1,h2,p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--raise)}
+button:hover{border-color:var(--dim)}
+button:disabled{opacity:.45;cursor:default}
+button.primary{background:var(--blue);border-color:var(--blue);color:#06222a;font-weight:700}
+button.quiet{background:none;border-color:transparent;color:var(--dim)}
+button.quiet:hover{color:var(--text)}
+button.danger{color:var(--spicy)}
+input,select,textarea{width:100%;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
+textarea{min-height:96px;resize:vertical}
+input[type=checkbox]{width:20px;min-height:20px;height:20px;accent-color:var(--blue);flex:none}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+a{color:var(--blue)}
+label{display:block;font-size:14px;color:var(--dim)}
+label>input,label>select,label>textarea{margin-top:4px;color:var(--text);font-size:16px}
+.err{color:var(--spicy);font-size:14px}
+.err:empty{display:none}
+.hint{color:var(--dim);font-size:14px}
+/* login */
+#login{min-height:100dvh;display:grid;place-items:center;padding:20px}
+#login form{width:100%;max-width:420px;display:grid;gap:16px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px}
+#login h1{font-size:24px;font-weight:900}
+#login ol{margin:0;padding-inline-start:20px;font-size:14px;color:var(--dim);display:grid;gap:6px}
+/* app */
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{max-width:1000px;margin:auto;padding:10px 16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.bar h1{font-size:18px;font-weight:900}
+#state{font-size:14px;color:var(--dim);margin-inline-end:auto}
+#state.live{color:var(--ok)}
+#state.bad{color:var(--spicy)}
+main{max-width:1000px;margin:auto;padding:20px 16px 80px;display:grid;gap:20px;min-width:0}
+.tablewrap{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:4px;text-align:center;border-bottom:1px solid var(--line)}
+tr:last-child>*{border-bottom:0}
+thead th{font-size:14px;font-weight:500;color:var(--dim);padding:10px 4px}
+tbody th{text-align:start;font-weight:700;padding-inline-start:14px;white-space:nowrap}
+td button{width:100%;min-width:56px;background:none;border-color:transparent;font-size:18px;font-weight:700;padding:0 4px}
+td button[aria-pressed=true]{background:var(--raise);border-color:var(--blue)}
+.tools{display:grid;grid-template-columns:1fr auto auto;gap:8px}
+.head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.head h2{font-size:20px;font-weight:900}
+#list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+#list li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;grid-template-columns:1fr auto;gap:8px 14px;align-items:center}
+#list p{overflow-wrap:anywhere}
+.meta{font-size:13px;color:var(--dim)}
+.meta b{color:var(--ok);font-weight:700}
+.act{display:flex;gap:4px;align-items:center}
+.act select{width:auto;border-color:var(--c,var(--line))}
+.empty{padding:32px 16px;text-align:center;color:var(--dim);border:1px dashed var(--line);border-radius:12px}
+dialog{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:16px;padding:20px}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+dialog form{display:grid;gap:14px}
+dialog h2{font-size:20px;font-weight:900}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.end{display:flex;gap:8px;flex-wrap:wrap}
+.changes{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px}
+.changes li{overflow-wrap:anywhere;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.pick{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start}
+#toast{position:fixed;bottom:16px;inset-inline:16px;margin:auto;width:fit-content;max-width:calc(100vw - 32px);background:var(--text);color:#111;border-radius:12px;padding:8px 16px;display:flex;align-items:center;gap:12px;z-index:20}
+#toast button{background:none;border:0;color:#0b5d68;font-weight:700;padding:0 6px}
+@media(max-width:640px){
+ .bar h1{margin-inline-end:auto}.bar button{padding:0 12px}#state{order:9;flex-basis:100%;margin:0}
+ .tools{grid-template-columns:1fr 1fr}.tools input{grid-column:1/-1}
+ #list li{grid-template-columns:1fr}.act select{flex:1}
+ .two{grid-template-columns:1fr}
+ tbody th{padding-inline-start:10px;font-size:15px}
+}
+</style>
 </head>
+<body>
+<section id="login"></section>
 
-<body class="min-h-screen p-4 md:p-8">
-    <div class="max-w-5xl mx-auto">
+<div id="app" hidden>
+<header><div class="bar">
+  <h1>דייט או חובה</h1>
+  <span id="state" role="status"></span>
+  <button id="publish" class="primary" disabled>פרסם</button>
+  <button id="more">עוד</button>
+  <button id="lock" class="quiet">נעל</button>
+</div></header>
+<main>
+  <div class="tablewrap"><table>
+    <thead><tr><th></th><th>הכול</th><th>דייט ראשון</th><th>זוגות</th><th>נועז</th></tr></thead>
+    <tbody id="matrix"></tbody>
+  </table></div>
+  <div class="head"><h2 id="title"></h2><span id="count" class="hint"></span></div>
+  <div class="tools">
+    <input id="search" type="search" placeholder="חיפוש בטקסט" aria-label="חיפוש בטקסט">
+    <button id="ai">צור עם Claude</button>
+    <button id="add" class="primary">הוסף</button>
+  </div>
+  <ul id="list"></ul>
+</main>
+</div>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status" hidden></div>
 
-        <!-- Header -->
-        <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
-            <div>
-                <h1 class="text-3xl font-black neon-blue">⚙️ Admin Panel</h1>
-                <p class="text-white/30 text-sm mt-1">דייט או חובה — ניהול תוכן</p>
-            </div>
-            <div class="flex gap-3 flex-wrap">
-                <button onclick="toggleAIPanel()"
-                    class="btn-neon rounded-lg px-4 py-2 text-sm font-bold flex items-center gap-2">
-                    🤖 AI Generator
-                </button>
-                <button onclick="document.getElementById('fileInput').click()"
-                    class="btn-neon rounded-lg px-4 py-2 text-sm font-bold flex items-center gap-2">
-                    <i class="fa fa-upload"></i> טעינת JSON
-                </button>
-                <input type="file" id="fileInput" accept=".json" class="hidden" onchange="loadFile(event)">
-                <button onclick="exportJSON()"
-                    class="btn-pink rounded-lg px-4 py-2 text-sm font-bold flex items-center gap-2">
-                    <i class="fa fa-download"></i> הורד JSON
-                </button>
-            </div>
-        </div>
+<script>
+'use strict';
+const REPO = 'gilt73/DateOrFall', BRANCH = 'main', FILE = 'gamecontent.json';
+const API = `https://api.github.com/repos/${REPO}/contents/${FILE}`;
+const LIVE = `https://gilt73.github.io/DateOrFall/${FILE}`;
+const TOKEN_URL = 'https://github.com/settings/personal-access-tokens/new';
+const VAULT = 'dof_admin_vault', DRAFT = 'dof_admin_draft';
+const IDLE_MS = 30 * 60 * 1000;
 
-        <!-- Stats Bar -->
-        <div id="statsBar" class="glass rounded-2xl p-5 mb-5 hidden">
-            <div class="flex flex-wrap gap-6 text-center">
-                <div><div id="statTotal"  class="text-2xl font-black neon-blue">0</div><div class="text-xs text-white/40 mt-0.5">סה"כ</div></div>
-                <div><div id="statTruth"  class="text-2xl font-black" style="color:#00f3ff">0</div><div class="text-xs text-white/40 mt-0.5">אמת</div></div>
-                <div><div id="statDare"   class="text-2xl font-black" style="color:#ff00ff">0</div><div class="text-xs text-white/40 mt-0.5">אומץ</div></div>
-                <div><div id="statUnisex" class="text-2xl font-black" style="color:#cc66ff">0</div><div class="text-xs text-white/40 mt-0.5">Unisex</div></div>
-                <div><div id="statMale"   class="text-2xl font-black" style="color:#5599ff">0</div><div class="text-xs text-white/40 mt-0.5">זכר</div></div>
-                <div><div id="statFemale" class="text-2xl font-black" style="color:#ff6699">0</div><div class="text-xs text-white/40 mt-0.5">נקבה</div></div>
-            </div>
-        </div>
+const LEVELS = { all: 'כל הרמות', date: 'רק דייט ראשון', couple: 'זוגות ונועז', spicy: 'רק נועז' };
+const VIEWS = { '': 'הכול', date: 'דייט ראשון', couple: 'זוגות', spicy: 'נועז' };
+// Must match levelIncludes in index.html
+const INCLUDES = { date: ['all', 'date'], couple: ['all', 'couple'], spicy: ['all', 'couple', 'spicy'] };
+const TYPES = { truth: 'אמת', dare: 'חובה' };
+const GENDERS = { unisex: 'לכולם', male: 'לגבר', female: 'לאישה' };
+const SECTIONS = {
+  cards:   { name: 'קלפים',        one: 'קלף',    text: 'content', typed: true, ai: true },
+  cube:    { name: 'קוביית הגורל', one: 'משימה',  text: 'content', typed: true, ai: true },
+  timer_missions: { name: 'טיימר', one: 'משימה',  text: 'content', ai: true },
+  actions: { name: 'לוטו: פעולות', one: 'פעולה',  text: 'text', lotto: true },
+  parts:   { name: 'לוטו: איברים', one: 'איבר',   text: 'text', lotto: true },
+  this_or_that: { name: 'זה או זה', one: 'זוג',   pair: true }
+};
 
-        <!-- Filter Bar -->
-        <div id="controlBar" class="glass rounded-2xl p-4 mb-4 hidden">
-            <div class="flex flex-wrap items-center gap-3">
-                <span class="text-white/40 text-sm">סינון:</span>
-                <div class="flex gap-2 flex-wrap">
-                    <button onclick="setFilter('type','all')"    id="f-type-all"    class="filter-btn rounded-full px-3 py-1 text-sm border border-white/20 filter-active" data-group="type">הכל</button>
-                    <button onclick="setFilter('type','truth')"  id="f-type-truth"  class="filter-btn rounded-full px-3 py-1 text-sm border border-white/20" data-group="type">💬 אמת</button>
-                    <button onclick="setFilter('type','dare')"   id="f-type-dare"   class="filter-btn rounded-full px-3 py-1 text-sm border border-white/20" data-group="type">⚡ אומץ</button>
-                </div>
-                <div class="w-px h-5 bg-white/20 hidden sm:block"></div>
-                <div class="flex gap-2 flex-wrap">
-                    <button onclick="setFilter('gender','all')"    id="f-gender-all"    class="filter-btn rounded-full px-3 py-1 text-sm border border-white/20 filter-active" data-group="gender">כולם</button>
-                    <button onclick="setFilter('gender','unisex')" id="f-gender-unisex" class="filter-btn rounded-full px-3 py-1 text-sm border border-white/20" data-group="gender">⚥ Unisex</button>
-                    <button onclick="setFilter('gender','male')"   id="f-gender-male"   class="filter-btn rounded-full px-3 py-1 text-sm border border-white/20" data-group="gender">♂ זכר</button>
-                    <button onclick="setFilter('gender','female')" id="f-gender-female" class="filter-btn rounded-full px-3 py-1 text-sm border border-white/20" data-group="gender">♀ נקבה</button>
-                </div>
-                <div class="flex-1"></div>
-                <button onclick="openAddModal()"
-                    class="btn-neon rounded-lg px-4 py-2 text-sm font-bold flex items-center gap-2">
-                    <i class="fa fa-plus"></i> שאלה חדשה
-                </button>
-            </div>
-        </div>
+let secrets = null, vaultKey = null, vaultSalt = null;   // in memory only while unlocked
+let base = null, draft = null, sha = null;
+let section = 'cards', view = '', query = '';
+let idleTimer = null, publishing = false, liveRun = 0;
 
-        <!-- AI Generator Panel -->
-        <div id="ai-panel" class="hidden mb-4 rounded-2xl p-5" style="background: rgba(0,243,255,0.04); border: 1px solid rgba(0,243,255,0.2);">
-            <div class="flex items-center gap-2 mb-4">
-                <span class="text-sm font-black" style="color:#00f3ff">🤖 מחולל שאלות AI</span>
-                <span class="text-xs text-white/30">— מבוסס Claude Haiku</span>
-            </div>
-            <!-- API Key -->
-            <div class="flex gap-2 mb-1">
-                <input id="api-key-input" type="password" placeholder="Anthropic API Key (sk-ant-...)" style="flex:1">
-                <button onclick="saveApiKey()" class="btn-neon rounded-lg px-4 py-2 text-sm font-bold shrink-0">שמור מפתח</button>
-            </div>
-            <p class="text-white/25 text-xs mb-4">המפתח נשמר רק בדפדפן שלך ולא נשלח לאף שרת חיצוני.</p>
-            <!-- Generation Params -->
-            <div class="grid grid-cols-2 gap-2 mb-3">
-                <div>
-                    <label class="text-white/40 text-xs mb-1 block">כמות שאלות</label>
-                    <select id="gen-count">
-                        <option value="5">5 שאלות</option>
-                        <option value="10" selected>10 שאלות</option>
-                        <option value="15">15 שאלות</option>
-                        <option value="20">20 שאלות</option>
-                    </select>
-                </div>
-                <div>
-                    <label class="text-white/40 text-xs mb-1 block">סוג</label>
-                    <select id="gen-type">
-                        <option value="mixed" selected>mixed (ערבוב)</option>
-                        <option value="truth">truth (אמת)</option>
-                        <option value="dare">dare (אומץ)</option>
-                    </select>
-                </div>
-                <div>
-                    <label class="text-white/40 text-xs mb-1 block">מגדר</label>
-                    <select id="gen-gender">
-                        <option value="unisex" selected>⚥ Unisex</option>
-                        <option value="male">♂ זכר</option>
-                        <option value="female">♀ נקבה</option>
-                    </select>
-                </div>
-                <div>
-                    <label class="text-white/40 text-xs mb-1 block">רמה</label>
-                    <select id="gen-level">
-                        <option value="all" selected>all (כולם)</option>
-                        <option value="date">date (דייט ראשון)</option>
-                        <option value="couple">couple (זוגות)</option>
-                        <option value="spicy">spicy (נועז)</option>
-                    </select>
-                </div>
-            </div>
-            <!-- Optional Theme -->
-            <div class="mb-4">
-                <label class="text-white/40 text-xs mb-1 block">נושא אופציונלי</label>
-                <input id="gen-theme" type="text" placeholder="למשל: ילדות, פחדים, נסיעות, משפחה...">
-            </div>
-            <!-- Generate Button -->
-            <button id="gen-btn" onclick="generateAI()"
-                class="btn-neon rounded-xl px-6 py-3 font-bold w-full text-sm">
-                ✨ צור שאלות
-            </button>
-            <!-- Preview Area -->
-            <div id="ai-preview" class="hidden mt-5">
-                <div class="flex items-center justify-between mb-3">
-                    <p class="text-white/50 text-sm">סקור את השאלות לפני ההוספה:</p>
-                    <button onclick="addAllGenerated()"
-                        class="btn-neon rounded-lg px-4 py-1.5 text-sm font-bold">
-                        + הוסף מסומנות לרשימה
-                    </button>
-                </div>
-                <div id="ai-preview-list" class="space-y-2"></div>
-            </div>
-        </div>
+// ── Helpers ──
+const $ = id => document.getElementById(id);
+function el(tag, props = {}, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (k.startsWith('on')) n.addEventListener(k.slice(2), v);
+    else if (k in n && k !== 'list') n[k] = v;
+    else n.setAttribute(k, v);
+  }
+  n.append(...kids.filter(k => k != null));
+  return n;
+}
+const field = (label, input) => el('label', {}, label, input);
+const select = (map, value, props = {}) => {
+  const s = el('select', props, ...Object.entries(map).map(([v, t]) => el('option', { value: v }, t)));
+  s.value = value; return s;
+};
+const b64 = bytes => { let s = ''; for (const b of new Uint8Array(bytes)) s += String.fromCharCode(b); return btoa(s); };
+const unb64 = s => Uint8Array.from(atob(s.replace(/\s/g, '')), c => c.charCodeAt(0));
+const store = {
+  get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } },
+  del(k) { try { localStorage.removeItem(k); } catch {} }
+};
+let toastTimer;
+function toast(msg, label, fn) {
+  clearTimeout(toastTimer);
+  $('toast').replaceChildren(msg, ...(label ? [el('button', { onclick: () => { $('toast').hidden = true; fn(); } }, label)] : []));
+  $('toast').hidden = false;
+  toastTimer = setTimeout(() => { $('toast').hidden = true; }, label ? 8000 : 4000);
+}
+function openDialog(...kids) { $('dlg').replaceChildren(...kids); if (!$('dlg').open) $('dlg').showModal(); }
+const closeDialog = () => $('dlg').close();
+const cancelBtn = (t = 'ביטול') => el('button', { type: 'button', className: 'quiet', onclick: closeDialog }, t);
 
-        <!-- Empty State -->
-        <div id="emptyState" class="glass rounded-2xl p-16 text-center">
-            <div class="text-6xl mb-4">📂</div>
-            <h2 class="text-xl font-bold text-white/50 mb-2">טען קובץ JSON להתחיל</h2>
-            <p class="text-white/25 text-sm mb-6">לחץ על "טעינת JSON" ובחר את gamecontent.json שלך</p>
-            <button onclick="document.getElementById('fileInput').click()"
-                class="btn-neon rounded-xl px-6 py-3 font-bold">
-                <i class="fa fa-upload ml-2"></i> בחר קובץ
-            </button>
-        </div>
+// ── Vault: the password encrypts the GitHub token on this device ──
+async function deriveKey(password, salt) {
+  const raw = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: 600000, hash: 'SHA-256' }, raw,
+    { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+}
+async function saveVault() {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const data = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, vaultKey, new TextEncoder().encode(JSON.stringify(secrets)));
+  if (!store.set(VAULT, { salt: b64(vaultSalt), iv: b64(iv), data: b64(data) })) throw new Error('הדפדפן חוסם שמירה. בטל גלישה פרטית ונסה שוב.');
+}
+async function openVault(password) {
+  const v = store.get(VAULT), salt = unb64(v.salt), key = await deriveKey(password, salt);
+  const data = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(v.iv) }, key, unb64(v.data));
+  secrets = JSON.parse(new TextDecoder().decode(data)); vaultKey = key; vaultSalt = salt;
+}
 
-        <!-- Questions List -->
-        <div id="questionsList" class="hidden space-y-2"></div>
+// ── GitHub ──
+async function github(method, url, body, token = secrets.token) {
+  let res;
+  try {
+    res = await fetch(url, { method, cache: 'no-store', body: body && JSON.stringify(body),
+      headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' } });
+  } catch { throw new Error('אין חיבור ל-GitHub. בדוק את האינטרנט ונסה שוב.'); }
+  if (res.ok) return res.json();
+  const err = new Error({
+    401: 'המפתח של GitHub לא תקין או שפג תוקפו. החלף אותו.',
+    403: 'למפתח של GitHub אין הרשאה לשנות את התוכן, או שהגעת למגבלת הבקשות.',
+    404: 'המפתח של GitHub לא נותן גישה לריפו DateOrFall.'
+  }[res.status] || `GitHub החזיר שגיאה ${res.status}. נסה שוב.`);
+  err.status = res.status; throw err;
+}
+async function fetchContent(token) {
+  const f = await github('GET', `${API}?ref=${BRANCH}`, null, token);
+  return { sha: f.sha, content: JSON.parse(new TextDecoder().decode(unb64(f.content))) };
+}
 
-    </div>
+// ── Content model: flat sections, each item with a temporary key ──
+function toModel(json) {
+  const src = { ...json, actions: json.lotto.actions, parts: json.lotto.parts }, m = {};
+  for (const s in SECTIONS) m[s] = src[s].map((x, i) => ({ ...x, _k: `${s}${i}` }));
+  return m;
+}
+function toJSON(m) {
+  const c = s => m[s].map(({ _k, ...x }) => x);
+  return { cube: c('cube'), cards: c('cards'), this_or_that: c('this_or_that'), timer_missions: c('timer_missions'),
+    lotto: { actions: c('actions'), parts: c('parts') } };
+}
+const textOf = (s, x) => SECTIONS[s].pair ? `${x.opt1} / ${x.opt2}` : x[SECTIONS[s].text];
+const visible = (s, v) => draft[s].filter(x => !v || SECTIONS[s].pair || INCLUDES[v].includes(x.level));
+const newKey = () => 'new' + crypto.randomUUID();
+const nextId = () => Math.max(0, ...['cube', 'cards', 'timer_missions'].flatMap(s => draft[s].map(x => x.id))) + 1;
 
-    <!-- Add / Edit Modal -->
-    <div id="modal" class="modal-overlay hidden">
-        <div class="glass rounded-2xl p-6 w-full max-w-lg mx-4" style="border:1px solid rgba(0,243,255,0.2)">
-            <h2 id="modalTitle" class="text-xl font-black neon-blue mb-6">שאלה חדשה</h2>
-            <div class="space-y-4">
-                <div>
-                    <label class="text-white/40 text-xs mb-1.5 block">תוכן השאלה / אתגר</label>
-                    <textarea id="editContent" rows="3" placeholder="הכנס את תוכן השאלה..."></textarea>
-                </div>
-                <div class="flex gap-3">
-                    <div class="flex-1">
-                        <label class="text-white/40 text-xs mb-1.5 block">סוג</label>
-                        <select id="editType">
-                            <option value="truth">💬 אמת (Truth)</option>
-                            <option value="dare">⚡ אומץ (Dare)</option>
-                        </select>
-                    </div>
-                    <div class="flex-1">
-                        <label class="text-white/40 text-xs mb-1.5 block">מגדר</label>
-                        <select id="editGender">
-                            <option value="unisex">⚥ Unisex</option>
-                            <option value="male">♂ זכר</option>
-                            <option value="female">♀ נקבה</option>
-                        </select>
-                    </div>
-                    <div class="flex-1">
-                        <label class="text-white/40 text-xs mb-1.5 block">רמה</label>
-                        <select id="editLevel">
-                            <option value="all">all</option>
-                            <option value="date">date</option>
-                            <option value="couple">couple</option>
-                            <option value="spicy">spicy</option>
-                        </select>
-                    </div>
-                </div>
-            </div>
-            <div class="flex gap-3 mt-6">
-                <button onclick="saveModal()" class="btn-neon rounded-lg px-5 py-2.5 font-bold flex-1">שמור</button>
-                <button onclick="closeModal()" class="rounded-lg px-5 py-2.5 font-bold border border-white/15 text-white/50 hover:border-white/30 hover:text-white/70 transition-colors">ביטול</button>
-            </div>
-        </div>
-    </div>
+function changes() {
+  const out = [];
+  for (const s in SECTIONS) {
+    const old = new Map(base[s].map(x => [x._k, x]));
+    for (const x of draft[s]) {
+      const o = old.get(x._k); old.delete(x._k);
+      if (!o) out.push({ kind: 'נוסף', s, x });
+      else if (JSON.stringify(o) !== JSON.stringify(x)) out.push({ kind: 'שונה', s, x });
+    }
+    for (const x of old.values()) out.push({ kind: 'נמחק', s, x });
+  }
+  return out;
+}
+function problems() {
+  const out = [];
+  for (const s in SECTIONS) for (const v of ['date', 'couple', 'spicy'])
+    if (!visible(s, v).length) out.push(`${SECTIONS[s].name}: אין תוכן ברמה ${VIEWS[v]}`);
+  return out;
+}
+function touched() {
+  if (changes().length) { if (!store.set(DRAFT, { sha, draft })) toast('הטיוטה לא נשמרה בדפדפן. פרסם לפני שתסגור.'); }
+  else store.del(DRAFT);
+  liveRun++; render();
+}
 
-    <!-- Delete Confirm Modal -->
-    <div id="confirmModal" class="modal-overlay hidden">
-        <div class="glass rounded-2xl p-6 w-full max-w-sm mx-4 text-center" style="border:1px solid rgba(255,68,68,0.3)">
-            <div class="text-4xl mb-3">🗑️</div>
-            <h2 class="text-lg font-black mb-2">למחוק את השאלה?</h2>
-            <p id="confirmText" class="text-white/35 text-sm mb-6 leading-relaxed"></p>
-            <div class="flex gap-3">
-                <button onclick="confirmDelete()" class="btn-danger rounded-lg px-5 py-2.5 font-bold flex-1">מחק</button>
-                <button onclick="closeConfirm()" class="rounded-lg px-5 py-2.5 font-bold border border-white/15 text-white/50 hover:border-white/30 transition-colors flex-1">ביטול</button>
-            </div>
-        </div>
-    </div>
+// ── Render ──
+function setState(text, cls = '') { $('state').textContent = text; $('state').className = cls; }
+function render() {
+  const n = changes().length;
+  $('publish').disabled = !n || publishing;
+  $('publish').textContent = n ? `פרסם (${n})` : 'פרסם';
+  if (!publishing) setState(n === 1 ? 'שינוי אחד שלא פורסם' : n ? `${n} שינויים שלא פורסמו` : 'אין שינויים');
 
-    <script>
-        let data = null;
-        let filters = { type: 'all', gender: 'all' };
-        let editingId = null;
-        let deletingId = null;
+  $('matrix').replaceChildren(...Object.entries(SECTIONS).map(([s, d]) => el('tr', {}, el('th', { scope: 'row' }, d.name),
+    ...Object.keys(VIEWS).map(v => el('td', {}, el('button', {
+      'aria-pressed': String(s === section && v === view), 'aria-label': `${d.name}, ${VIEWS[v]}: ${visible(s, v).length}`,
+      onclick: () => { section = s; view = v; render(); } }, String(visible(s, v).length)))))));
+  renderList();
+}
+function renderList() {
+  const d = SECTIONS[section], items = visible(section, view).filter(x => textOf(section, x).includes(query));
+  $('title').textContent = d.name + (view ? ` ברמה ${VIEWS[view]}` : '');
+  $('count').textContent = d.pair ? 'מופיע בכל הרמות' : view === 'spicy' ? 'כולל את התוכן של זוגות ושל כל הרמות' : view ? 'כולל את התוכן של כל הרמות' : '';
+  $('ai').hidden = !d.ai;
+  const known = new Map(base[section].map(x => [x._k, JSON.stringify(x)]));
+  if (!items.length) {
+    $('list').replaceChildren(el('li', { className: 'empty', style: 'display:block' }, query ? 'אין תוצאות לחיפוש הזה.' : 'אין כאן תוכן. לחץ על "הוסף" כדי להתחיל.'));
+    return;
+  }
+  $('list').replaceChildren(...items.map(x => {
+    const meta = [];
+    if (d.typed) meta.push(TYPES[x.type], GENDERS[x.gender]);
+    if (x.personalized) meta.push('מופיע רק כשהוזן שם');
+    const mark = !known.has(x._k) ? 'חדש' : known.get(x._k) !== JSON.stringify(x) ? 'שונה' : '';
+    const row = el('li', {},
+      el('div', {}, el('p', {}, textOf(section, x)),
+        meta.length || mark ? el('div', { className: 'meta' }, meta.join(' · '), mark ? el('b', {}, (meta.length ? ' · ' : '') + mark) : null) : null),
+      el('div', { className: 'act' },
+        d.pair ? null : select(LEVELS, x.level, { 'aria-label': 'רמה', onchange: e => { x.level = e.target.value; touched(); } }),
+        el('button', { className: 'quiet', onclick: () => editItem(x) }, 'ערוך'),
+        el('button', { className: 'quiet danger', onclick: () => removeItem(x) }, 'מחק')));
+    if (!d.pair) row.style.setProperty('--c', `var(--${x.level})`);
+    return row;
+  }));
+}
+function removeItem(x) {
+  const s = section, i = draft[s].indexOf(x);
+  draft[s].splice(i, 1); touched();
+  toast('נמחק', 'בטל מחיקה', () => { draft[s].splice(i, 0, x); touched(); });
+}
 
-        // Files saved before v2.0.2 used other level names
-        const oldLevels = { hot: 'couple', deep: 'couple', wild: 'spicy' };
+// ── Edit ──
+const httpsURL = s => { try { return new URL(s).protocol === 'https:' && !/["'()\s\\]/.test(s); } catch { return false; } };
+function editItem(x) {
+  const s = section, d = SECTIONS[s], err = el('p', { className: 'err', role: 'alert' }), f = {};
+  if (d.pair) for (const k of ['opt1', 'opt2', 'img1', 'img2']) f[k] = el('input', { value: x?.[k] || '', dir: k.startsWith('img') ? 'ltr' : 'rtl' });
+  else {
+    f[d.text] = el(d.lotto ? 'input' : 'textarea', { value: x?.[d.text] || '' });
+    f.level = select(LEVELS, x?.level || view || 'all');
+    if (d.typed) { f.type = select(TYPES, x?.type || 'truth'); f.gender = select(GENDERS, x?.gender || 'unisex'); }
+  }
+  const save = e => {
+    e.preventDefault();
+    const v = Object.fromEntries(Object.entries(f).map(([k, i]) => [k, i.value.trim()]));
+    if (Object.values(v).some(t => !t)) { err.textContent = 'מלא את כל השדות.'; return; }
+    if (d.pair && !(httpsURL(v.img1) && httpsURL(v.img2))) { err.textContent = 'קישור לתמונה צריך להתחיל ב-https:// ובלי רווחים או סוגריים.'; return; }
+    if (s === 'timer_missions' && v.content.includes('[שם]')) { err.textContent = 'במשימות טיימר אי אפשר להשתמש ב-[שם].'; return; }
+    if (x) Object.assign(x, v);
+    else {
+      x = d.typed ? { id: nextId(), type: '', content: '', level: '', gender: '' }
+        : s === 'timer_missions' ? { id: nextId(), content: '', level: '', gender: 'unisex', type: 'task' } : {};
+      Object.assign(x, v, { _k: newKey() }); draft[s].push(x);
+    }
+    markPersonal(s, x); closeDialog(); touched();
+  };
+  openDialog(el('form', { onsubmit: save },
+    el('h2', {}, x ? `עריכת ${d.one}` : `הוספה: ${d.name}`),
+    ...(d.pair ? [
+      el('div', { className: 'two' }, field('אפשרות ראשונה', f.opt1), field('אפשרות שנייה', f.opt2)),
+      field('קישור לתמונה ראשונה', f.img1), field('קישור לתמונה שנייה', f.img2)
+    ] : [
+      field('טקסט', f[d.text]),
+      d.typed ? el('p', { className: 'hint' }, 'אפשר לכתוב [שם] במקום שם הפרטנר. התוכן יופיע רק אם הוזן שם.') : null,
+      field('רמה', f.level),
+      d.typed ? el('div', { className: 'two' }, field('סוג', f.type), field('למי', f.gender)) : null
+    ]).filter(Boolean),
+    err, el('div', { className: 'end' }, el('button', { className: 'primary' }, x ? 'שמור' : 'הוסף'), cancelBtn())));
+}
+function markPersonal(s, x) {
+  if (!SECTIONS[s].typed) return;
+  if (x.content.includes('[שם]')) x.personalized = true; else delete x.personalized;
+}
 
-        function loadFile(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                try {
-                    const parsed = JSON.parse(e.target.result);
-                    if (!parsed.cube || !Array.isArray(parsed.cube)) throw new Error('המפתח "cube" חסר או לא תקין');
-                    parsed.cube.forEach(q => { q.level = oldLevels[q.level] || q.level; });
-                    data = parsed;
-                    renderAll();
-                    showToast(`נטענו ${data.cube.length} שאלות בהצלחה ✓`);
-                } catch (err) {
-                    alert('שגיאה בטעינת הקובץ:\n' + err.message);
-                }
-            };
-            reader.readAsText(file, 'UTF-8');
-            event.target.value = '';
-        }
+// ── Claude generator ──
+function openAI() {
+  const s = section, d = SECTIONS[s], err = el('p', { className: 'err', role: 'alert' });
+  const key = el('input', { type: 'password', autocomplete: 'off', dir: 'ltr' });
+  const count = select({ 5: '5', 10: '10', 15: '15', 20: '20' }, '10'), level = select(LEVELS, view || 'all');
+  const type = select({ mixed: 'מעורב', ...TYPES }, 'mixed'), gender = select(GENDERS, 'unisex'), theme = el('input', { placeholder: 'למשל: טיולים, אוכל, ילדות' });
+  const go = el('button', { className: 'primary' }, 'צור');
+  openDialog(el('form', { onsubmit: async e => {
+    e.preventDefault(); err.textContent = ''; go.disabled = true; go.textContent = 'יוצר...';
+    try {
+      const entered = key.value.trim();
+      if (!secrets.claude && !entered) throw new Error('הזן מפתח API של Claude.');
+      const items = await generate(s, entered || secrets.claude, { count: count.value, level: level.value, type: type.value, gender: gender.value, theme: theme.value.trim() });
+      if (!secrets) return;                         // locked while waiting
+      if (entered) { secrets.claude = entered; await saveVault(); }
+      if ($('dlg').open) showGenerated(s, items);
+    } catch (ex) { err.textContent = ex.message; }
+    finally { go.disabled = false; go.textContent = 'צור'; }
+  } },
+    el('h2', {}, `יצירת תוכן: ${d.name}`),
+    secrets.claude ? null : field('מפתח API של Claude (נשמר מוצפן במכשיר הזה)', key),
+    el('div', { className: 'two' }, field('כמות', count), field('רמה', level)),
+    d.typed ? el('div', { className: 'two' }, field('סוג', type), field('למי', gender)) : null,
+    field('נושא (לא חובה)', theme), err,
+    el('div', { className: 'end' }, go, cancelBtn(),
+      secrets.claude ? el('button', { type: 'button', className: 'quiet', onclick: async () => { delete secrets.claude; await saveVault(); openAI(); } }, 'החלף מפתח') : null)));
+}
+async function generate(s, apiKey, o) {
+  const who = { all: 'מתאים לכל רמה, כולל דייט ראשון', date: 'דייט ראשון של אנשים שלא מכירים. בלי תוכן מיני ובלי הנחה על עבר משותף', couple: 'זוג קיים, אינטימי ומחבר', spicy: 'זוג קיים שרוצה תוכן נועז וחושני, בלי תיאור מיני מפורש' }[o.level];
+  const kind = s === 'timer_missions' ? 'משימות קצרות לביצוע תוך פחות מדקה, מנוסחות בצורת מקור ("לספר", "למצוא")'
+    : { mixed: 'חצי שאלות (truth) וחצי משימות (dare)', truth: 'שאלות (truth) בלבד', dare: 'משימות (dare) בלבד' }[o.type];
+  const to = { unisex: 'לשני המינים, בסיומות כמו "דבר\\י" ו"את\\ה"', male: 'בלשון זכר', female: 'בלשון נקבה' }[o.gender];
+  const prompt = `אתה כותב תוכן בעברית למשחק הדייטים "דייט או חובה".
+צור ${o.count} פריטים: ${kind}.
+קהל: ${who}.
+ניסוח: ${s === 'timer_missions' ? 'ניטרלי' : to}.${o.theme ? `\nנושא: ${o.theme}.` : ''}
+כתוב בעברית טבעית, קצרה ומשעשעת. אל תחזור על הפריטים הקיימים:
+${draft[s].map(x => '- ' + x.content).join('\n')}
 
-        function renderAll() {
-            updateStats();
-            renderList();
-            document.getElementById('statsBar').classList.remove('hidden');
-            document.getElementById('controlBar').classList.remove('hidden');
-            document.getElementById('emptyState').classList.add('hidden');
-            document.getElementById('questionsList').classList.remove('hidden');
-        }
+החזר רק מערך JSON, בלי טקסט נוסף, בתבנית: [{"content":"...","type":"truth"}]`;
+  let res;
+  try {
+    res = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST',
+      headers: { 'x-api-key': apiKey, 'anthropic-version': '2023-06-01', 'content-type': 'application/json', 'anthropic-dangerous-direct-browser-access': 'true' },
+      body: JSON.stringify({ model: 'claude-haiku-5-5', max_tokens: 8000, output_config: { effort: 'low' }, messages: [{ role: 'user', content: prompt }] }) });
+  } catch { throw new Error('אין חיבור ל-Claude. נסה שוב.'); }
+  const json = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(res.status === 401 ? 'מפתח ה-API של Claude לא תקין.' : `Claude החזיר שגיאה: ${json.error?.message || res.status}`);
+  if (json.stop_reason === 'refusal') throw new Error('Claude סירב לבקשה. נסה נושא או רמה אחרים.');
+  if (json.stop_reason === 'max_tokens') throw new Error('התשובה נקטעה. נסה כמות קטנה יותר.');
+  const text = json.content.filter(b => b.type === 'text').map(b => b.text).join('');
+  let arr; try { arr = JSON.parse(text.match(/\[[\s\S]*\]/)[0]); } catch { throw new Error('התשובה של Claude לא הייתה תקינה. נסה שוב.'); }
+  const items = arr.filter(x => typeof x?.content === 'string' && x.content.trim()).map(x => s === 'timer_missions'
+    ? { content: x.content.trim(), level: o.level, gender: 'unisex', type: 'task' }
+    : { type: o.type !== 'mixed' ? o.type : x.type === 'dare' ? 'dare' : 'truth', content: x.content.trim(), level: o.level, gender: o.gender });
+  if (!items.length) throw new Error('Claude לא החזיר תוכן. נסה שוב.');
+  return items;
+}
+function showGenerated(s, items) {
+  const rows = items.map(x => ({ x, on: el('input', { type: 'checkbox', checked: true, 'aria-label': 'הוסף פריט זה' }), t: el('textarea', { value: x.content, 'aria-label': 'טקסט', style: 'min-height:64px' }) }));
+  openDialog(el('form', { onsubmit: e => {
+    e.preventDefault(); let n = 0;
+    for (const r of rows) if (r.on.checked && r.t.value.trim()) {
+      const x = { id: nextId(), ...r.x, content: r.t.value.trim(), _k: newKey() }; markPersonal(s, x); draft[s].push(x); n++;
+    }
+    closeDialog(); touched(); toast(`נוספו ${n} לטיוטה`);
+  } }, el('h2', {}, 'בחר מה להוסיף'), ...rows.map(r => el('div', { className: 'pick' }, r.on, r.t)),
+    el('div', { className: 'end' }, el('button', { className: 'primary' }, 'הוסף לטיוטה'), cancelBtn())));
+}
 
-        function updateStats() {
-            const items = data.cube;
-            document.getElementById('statTotal').textContent  = items.length;
-            document.getElementById('statTruth').textContent  = items.filter(x => x.type === 'truth').length;
-            document.getElementById('statDare').textContent   = items.filter(x => x.type === 'dare').length;
-            document.getElementById('statUnisex').textContent = items.filter(x => x.gender === 'unisex').length;
-            document.getElementById('statMale').textContent   = items.filter(x => x.gender === 'male').length;
-            document.getElementById('statFemale').textContent = items.filter(x => x.gender === 'female').length;
-        }
+// ── Publish ──
+function openPublish() {
+  const list = changes(), bad = problems(), err = el('p', { className: 'err', role: 'alert' }, bad.length ? `אי אפשר לפרסם. ${bad.join('. ')}.` : '');
+  const go = el('button', { className: 'primary', disabled: !!bad.length }, 'פרסם לאתר');
+  openDialog(el('form', { onsubmit: async e => {
+    e.preventDefault(); if (publishing) return;
+    publishing = true; go.disabled = true; go.textContent = 'מפרסם...'; err.textContent = '';
+    const sent = structuredClone(draft), json = toJSON(sent);
+    try {
+      const count = k => list.filter(c => c.kind === k).length;
+      const r = await github('PUT', API, { branch: BRANCH, sha,
+        message: `Update game content (${count('נוסף')} added, ${count('שונה')} changed, ${count('נמחק')} removed)`,
+        content: b64(new TextEncoder().encode(JSON.stringify(json, null, 2) + '\n')) });
+      sha = r.content.sha; base = sent; store.del(DRAFT); publishing = false;
+      closeDialog(); touched(); watchLive(json);
+    } catch (ex) {
+      publishing = false;
+      if (ex.status === 409 || ex.status === 422) conflict(); else { err.textContent = ex.message; go.disabled = false; go.textContent = 'פרסם לאתר'; }
+    }
+  } }, el('h2', {}, 'מה ישתנה באתר'),
+    el('ul', { className: 'changes' }, ...list.map(c => el('li', {}, el('div', { className: 'meta' }, `${c.kind} · ${SECTIONS[c.s].name}${c.x.level ? ' · ' + LEVELS[c.x.level] : ''}`), textOf(c.s, c.x)))),
+    err, el('div', { className: 'end' }, go, cancelBtn('המשך לערוך'))));
+}
+async function watchLive(json) {
+  const run = ++liveRun, want = JSON.stringify(json);
+  setState('פורסם. האתר מתעדכן, בדרך כלל תוך דקה או שתיים');
+  for (let i = 0; i < 40; i++) {
+    await new Promise(r => setTimeout(r, 6000));
+    if (run !== liveRun) return;
+    try { const r = await fetch(`${LIVE}?t=${Date.now()}`, { cache: 'no-store' }); if (r.ok && JSON.stringify(await r.json()) === want) { if (run === liveRun) setState('השינויים באוויר', 'live'); return; } } catch {}
+  }
+  if (run === liveRun) setState('פורסם, אבל האתר עוד לא התעדכן. בדוק שוב בעוד כמה דקות', 'bad');
+}
+function conflict() {
+  openDialog(el('h2', {}, 'התוכן באתר השתנה בינתיים'),
+    el('p', { style: 'margin:12px 0' }, 'מישהו פרסם שינוי ממקום אחר, ולכן הטיוטה לא פורסמה. הורד אותה כגיבוי, טען את התוכן החדש ובצע בו את השינויים שוב.'),
+    el('div', { className: 'end' }, el('button', { className: 'primary', onclick: download }, 'הורד טיוטה'),
+      el('button', { className: 'danger', onclick: async e => {
+        e.target.disabled = true;
+        try { const r = await fetchContent(); sha = r.sha; base = toModel(r.content); draft = structuredClone(base); closeDialog(); touched(); }
+        catch (ex) { e.target.disabled = false; toast(ex.message); }
+      } }, 'מחק טיוטה וטען חדש'), cancelBtn('סגור')));
+}
 
-        function renderList() {
-            const list = document.getElementById('questionsList');
-            let items = data.cube;
-            if (filters.type !== 'all')   items = items.filter(x => x.type === filters.type);
-            if (filters.gender !== 'all') items = items.filter(x => x.gender === filters.gender);
+// ── More menu: backup, restore, key ──
+function download() {
+  const a = el('a', { href: URL.createObjectURL(new Blob([JSON.stringify(toJSON(draft), null, 2) + '\n'], { type: 'application/json' })), download: FILE });
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+function checkFile(j) {
+  const oldLevels = { hot: 'couple', deep: 'couple', wild: 'spicy' }, bad = m => { throw new Error(m); };
+  if (!j?.lotto) bad('חסר החלק lotto בקובץ.');
+  j.lotto = Object.fromEntries(['actions', 'parts'].map(k => [k, (j.lotto[k] || []).map(x => typeof x === 'string' ? { text: x, level: 'all' } : x)]));
+  for (const s of ['cube', 'cards', 'timer_missions', 'this_or_that']) if (!Array.isArray(j[s])) bad(`חסר החלק ${s} בקובץ.`);
+  for (const x of [...j.cube, ...j.cards, ...j.timer_missions, ...j.lotto.actions, ...j.lotto.parts]) {
+    x.level = oldLevels[x.level] || x.level;
+    if (!LEVELS[x.level] || typeof (x.content ?? x.text) !== 'string') bad('יש בקובץ פריט בלי טקסט או בלי רמה תקינה.');
+  }
+  for (const s of ['cube', 'cards', 'timer_missions']) if (j[s].some(x => !Number.isInteger(x.id)) || new Set(j[s].map(x => x.id)).size !== j[s].length) bad(`יש מספרים חסרים או כפולים בחלק ${s}.`);
+  for (const x of [...j.cube, ...j.cards]) if (!TYPES[x.type] || !GENDERS[x.gender]) bad('יש בקובץ פריט בלי סוג או מין תקינים.');
+  for (const x of j.this_or_that) if (!x.opt1 || !x.opt2 || !httpsURL(x.img1) || !httpsURL(x.img2)) bad('יש בקובץ זוג "זה או זה" לא תקין.');
+  return j;
+}
+function openMore() {
+  const err = el('p', { className: 'err', role: 'alert' });
+  const file = el('input', { type: 'file', accept: '.json,application/json', onchange: async () => {
+    try {
+      const m = toModel(checkFile(JSON.parse(await file.files[0].text())));
+      // Keep identity with the published items, so the change list stays accurate
+      for (const s in SECTIONS) {
+        const id = x => x.id ?? textOf(s, x), old = new Map(base[s].map(x => [id(x), x._k]));
+        for (const x of m[s]) { const k = old.get(id(x)); old.delete(id(x)); x._k = k || newKey(); }
+      }
+      draft = m; closeDialog(); touched(); toast('הקובץ נטען לטיוטה');
+    } catch (ex) { err.textContent = ex instanceof SyntaxError ? 'הקובץ אינו JSON תקין.' : ex.message; }
+  } });
+  openDialog(el('form', { onsubmit: e => e.preventDefault() }, el('h2', {}, 'עוד'),
+    el('button', { type: 'button', onclick: download }, 'הורד גיבוי של התוכן'),
+    field('טען תוכן מקובץ (מחליף את הטיוטה)', file), err,
+    changes().length ? el('button', { type: 'button', className: 'danger', onclick: () => { const old = draft; draft = structuredClone(base); closeDialog(); touched(); toast('השינויים בוטלו', 'החזר', () => { draft = old; touched(); }); } }, 'בטל את כל השינויים שלא פורסמו') : null,
+    el('a', { href: `https://github.com/${REPO}/commits/${BRANCH}/${FILE}`, target: '_blank', rel: 'noopener' }, 'היסטוריית השינויים ב-GitHub'),
+    el('a', { href: './', target: '_blank', rel: 'noopener' }, 'פתח את המשחק'),
+    el('div', { className: 'end' }, cancelBtn('סגור'))));
+}
 
-            if (items.length === 0) {
-                list.innerHTML = '<div class="glass rounded-xl p-10 text-center text-white/30">אין שאלות התואמות לסינון</div>';
-                return;
-            }
-
-            list.innerHTML = items.map(q => `
-                <div class="question-row glass rounded-xl p-4 border ${q.type === 'truth' ? 'card-truth' : 'card-dare'}">
-                    <div class="flex items-start gap-3">
-                        <div class="flex-1 min-w-0">
-                            <div class="flex flex-wrap gap-1.5 mb-2">
-                                <span class="tag-${q.type} text-xs px-2 py-0.5 rounded-full font-bold">${q.type === 'truth' ? '💬 אמת' : '⚡ אומץ'}</span>
-                                <span class="tag-${q.gender} text-xs px-2 py-0.5 rounded-full">${genderLabel(q.gender)}</span>
-                                ${q.level !== 'all' ? `<span class="text-xs px-2 py-0.5 rounded-full bg-white/8 text-white/40">${q.level}</span>` : ''}
-                                <span class="text-xs text-white/15 mr-1">#${q.id}</span>
-                            </div>
-                            <p class="text-white/85 text-sm leading-relaxed">${escapeHtml(q.content)}</p>
-                        </div>
-                        <div class="flex gap-1 shrink-0">
-                            <button onclick="openEditModal(${q.id})"
-                                class="text-white/25 hover:text-cyan-400 transition-colors p-2 rounded-lg hover:bg-cyan-400/10" title="עריכה">
-                                <i class="fa fa-pen text-xs"></i>
-                            </button>
-                            <button onclick="openDeleteConfirm(${q.id})"
-                                class="text-white/25 hover:text-red-400 transition-colors p-2 rounded-lg hover:bg-red-400/10" title="מחיקה">
-                                <i class="fa fa-trash text-xs"></i>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        function genderLabel(g) {
-            if (g === 'male')   return '♂ זכר';
-            if (g === 'female') return '♀ נקבה';
-            return '⚥ Unisex';
-        }
-
-        function escapeHtml(str) {
-            return str
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;');
-        }
-
-        function setFilter(group, value) {
-            filters[group] = value;
-            document.querySelectorAll(`.filter-btn[data-group="${group}"]`).forEach(btn => {
-                btn.classList.remove('filter-active');
-            });
-            document.getElementById(`f-${group}-${value}`).classList.add('filter-active');
-            renderList();
-        }
-
-        function openAddModal() {
-            editingId = null;
-            document.getElementById('modalTitle').textContent = '✨ שאלה חדשה';
-            document.getElementById('editContent').value = '';
-            document.getElementById('editType').value   = 'truth';
-            document.getElementById('editGender').value = 'unisex';
-            document.getElementById('editLevel').value  = 'all';
-            document.getElementById('modal').classList.remove('hidden');
-            setTimeout(() => document.getElementById('editContent').focus(), 50);
-        }
-
-        function openEditModal(id) {
-            const q = data.cube.find(x => x.id === id);
-            if (!q) return;
-            editingId = id;
-            document.getElementById('modalTitle').textContent = '✏️ עריכת שאלה';
-            document.getElementById('editContent').value = q.content;
-            document.getElementById('editType').value   = q.type;
-            document.getElementById('editGender').value = q.gender;
-            document.getElementById('editLevel').value  = q.level;
-            document.getElementById('modal').classList.remove('hidden');
-            setTimeout(() => document.getElementById('editContent').focus(), 50);
-        }
-
-        function saveModal() {
-            const content = document.getElementById('editContent').value.trim();
-            if (!content) { alert('יש להזין תוכן לשאלה'); return; }
-
-            if (editingId !== null) {
-                const q = data.cube.find(x => x.id === editingId);
-                q.content = content;
-                q.type    = document.getElementById('editType').value;
-                q.gender  = document.getElementById('editGender').value;
-                q.level   = document.getElementById('editLevel').value;
-                showToast('שאלה עודכנה ✓');
-            } else {
-                const maxId = data.cube.length > 0 ? Math.max(...data.cube.map(x => x.id)) : 500;
-                data.cube.push({
-                    id:      maxId + 1,
-                    type:    document.getElementById('editType').value,
-                    content: content,
-                    level:   document.getElementById('editLevel').value,
-                    gender:  document.getElementById('editGender').value
-                });
-                showToast('שאלה נוספה ✓');
-            }
-
-            closeModal();
-            renderAll();
-        }
-
-        function closeModal() {
-            document.getElementById('modal').classList.add('hidden');
-            editingId = null;
-        }
-
-        function openDeleteConfirm(id) {
-            const q = data.cube.find(x => x.id === id);
-            if (!q) return;
-            deletingId = id;
-            const preview = q.content.length > 70 ? q.content.slice(0, 70) + '...' : q.content;
-            document.getElementById('confirmText').textContent = preview;
-            document.getElementById('confirmModal').classList.remove('hidden');
-        }
-
-        function confirmDelete() {
-            data.cube = data.cube.filter(x => x.id !== deletingId);
-            closeConfirm();
-            renderAll();
-            showToast('שאלה נמחקה');
-        }
-
-        function closeConfirm() {
-            document.getElementById('confirmModal').classList.add('hidden');
-            deletingId = null;
-        }
-
-        function exportJSON() {
-            if (!data) { alert('אין נתונים לייצוא. טעינת JSON קודם.'); return; }
-            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-            const url  = URL.createObjectURL(blob);
-            const a    = document.createElement('a');
-            a.href     = url;
-            a.download = 'gamecontent.json';
-            a.click();
-            URL.revokeObjectURL(url);
-            showToast('הקובץ הורד בהצלחה ✓');
-        }
-
-        function showToast(msg) {
-            const existing = document.querySelector('.toast');
-            if (existing) existing.remove();
-            const el = document.createElement('div');
-            el.className = 'toast';
-            el.textContent = msg;
-            document.body.appendChild(el);
-            setTimeout(() => el.remove(), 2500);
-        }
-
-        // Close modals on backdrop click
-        document.getElementById('modal').addEventListener('click', function(e) {
-            if (e.target === this) closeModal();
-        });
-        document.getElementById('confirmModal').addEventListener('click', function(e) {
-            if (e.target === this) closeConfirm();
-        });
-
-        // Keyboard shortcuts
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') { closeModal(); closeConfirm(); }
-        });
-
-        // ─── AI Generator ────────────────────────────────────────────────────
-        let generatedQuestions = [];
-
-        function toggleAIPanel() {
-            document.getElementById('ai-panel').classList.toggle('hidden');
-        }
-
-        function saveApiKey() {
-            const key = document.getElementById('api-key-input').value.trim();
-            if (!key) { showToast('❌ הכנס מפתח תחילה'); return; }
-            try { localStorage.setItem('dof_api_key', key); } catch(e) {}
-            showToast('🔑 מפתח נשמר');
-        }
-
-        async function generateAI() {
-            const apiKey = document.getElementById('api-key-input').value.trim();
-            if (!apiKey) { showToast('❌ הכנס API Key תחילה'); return; }
-            if (!data)   { showToast('❌ טען קובץ JSON תחילה'); return; }
-
-            const count  = document.getElementById('gen-count').value;
-            const type   = document.getElementById('gen-type').value;
-            const gender = document.getElementById('gen-gender').value;
-            const level  = document.getElementById('gen-level').value;
-            const theme  = document.getElementById('gen-theme').value.trim();
-
-            const typeInstruction = type === 'mixed'
-                ? 'ערבוב של truth ו-dare בערך שווה'
-                : `מסוג ${type} בלבד`;
-
-            const prompt = `אתה כותב יצירתי למשחק היכרויות בעברית "דייט או חובה" (Truth or Dare לדייטים).
-צור ${count} שאלות/משימות ייחודיות (${typeInstruction}), לשחקנים ${gender}, ברמת ${level}.${theme ? `\nנושא: ${theme}.` : ''}
-
-כללים חשובים:
-- כתוב בעברית בלבד
-- לשאלות unisex: השתמש בסיומת גבר\\אשה (למשל: "דבר\\י", "ספר\\י", "את\\ה", "הלכת\\הלכת")
-- truth: שאלות אישיות, מעמיקות, חושפות, מעניינות
-- dare: משימות כיפיות, קצת אמיצות, מתאימות לדייט רומנטי
-- all=מתאים לכל רמה כולל דייט ראשון, date=רק לדייט ראשון של אנשים שלא מכירים, couple=לזוגות קיימים, spicy=נועז לזוגות
-
-החזר JSON בלבד, ללא הסברים או טקסט נוסף:
-[{"content":"...","type":"truth","gender":"unisex","level":"all"},...]`;
-
-            const btn = document.getElementById('gen-btn');
-            btn.disabled = true;
-            btn.textContent = '⏳ יוצר...';
-
-            try {
-                const res = await fetch('https://api.anthropic.com/v1/messages', {
-                    method: 'POST',
-                    headers: {
-                        'x-api-key': apiKey,
-                        'anthropic-version': '2023-06-01',
-                        'content-type': 'application/json',
-                        'anthropic-dangerous-direct-browser-access': 'true'
-                    },
-                    body: JSON.stringify({
-                        model: 'claude-haiku-5-5',
-                        max_tokens: 8000, // includes thinking tokens
-                        output_config: { effort: 'low' },
-                        messages: [{ role: 'user', content: prompt }]
-                    })
-                });
-
-                if (!res.ok) {
-                    const errJson = await res.json().catch(() => ({}));
-                    throw new Error(errJson.error?.message || `שגיאת API: ${res.status}`);
-                }
-
-                const json      = await res.json();
-                if (json.stop_reason === 'refusal') throw new Error('Claude סירב לבקשה. נסה נושא או רמה אחרים');
-                if (json.stop_reason === 'max_tokens') throw new Error('התשובה נקטעה. נסה פחות שאלות');
-                // The response can begin with thinking blocks, so pick text blocks by type
-                const text      = json.content.filter(b => b.type === 'text').map(b => b.text).join('');
-                const match     = text.match(/\[[\s\S]*\]/);
-                if (!match) throw new Error('Claude לא החזיר JSON תקין');
-                const generated = JSON.parse(match[0]);
-
-                showGeneratedPreview(generated);
-                showToast(`✅ נוצרו ${generated.length} שאלות`);
-            } catch (e) {
-                showToast('❌ ' + e.message);
-            } finally {
-                btn.disabled = false;
-                btn.textContent = '✨ צור שאלות';
-            }
-        }
-
-        function showGeneratedPreview(questions) {
-            generatedQuestions = questions;
-            const list = document.getElementById('ai-preview-list');
-            list.innerHTML = questions.map((q, i) => `
-                <div class="flex gap-3 items-start p-3 rounded-xl" style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.06)">
-                    <input type="checkbox" id="gen-check-${i}" checked
-                        class="mt-1 shrink-0" style="accent-color:#00f3ff; width:16px; height:16px; cursor:pointer">
-                    <div class="flex-1 min-w-0">
-                        <textarea id="gen-text-${i}" rows="2"
-                            class="w-full text-sm resize-none"
-                            style="background:transparent; border:none; border-bottom:1px solid rgba(255,255,255,0.08); border-radius:0; padding:0 0 6px 0; outline:none"
-                        >${escapeHtml(q.content)}</textarea>
-                        <div class="flex gap-1 mt-1.5 flex-wrap">
-                            <span class="tag-${q.type} text-xs px-2 py-0.5 rounded-full font-bold">${q.type === 'truth' ? '💬 אמת' : '⚡ אומץ'}</span>
-                            <span class="tag-${q.gender} text-xs px-2 py-0.5 rounded-full">${genderLabel(q.gender)}</span>
-                            <span class="text-xs px-2 py-0.5 rounded-full" style="background:rgba(255,215,0,0.1); color:#ffd700">${q.level}</span>
-                        </div>
-                    </div>
-                </div>
-            `).join('');
-            document.getElementById('ai-preview').classList.remove('hidden');
-        }
-
-        function addAllGenerated() {
-            if (!data) { showToast('❌ טען JSON תחילה'); return; }
-            let maxId = data.cube.length ? Math.max(...data.cube.map(x => x.id)) : 500;
-            let added = 0;
-            generatedQuestions.forEach((q, i) => {
-                const cb = document.getElementById(`gen-check-${i}`);
-                const ta = document.getElementById(`gen-text-${i}`);
-                if (cb?.checked) {
-                    maxId++;
-                    data.cube.push({
-                        id:      maxId,
-                        type:    q.type,
-                        content: ta ? ta.value.trim() : q.content,
-                        level:   q.level,
-                        gender:  q.gender
-                    });
-                    added++;
-                }
-            });
-            renderAll();
-            document.getElementById('ai-preview').classList.add('hidden');
-            generatedQuestions = [];
-            showToast(`✅ נוספו ${added} שאלות לרשימה`);
-        }
-
-        // Pre-fill API key from localStorage on load
-        document.addEventListener('DOMContentLoaded', () => {
-            try {
-                const saved = localStorage.getItem('dof_api_key');
-                if (saved) document.getElementById('api-key-input').value = saved;
-            } catch(e) {}
-        });
-    </script>
+// ── Login ──
+function showLogin(message = '') {
+  const setup = !store.get(VAULT), err = el('p', { className: 'err', role: 'alert' }, message);
+  const pass = el('input', { type: 'password', required: true, autocomplete: setup ? 'new-password' : 'current-password' });
+  const again = el('input', { type: 'password', required: true, autocomplete: 'new-password' });
+  const token = el('input', { type: 'password', required: true, autocomplete: 'off', dir: 'ltr', placeholder: 'github_pat_...' });
+  const go = el('button', { className: 'primary' }, setup ? 'שמור והיכנס' : 'היכנס');
+  const submit = async e => {
+    e.preventDefault(); err.textContent = ''; go.disabled = true;
+    try {
+      if (!window.crypto?.subtle) throw new Error('פתח את הדף בכתובת https.');
+      if (setup) {
+        if (pass.value.length < 10) throw new Error('בחר סיסמה של 10 תווים לפחות.');
+        if (pass.value !== again.value) throw new Error('הסיסמאות לא זהות.');
+        const t = token.value.trim(), r = await fetchContent(t);
+        vaultSalt = crypto.getRandomValues(new Uint8Array(16)); vaultKey = await deriveKey(pass.value, vaultSalt);
+        secrets = { token: t }; await saveVault(); store.del('dof_api_key'); // the old page kept this key unencrypted
+        enter(r);
+      } else {
+        try { await openVault(pass.value); } catch { throw new Error('הסיסמה לא נכונה.'); }
+        enter(await fetchContent());
+      }
+    } catch (ex) { secrets = vaultKey = null; err.textContent = ex.message; go.disabled = false; }
+  };
+  $('login').replaceChildren(el('form', { onsubmit: submit },
+    el('h1', {}, setup ? 'הגדרת הכניסה' : 'ניהול תוכן'),
+    setup ? el('p', { className: 'hint' }, 'פעם אחת בכל מכשיר. אחר כך נכנסים רק עם הסיסמה.') : null,
+    setup ? el('ol', {},
+      el('li', {}, el('a', { href: TOKEN_URL, target: '_blank', rel: 'noopener' }, 'צור מפתח ב-GitHub'), ' מסוג Fine-grained token.'),
+      el('li', {}, 'ב-Repository access בחר Only select repositories, ואז DateOrFall.'),
+      el('li', {}, 'ב-Permissions הוסף Contents עם הרשאת Read and write.'),
+      el('li', {}, 'העתק את המפתח והדבק כאן.')) : null,
+    setup ? field('מפתח GitHub', token) : null,
+    field(setup ? 'סיסמה חדשה' : 'סיסמה', pass), setup ? field('אותה סיסמה שוב', again) : null,
+    err, go,
+    setup ? el('p', { className: 'hint' }, 'המפתח נשמר מוצפן במכשיר הזה בלבד. הסיסמה לא נשמרת בשום מקום.')
+      : el('button', { type: 'button', className: 'quiet', onclick: () => openDialog(el('h2', {}, 'לאפס את הכניסה?'),
+          el('p', { style: 'margin:12px 0' }, 'המפתחות השמורים במכשיר הזה יימחקו, ותצטרך להזין מפתח GitHub ולבחור סיסמה חדשה. התוכן והטיוטה לא יימחקו.'),
+          el('div', { className: 'end' }, el('button', { className: 'danger', onclick: () => { store.del(VAULT); closeDialog(); showLogin(); } }, 'אפס כניסה'), cancelBtn())) },
+        'שכחתי סיסמה או שהמפתח פג')));
+  $('app').hidden = true; $('login').hidden = false; (setup ? token : pass).focus();
+}
+function enter(r) {
+  sha = r.sha; base = toModel(r.content); draft = structuredClone(base); publishing = false;
+  const saved = store.get(DRAFT);
+  if (saved) draft = saved.draft;
+  $('login').hidden = true; $('login').replaceChildren(); $('app').hidden = false;
+  resetIdle(); render();
+  if (saved && saved.sha !== sha) { sha = saved.sha; conflict(); }
+  else if (saved) toast('הטיוטה הקודמת נטענה');
+}
+function lock(message) {
+  clearTimeout(idleTimer); liveRun++;
+  secrets = vaultKey = vaultSalt = null; closeDialog(); $('dlg').replaceChildren(); $('toast').hidden = true;
+  showLogin(message);
+}
+function resetIdle() {
+  if (!secrets) return;
+  clearTimeout(idleTimer); idleTimer = setTimeout(() => lock('הדף ננעל אחרי חצי שעה בלי פעילות. הטיוטה נשמרה.'), IDLE_MS);
+}
+for (const ev of ['pointerdown', 'keydown']) document.addEventListener(ev, resetIdle);
+$('search').addEventListener('input', e => { query = e.target.value.trim(); renderList(); });
+$('add').addEventListener('click', () => editItem(null));
+$('ai').addEventListener('click', openAI);
+$('publish').addEventListener('click', openPublish);
+$('more').addEventListener('click', openMore);
+$('lock').addEventListener('click', () => lock());
+showLogin();
+</script>
 </body>
 </html>
