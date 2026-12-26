@@ -123,10 +123,10 @@ const TOKEN_URL = 'https://github.com/settings/personal-access-tokens/new';
 const VAULT = 'dof_admin_vault', DRAFT = 'dof_admin_draft';
 const IDLE_MS = 30 * 60 * 1000;
 
-const LEVELS = { all: 'כל הרמות', date: 'רק דייט ראשון', couple: 'זוגות ונועז', spicy: 'רק נועז' };
+const LEVELS = { all: 'כל הרמות', date: 'דייט ראשון', couple: 'זוגות', spicy: 'נועז' };
 const VIEWS = { '': 'הכול', date: 'דייט ראשון', couple: 'זוגות', spicy: 'נועז' };
 // Must match levelIncludes in index.html
-const INCLUDES = { date: ['all', 'date'], couple: ['all', 'couple'], spicy: ['all', 'couple', 'spicy'] };
+const INCLUDES = { date: ['all', 'date'], couple: ['all', 'couple'], spicy: ['all', 'spicy'] };
 const TYPES = { truth: 'אמת', dare: 'חובה' };
 const GENDERS = { unisex: 'לכולם', male: 'לגבר', female: 'לאישה' };
 const SECTIONS = {
@@ -309,7 +309,7 @@ function editItem(x) {
   if (d.pair) for (const k of ['opt1', 'opt2', 'img1', 'img2']) f[k] = el('input', { value: x?.[k] || '', dir: k.startsWith('img') ? 'ltr' : 'rtl' });
   else {
     f[d.text] = el(d.lotto ? 'input' : 'textarea', { value: x?.[d.text] || '' });
-    f.level = select(LEVELS, x?.level || view || 'all');
+    f.level = select(LEVELS, x?.level || view || 'date');
     if (d.typed) { f.type = select(TYPES, x?.type || 'truth'); f.gender = select(GENDERS, x?.gender || 'unisex'); }
   }
   const save = e => {
@@ -348,7 +348,7 @@ function markPersonal(s, x) {
 function openAI() {
   const s = section, d = SECTIONS[s], err = el('p', { className: 'err', role: 'alert' });
   const key = el('input', { type: 'password', autocomplete: 'off', dir: 'ltr' });
-  const count = select({ 5: '5', 10: '10', 15: '15', 20: '20' }, '10'), level = select(LEVELS, view || 'all');
+  const count = select({ 5: '5', 10: '10', 15: '15', 20: '20' }, '10'), level = select(LEVELS, view || 'date');
   const type = select({ mixed: 'מעורב', ...TYPES }, 'mixed'), gender = select(GENDERS, 'unisex'), theme = el('input', { placeholder: 'למשל: טיולים, אוכל, ילדות' });
   const go = el('button', { className: 'primary' }, 'צור');
   openDialog(el('form', { onsubmit: async e => {

@@ -10,14 +10,14 @@
 <meta name="theme-color" content="#5c1024">
 
 <!-- Asset URLs carry ?v=<version>; increment_version.ps1 updates them -->
-<meta name="app-version" content="2.0.4">
+<meta name="app-version" content="2.0.5">
 
 <title>דייט או חובה</title>
 <meta property="og:title" content="דייט או חובה">
 <meta property="og:description" content="המשחק ששבר לדייטים את הקרח">
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icon.png?v=2.0.4">
-<link rel="icon" type="image/png" href="icon.png?v=2.0.4">
+<link rel="apple-touch-icon" href="icon.png?v=2.0.5">
+<link rel="icon" type="image/png" href="icon.png?v=2.0.5">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@500;700;800&family=Suez+One&display=swap">
@@ -41,8 +41,13 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--bg)}
 .top{width:100%;display:grid;grid-template-columns:76px 1fr 76px;align-items:center}
 .top h2{font:400 26px/1.1 var(--title)}
 /* home button: a casino chip */
-.top button{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:var(--btn);background:radial-gradient(circle,var(--mark) 0 56%,var(--obj) 57% 61%,transparent 62%),repeating-conic-gradient(from -15deg,var(--obj) 0 30deg,var(--mark) 30deg 60deg);box-shadow:0 4px 0 #4a0a1a,0 9px 14px #0008;transition:transform .35s cubic-bezier(.2,1.5,.4,1),box-shadow .1s}
-.top button svg{width:26px;filter:drop-shadow(0 1px 0 #0007)}
+.chip,.top button{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;--c:var(--mark);--i:var(--btn);color:var(--i);background:radial-gradient(circle,var(--c) 0 56%,var(--obj) 57% 61%,transparent 62%),repeating-conic-gradient(from -15deg,var(--obj) 0 30deg,var(--c) 30deg 60deg);box-shadow:0 4px 0 #0005,0 9px 14px #0008}
+.top button{transition:transform .35s cubic-bezier(.2,1.5,.4,1),box-shadow .1s}
+.chip svg,.top button svg{width:26px;filter:drop-shadow(0 1px 0 #0007)}
+.chip.date{--c:#1f5a4c;--i:#fff3e2}.chip.couple{--c:#b98222;--i:#33090f}.chip.spicy{--c:#d0271d;--i:#fff3e2}
+.top .lv{justify-self:end;display:grid;justify-items:center;gap:5px;font-size:14px;line-height:1;color:var(--ink);margin-bottom:-19px}
+.seg.levels button{display:grid;justify-items:center;gap:8px;padding:10px 4px 9px;line-height:1.1}
+.levels .chip{transition:transform .35s cubic-bezier(.2,1.5,.4,1)}.levels [aria-pressed=true] .chip{transform:rotate(-30deg) scale(1.06)}.levels .chip svg{transition:inherit}.levels [aria-pressed=true] .chip svg{transform:rotate(30deg)}
 .top button:active{transform:translateY(4px) rotate(-60deg);box-shadow:0 0 0 #4a0a1a,0 2px 5px #0008}
 .top span{text-align:end;font-size:15px;color:var(--soft)}
 h1{font:400 clamp(44px,14vw,60px)/.95 var(--title)}
@@ -166,12 +171,12 @@ dialog input{width:100%;min-height:48px;margin-top:6px;padding:0 14px;border-rad
 {
 const VERSION = document.querySelector('meta[name=app-version]').content;
 const GAMES = { dice: 'קוביית הגורל', cards: 'קלפים', bottle: 'לפני שהפקק עף', slot: 'מכונת המזל', pick: 'זה או זה' };
-// all = every level, date = first date only, couple = couple and spicy, spicy = spicy only.
+// Each level has its own deck. An item marked 'all' shows in every level.
 // Keep the lists in step with INCLUDES in admin.html.
 const LEVELS = {
   date: { name: 'דייט ראשון', includes: ['all', 'date'], about: 'שאלות פתוחות ומשחקיות להיכרות' },
   couple: { name: 'זוגות', includes: ['all', 'couple'], about: 'שאלות אינטימיות שמחזקות קשר' },
-  spicy: { name: 'נועז', includes: ['all', 'couple', 'spicy'], about: 'אתגרים חמים, מגיל 18 ומעלה' }
+  spicy: { name: 'נועז', includes: ['all', 'spicy'], about: 'אתגרים חמים, מגיל 18 ומעלה' }
 };
 const main = document.getElementById('main'), $ = s => main.querySelector(s), byId = id => document.getElementById(id);
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -189,10 +194,18 @@ const playable = a => lvl(a).filter(x => (!x.personalized || partner) && (gender
 const text = x => partner ? x.content.replaceAll('[שם]', partner) : x.content;
 const pickOne = a => a[Math.floor(Math.random() * a.length)];
 const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-// One shuffled pile per game: nothing repeats until the pile is used up, even after going home and back.
-let piles = {}, played = 0;
-const draw = (name, items) => { if (!piles[name]?.length) piles[name] = shuffle(items); return piles[name].pop(); };
-const newPiles = () => { piles = { pick: piles.pick }; };
+// What was already played is remembered on the phone, so nothing repeats until a deck is used up,
+// even after closing the game. Only then is that deck shuffled again.
+const key = x => String(x.id ?? x.opt1 + '|' + x.opt2);
+let played = 0, held = null, seen;
+try { seen = new Set(JSON.parse(mem.get('dof_seen') || '[]')); } catch { seen = new Set(); }
+const saw = x => { seen.add(key(x)); mem.set('dof_seen', JSON.stringify([...seen])); };
+const fresh = items => {
+  let left = items.filter(x => !seen.has(key(x)));
+  if (!left.length) { items.forEach(x => seen.delete(key(x))); left = items; }
+  return shuffle(left);
+};
+const draw = items => { const x = fresh(items)[0]; if (x) saw(x); return x; };
 const NOTHING = 'אין עדיין תוכן ברמה הזו. נסו רמה אחרת.';
 
 // ── icons ──
@@ -202,6 +215,13 @@ const FLAME = '<path d="M25 3c3 9 14 14 14 26a15 15 0 0 1-30 1c0-7 4-10 6-15 2 3
 const who = { male: '<path d="M31 3h14v14h-5V12l-7 7-4-4 7-7h-5Z"/>', female: '<path d="M34 3h5v6h6v5h-6v6h-5v-6h-6V9h6Z"/>', unisex: '' };
 const icon = (type, g = 'unisex') => svg((g === 'unisex' ? (type === 'truth' ? HEART : FLAME)
   : `<g transform="translate(0 12) scale(.76)">${type === 'truth' ? HEART : FLAME}</g>${who[g]}`), type);
+
+const LEVEL_ICONS = {
+  date: svg('<path d="M5 8h38L26.500 27v12H35v4H13v-4h8.500V27Z"/><circle cx="35" cy="8" r="5"/>'),
+  couple: svg(`<g transform="translate(-1 3) scale(.68)">${HEART}</g><g transform="translate(18 15) scale(.62)" stroke="var(--c)" stroke-width="4">${HEART}</g>`),
+  spicy: svg('<path d="M19 14c8-4 18-1 19 8 1 12-11 21-28 22-3 0-3-3 0-4 9-3 12-10 9-17-2-4-3-7 0-9Z"/><path d="M28 13c0-5 2-8 7-9" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>')
+};
+const chip = l => `<span class="chip ${l}">${LEVEL_ICONS[l]}</span>`;
 
 // ── feel ──
 const buzz = p => { try { navigator.vibrate?.(p); } catch {} };
@@ -220,7 +240,7 @@ function run(ms, step, done) {                            // one animation loop,
   let id, t0; const f = t => { t0 ??= t; const p = Math.min(1, (t - t0) / ms); step(p); if (p < 1) id = requestAnimationFrame(f); else done?.(); };
   id = requestAnimationFrame(f); return () => cancelAnimationFrame(id);
 }
-const head = g => `<div class="top"><button data-home aria-label="חזרה לדף הראשי"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 7 5 23.500h5.500V40a2 2 0 0 0 2 2H20V30.500a4 4 0 0 1 8 0V42h7.500a2 2 0 0 0 2-2V23.500H43Z" fill="currentColor"/></svg></button><h2 tabindex="-1">${GAMES[g]}</h2><span>${g === 'pick' ? '' : LEVELS[level].name}</span></div>`;
+const head = g => `<div class="top"><button data-home aria-label="חזרה לדף הראשי"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 7 5 23.500h5.500V40a2 2 0 0 0 2 2H20V30.500a4 4 0 0 1 8 0V42h7.500a2 2 0 0 0 2-2V23.500H43Z" fill="currentColor"/></svg></button><h2 tabindex="-1">${GAMES[g]}</h2>${g === 'pick' ? '<span></span>' : `<div class="lv">${chip(level)}${LEVELS[level].name}</div>`}</div>`;
 const share = '<button class="ghost" data-share hidden>שיתוף</button>';
 let shareText = '';
 const canShare = t => { shareText = t; $('[data-share]').hidden = !t; };
@@ -234,7 +254,7 @@ const dieHTML = () => `<div class="floor"></div><div class="die"><div class="cam
 const screens = {
   home() {
     main.innerHTML = `<h1>דייט או חובה</h1><p style="margin-top:-8px">המשחק ששבר לדייטים את הקרח</p>
-      <div class="seg" role="group" aria-label="רמה">${Object.entries(LEVELS).map(([k, v]) => `<button data-level="${k}" aria-pressed="${k === level}">${v.name}</button>`).join('')}</div>
+      <div class="seg levels" role="group" aria-label="רמה">${Object.entries(LEVELS).map(([k, v]) => `<button data-level="${k}" aria-pressed="${k === level}">${chip(k)}${v.name}</button>`).join('')}</div>
       <p class="fine" id="about" aria-live="polite">${LEVELS[level].about}</p>
       <button class="who" data-players><span></span><b></b></button>
       <button class="stage hero" data-go="dice" aria-label="${GAMES.dice}">${dieHTML()}<strong>${GAMES.dice}</strong></button>
@@ -244,7 +264,7 @@ const screens = {
         <button data-go="slot"><svg viewBox="0 0 84 62"><rect x="12" y="6" width="54" height="52" rx="11" fill="var(--btn)"/><rect x="19" y="18" width="19" height="26" rx="3" fill="var(--obj)"/><rect x="41" y="18" width="19" height="26" rx="3" fill="var(--obj)"/><g fill="var(--mark)"><g transform="translate(20.500 23) scale(.33)">${HEART}</g><g transform="translate(42.500 23) scale(.33)">${HEART}</g></g><path d="M69 38V16" stroke="var(--soft)" stroke-width="5"/><circle cx="69" cy="13" r="7" fill="var(--mark)"/></svg>${GAMES.slot}</button>
         <button data-go="pick"><svg viewBox="0 0 84 62"><rect x="8" y="6" width="42" height="26" rx="7" fill="var(--obj)" stroke="var(--edge)"/><rect x="38" y="34" width="42" height="26" rx="7" fill="var(--mark2)" transform="rotate(16 59 47)"/><path d="m20 19 6 6 12-13" fill="none" stroke="var(--mark)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>${GAMES.pick}</button>
       </div>
-      <footer>כבר אלפי זוגות שיחקו<br><a href="https://gilt73.github.io/GT-AI-Studio/" target="_blank" rel="noopener"><img src="GT_logo.png?v=2.0.4" alt="">G.T AI Studio</a><br>גרסה ${VERSION}</footer>`;
+      <footer>כבר אלפי זוגות שיחקו<br><a href="https://gilt73.github.io/GT-AI-Studio/" target="_blank" rel="noopener"><img src="GT_logo.png?v=2.0.5" alt="">G.T AI Studio</a><br>גרסה ${VERSION}</footer>`;
     showPlayers();
     // the die turns slowly so its sides show; it is the only thing moving here
     const spin = $('.spin'); let id, t0;
@@ -263,7 +283,7 @@ const screens = {
     const throwDie = (dx = 0, dy = -1) => {
       if (busy) return; 
       // the task is drawn first and the die lands on the face that matches it
-      const q = draw('cube', playable(data.cube)); if (!q) { say.textContent = NOTHING; say.classList.remove('wait'); return; }
+      const q = draw(playable(data.cube)); if (!q) { say.textContent = NOTHING; say.classList.remove('wait'); return; }
       busy = true; go.disabled = true; canShare(''); say.classList.add('wait');
       const f = FACES.find(f => f[0] === q.type && f[1] === q.gender) || FACES.find(f => f[0] === q.type) || FACES[0], power = Math.min(3, 1 + Math.hypot(dx, dy) / 160), sx = dy <= 0 ? 1 : -1, sy = dx < 0 ? -1 : 1;
       const from = [x, y], near = v => Math.round(v / 360) * 360;
@@ -291,7 +311,7 @@ const screens = {
   cards() {
     main.innerHTML = head('cards') + `<div class="stage"><div class="deck p3" id="deck"></div></div><p class="fine">מקריאים בקול, מי שמולך עונה או מבצע, ומתחלפים. לא מתאים? עוברים לקלף הבא.</p><p id="left" aria-live="polite"></p><div class="row"><button class="go">קלף הבא</button>${share}</div>`;
     let top = null, card = null, busy = false, stop = () => {}, drag = null;
-    const pile = piles.cards?.length ? piles.cards : piles.cards = shuffle(playable(data.cards));
+    const pile = fresh(playable(data.cards)), back = pile.indexOf(held); if (back >= 0) pile.push(...pile.splice(back, 1));   // the card left on the table is still there
     const deck = $('#deck'), go = $('.go');
     const under = () => Array.from({ length: Math.min(4, pile.length) }, (_, i, a = Math.min(4, pile.length)) => `<div class="p3" style="transform:translate3d(0,${(a - i) * 5}px,${-(a - i) * 7}px) rotateZ(${[1.5, -2, 1, -1][i]}deg)"><div class="f bk">${svg(HEART)}</div></div>`).join('');
     const pose = (x, y, r, flip = 180, z = 0) => { top.style.transform = `translate3d(${x}px,${y}px,${z}px) rotateZ(${r}deg) rotateY(${flip}deg)`; };
@@ -307,7 +327,7 @@ const screens = {
       if (busy) return; busy = true; buzz(12); knock(300, .07, .15);
       const s = Math.sign(dx) || 1, x0 = drag ? dx : 0;
       stop = run(300, p => pose(x0 + s * 520 * p, dy - 60 * p, (x0 / 14) + s * 42 * p, 180, 60 * p), () => {
-        top = card = null; busy = false; played++;
+        saw(card); top = card = null; busy = false; played++;
         if (!pile.length) { deck.innerHTML = ''; canShare(''); go.disabled = true; finish(); return; }
         deal(); if (played % 10 === 0) milestone(played);
       });
@@ -318,7 +338,7 @@ const screens = {
       if (Math.abs(dx) > 70) toss(dx, dy); else if (!busy) stop = run(180, p => pose(dx * (1 - p), dy * (1 - p), dx / 14 * (1 - p), 180, 40 * (1 - p))); drag = null; };
     window.onpointercancel = () => { if (drag && !busy) pose(0, 0, 0); drag = null; };
     go.onclick = () => toss(-1);
-    deal(); leave = () => { stop(); if (card) pile.push(card); window.onpointermove = window.onpointerup = window.onpointercancel = null; };
+    deal(); leave = () => { stop(); held = card; window.onpointermove = window.onpointerup = window.onpointercancel = null; };
   },
 
   bottle() {
@@ -341,7 +361,7 @@ const screens = {
       stop(); on = false; go.textContent = 'משימה נוספת'; go.disabled = false; bottle.style.transform = '';
       if (win) { knock(660, .18, .2); bell = setTimeout(() => knock(880, .25, .2), 110); say.innerHTML = '<div>בזמן! הבקבוק ניצל<small>מתחלפים: עכשיו המשימה הבאה שלך</small></div>'; return; }
       knock(900, .06, .5); knock(90, .3, .5); buzz([60, 40, 120]); num.textContent = '!';
-      const q = draw('forfeit', lvl(data.cards).filter(c => c.type === 'truth' && !c.personalized));
+      const q = draw(lvl(data.cards).filter(c => c.type === 'truth' && !c.personalized));
       say.innerHTML = '<div><small>הפקק עף! מי שלא הספיק עונה בכנות:</small><span></span></div>';
       say.querySelector('span').textContent = q ? text(q) : 'מה הדבר שהכי קשה לך להספיק בזמן?';
       stop = run(800, p => { cork.style.transform = `translate(${70 * p}px,${-260 * p + 180 * p * p}px) rotate(${620 * p}deg) scale(${1 + p * 5})`; cork.style.opacity = 1 - Math.max(0, p - .6) / .4; });
@@ -351,7 +371,7 @@ const screens = {
       }
     };
     const start = () => {
-      reset(); const q = draw('timer', playable(data.timer_missions)); say.textContent = q ? text(q) : NOTHING; say.classList.remove('wait'); if (!q) return;
+      reset(); const q = draw(playable(data.timer_missions)); say.textContent = q ? text(q) : NOTHING; say.classList.remove('wait'); if (!q) return;
       on = true; go.textContent = 'הספקתי!'; bub.style.display = ''; const total = secs; let shown = total, t0 = performance.now(), id;
       const f = t => {
         const s = Math.max(0, (t - t0) / 1000), p = Math.min(1, s / total), left = Math.ceil(total - s);
@@ -402,13 +422,14 @@ const screens = {
   },
 
   pick() {
-    let current, first = null, busy = false, same = 0, all = 0, timers = [], stop = () => {};
+    let current, queue = [], first = null, busy = false, same = 0, all = 0, timers = [], stop = () => {};
     main.innerHTML = head('pick') + `<p id="turn" aria-live="polite" style="font-weight:700;font-size:19px;min-height:56px"></p><div class="stage"><div class="pair"><button class="tile"><span></span></button><button class="tile"><span></span></button></div></div><p id="score"></p><button class="go" hidden>לזוג הבא</button>`;
     const more = $('.go'), tiles = [...main.querySelectorAll('.tile')], turn = $('#turn'), score = $('#score'), later = (f, ms) => timers.push(setTimeout(f, ms));
     const next = () => {
-      const q = current = draw('pick', data.this_or_that); first = null; busy = false; more.hidden = true;
+      if (!queue.length) queue = fresh(data.this_or_that);
+      const q = current = queue.pop(); first = null; busy = false; more.hidden = true;
       if (!q) { turn.textContent = NOTHING; busy = true; return; }
-      const coming = piles.pick.at(-1); if (coming) for (const u of [coming.img1, coming.img2]) if (u) new Image().src = u;
+      const coming = queue.at(-1); if (coming) for (const u of [coming.img1, coming.img2]) if (u) new Image().src = u;
       tiles.forEach((t, i) => { t.style.transition = ''; t.style.transform = ''; t.style.opacity = 1; t.firstChild.textContent = q['opt' + (i + 1)];
         const u = q['img' + (i + 1)]; t.firstChild.style.backgroundImage = u ? `linear-gradient(#2b0a1266,#2b0a1266),url(${JSON.stringify(u)})` : ''; });
       turn.textContent = 'בחירה ראשונה: לוחצים בלי להראות'; score.textContent = all ? `הסכמתם על ${same} מתוך ${all}` : 'בוחרים בנפרד, ובודקים אם הסכמתם';
@@ -421,13 +442,13 @@ const screens = {
         tiles.forEach(x => x.classList.add('press')); later(() => { tiles.forEach(x => x.classList.remove('press')); busy = false; }, 260);
         turn.textContent = 'נבחר! מעבירים את הטלפון לבחירה שנייה'; return;
       }
-      busy = true; all++;
+      busy = true; all++; saw(current);
       if (first === i) { same++; turn.textContent = `בול! שניכם בחרתם ${current['opt' + (i + 1)]}`; fall(tiles[1 - i]); t.style.transform = 'rotateX(0) translateZ(60px)'; later(() => knock(90, .25, .4), 560); buzz([20, 60, 40]); }
       else { turn.textContent = `בחירה ראשונה: ${current['opt' + (first + 1)]}. בחירה שנייה: ${current['opt' + (i + 1)]}. לכל צד 10 שניות לשכנע!`; tiles[0].style.transform = 'rotateX(18deg) rotateZ(-5deg)'; tiles[1].style.transform = 'rotateX(18deg) rotateZ(5deg)'; }
       score.textContent = `הסכמתם על ${same} מתוך ${all}`; later(() => { more.hidden = false; }, 700);
     });
     more.onclick = () => { stop(); next(); };
-    next(); leave = () => { stop(); timers.forEach(clearTimeout); if (current && !(busy && first !== null)) piles.pick.push(current); };
+    next(); leave = () => { stop(); timers.forEach(clearTimeout); };
   }
 };
 
@@ -450,7 +471,7 @@ players.onclose = () => {
   if (players.returnValue !== 'save') return;
   myName = byId('my-name').value.trim(); partner = byId('partner-name').value.trim(); ({ gender, place } = form);
   mem.set('dof_myname', myName); mem.set('dof_partner', partner); mem.set('dof_gender', gender); mem.set('dof_meeting', place);
-  newPiles(); showPlayers();
+  showPlayers();
 };
 const MILESTONES = [['10 קלפים!', 'אתם חמים! הדייט הזה הולך מעולה'], ['20 קלפים!', 'הכימיה פה מדברת בעד עצמה'], ['30 קלפים!', 'אתם ממש נכנסים לעומק. כל הכבוד'], ['', 'אלופים של הדייט! אולי כבר תזמינו דייט שני?']];
 function milestone(n) {
@@ -493,7 +514,7 @@ main.addEventListener('click', e => {
   else if ('home' in b.dataset) goHome();
   else if ('players' in b.dataset) openPlayers();
   else if ('share' in b.dataset) window.open('https://wa.me/?text=' + encodeURIComponent(`דייט או חובה:\n"${shareText}"\n\nשחקו גם אתם: https://gilt73.github.io/DateOrFall/`), '_blank', 'noopener');
-  else { level = b.dataset.level; mem.set('dof_level', level); newPiles(); press(b.parentNode, 'level', level); byId('about').textContent = LEVELS[level].about; knock(420, .05, .12); }
+  else { level = b.dataset.level; mem.set('dof_level', level); press(b.parentNode, 'level', level); byId('about').textContent = LEVELS[level].about; knock(420, .05, .12); }
 });
 
 async function start() {
@@ -510,6 +531,6 @@ async function start() {
 start();
 }
 </script>
-<!-- increment_version.ps1 reads the version here --><div hidden><span id="app-version">2.0.4</span></div>
+<!-- increment_version.ps1 reads the version here --><div hidden><span id="app-version">2.0.5</span></div>
 </body>
 </html>
