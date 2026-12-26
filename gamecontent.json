@@ -985,6 +985,546 @@
       "level": "spicy",
       "gender": "unisex",
       "personalized": true
+    },
+    {
+      "id": 2001,
+      "type": "truth",
+      "content": "כמה פעמים עברת על התמונות שלי לפני שבאת לפה?",
+      "level": "date",
+      "gender": "unisex",
+      "topic": "",
+      "heat": 1
+    },
+    {
+      "id": 2002,
+      "type": "truth",
+      "content": "אם ההורים שלך היו כותבים לך את הפרופיל באפליקציית ההיכרויות, מה היה כתוב שם?",
+      "level": "date",
+      "gender": "unisex",
+      "topic": "",
+      "heat": 1
+    },
+    {
+      "id": 2003,
+      "type": "truth",
+      "content": "איזה תירוץ בריחה הכנת מראש, למקרה שהדייט הזה יהיה אסון?",
+      "level": "date",
+      "gender": "unisex",
+      "topic": "",
+      "heat": 1
+    },
+    {
+      "id": 2004,
+      "type": "truth",
+      "content": "איזה דבר מאוד ישראלי יוצא ממך בחו\"ל, וקצת מביך אותך אחר כך?",
+      "level": "date",
+      "gender": "unisex",
+      "topic": "",
+      "heat": 1
+    },
+    {
+      "id": 2005,
+      "type": "truth",
+      "content": "איזה תפקיד יש לך בקבוצת הוואטסאפ של המשפחה: לשלוח ברכות, להתעלם או להתחיל ריבים?",
+      "level": "date",
+      "gender": "unisex",
+      "topic": "",
+      "heat": 1
+    },
+    {
+      "id": 2006,
+      "type": "truth",
+      "content": "מה הדבר הכי קטנוני שבגללו לא היה אצלך דייט שני?",
+      "level": "date",
+      "gender": "unisex",
+      "topic": "",
+      "heat": 2
+    },
+    {
+      "id": 2007,
+      "type": "truth",
+      "content": "איזה פריט בחדר שלך היה גורם לי לקום וללכת?",
+      "level": "date",
+      "gender": "unisex",
+      "topic": "",
+      "heat": 1
+    },
+    {
+      "id": 2008,
+      "type": "truth",
+      "content": "כמה זמן באמת עובר אצלך בין \"אני בדרך\" לבין היציאה מהבית?",
+      "level": "date",
+      "gender": "unisex",
+      "topic": "",
+      "heat": 1
+    },
+    {
+      "id": 2009,
+      "type": "truth",
+      "content": "מתי בפעם האחרונה הנהנת בביטחון בלי להבין מילה? על מה דיברו?",
+      "level": "date",
+      "gender": "unisex",
+      "topic": "",
+      "heat": 1
+    },
+    {
+      "id": 2010,
+      "type": "truth",
+      "content": "מה כולם אוהבים, ומבחינתך זה פשוט עינוי?",
+      "level": "date",
+      "gender": "unisex",
+      "topic": "",
+      "heat": 1
+    },
+    {
+      "id": 2011,
+      "type": "truth",
+      "content": "אם היה צריך לכתוב ביקורת בגוגל על הערב עד עכשיו, כמה כוכבים ומה כתוב?",
+      "level": "date",
+      "gender": "unisex",
+      "topic": "",
+      "heat": 2
+    },
+    {
+      "id": 2012,
+      "type": "truth",
+      "content": "איזה כינוי מהילדות שלך אסור בשום אופן שיגיע אליי?",
+      "level": "date",
+      "gender": "unisex",
+      "topic": "",
+      "heat": 1
+    },
+    {
+      "id": 2013,
+      "type": "dare",
+      "content": "לפרסם את עצמך כמו דירה להשכרה: גודל, שני יתרונות וליקוי אחד שמגלים רק אחרי החוזה.",
+      "level": "date",
+      "gender": "unisex",
+      "topic": "",
+      "heat": 1
+    },
+    {
+      "id": 2014,
+      "type": "dare",
+      "content": "לענות לי עד התור הבא כמו נציג שירות שמפחד לאבד לקוח.",
+      "level": "date",
+      "gender": "unisex",
+      "topic": "",
+      "heat": 1
+    },
+    {
+      "id": 2015,
+      "type": "dare",
+      "content": "לנחש לי ביוגרפיה רק לפי מה שרואים: איפה גדלתי, מה למדתי ולמה עזבתי את החוג.",
+      "level": "date",
+      "gender": "unisex",
+      "topic": "",
+      "heat": 1
+    },
+    {
+      "id": 2016,
+      "type": "dare",
+      "content": "לעשות שלושה פרצופים: נכשלתי בטסט, נכנסה משכורת, ומישהו כתב לי \"צריך לדבר\".",
+      "level": "date",
+      "gender": "unisex",
+      "topic": "",
+      "heat": 1
+    },
+    {
+      "id": 2017,
+      "type": "dare",
+      "content": "להזמין אותי לדייט שני בנוסח של תזכורת מקופת חולים: תאריך, שעה ומה להביא.",
+      "level": "date",
+      "gender": "unisex",
+      "topic": "",
+      "heat": 2
+    },
+    {
+      "id": 2018,
+      "type": "dare",
+      "content": "לבקש ממני סליחה, בדרמטיות של פרק אחרון בסדרה, על משהו שעוד לא קרה.",
+      "level": "date",
+      "gender": "unisex",
+      "topic": "",
+      "heat": 2
+    },
+    {
+      "id": 2019,
+      "type": "dare",
+      "content": "לדרג את הכניסה שלי לדייט כמו שופט בתוכנית בישול: ציון, נימוק וטיפ לפעם הבאה.",
+      "level": "date",
+      "gender": "unisex",
+      "topic": "",
+      "heat": 1
+    },
+    {
+      "id": 2020,
+      "type": "dare",
+      "content": "לשכנע אותי בחצי דקה שקוטג' הוא אוכל של דייט.",
+      "level": "date",
+      "gender": "unisex",
+      "topic": "",
+      "heat": 1
+    },
+    {
+      "id": 2021,
+      "type": "truth",
+      "content": "איזה חפץ נעלם אצלנו תמיד אחרי שעובר עליו גל הסדר שלי?",
+      "level": "couple",
+      "gender": "unisex",
+      "topic": "",
+      "heat": 1
+    },
+    {
+      "id": 2022,
+      "type": "truth",
+      "content": "איזו מטלה בבית \"נשכחת\" אצלך בכוונה, בתקווה שזה ייפול עליי?",
+      "level": "couple",
+      "gender": "unisex",
+      "topic": "",
+      "heat": 1
+    },
+    {
+      "id": 2023,
+      "type": "truth",
+      "content": "איזה משפט שלי באמצע ריב אומר לך שכבר אין סיכוי לנצח?",
+      "level": "couple",
+      "gender": "unisex",
+      "topic": "",
+      "heat": 2
+    },
+    {
+      "id": 2024,
+      "type": "truth",
+      "content": "על איזו קנייה עוד לא גילית לי כמה היא באמת עלתה?",
+      "level": "couple",
+      "gender": "unisex",
+      "topic": "",
+      "heat": 2
+    },
+    {
+      "id": 2025,
+      "type": "truth",
+      "content": "איזה רגע בארוחת שישי אצל המשפחה שלי היה הכי מצחיק או הכי מביך מבחינתך?",
+      "level": "couple",
+      "gender": "unisex",
+      "topic": "",
+      "heat": 2
+    },
+    {
+      "id": 2026,
+      "type": "truth",
+      "content": "אם לזוגיות שלנו היה ועד בית, איזו תקלה הייתה עולה מצידך ראשונה באסיפה?",
+      "level": "couple",
+      "gender": "unisex",
+      "topic": "",
+      "heat": 1
+    },
+    {
+      "id": 2027,
+      "type": "truth",
+      "content": "איזה סיפור שלי שמעת כבר מאה פעם, ועדיין יוצא לך פרצוף מופתע?",
+      "level": "couple",
+      "gender": "unisex",
+      "topic": "",
+      "heat": 1
+    },
+    {
+      "id": 2028,
+      "type": "truth",
+      "content": "איזו הערה שלי בזמן נהיגה גורמת לך לרצות לרדת באמצע הדרך?",
+      "level": "couple",
+      "gender": "unisex",
+      "topic": "",
+      "heat": 1
+    },
+    {
+      "id": 2029,
+      "type": "truth",
+      "content": "איזה פרק מהסדרה המשותפת ראית בלעדיי, ואחר כך היה צריך לשחק אותה מופתעים?",
+      "level": "couple",
+      "gender": "unisex",
+      "topic": "",
+      "heat": 1
+    },
+    {
+      "id": 2030,
+      "type": "truth",
+      "content": "איזו תמונה מביכה שלי שמורה אצלך, למקרה חירום?",
+      "level": "couple",
+      "gender": "unisex",
+      "topic": "",
+      "heat": 1
+    },
+    {
+      "id": 2031,
+      "type": "truth",
+      "content": "בשביל להרשים אותי בהתחלה, על איזה תחביב או טעם שיקרת?",
+      "level": "couple",
+      "gender": "unisex",
+      "topic": "",
+      "heat": 2
+    },
+    {
+      "id": 2032,
+      "type": "truth",
+      "content": "כשהתשובה שלך היא \"מה שבא לך\", מה באמת בא לך?",
+      "level": "couple",
+      "gender": "unisex",
+      "topic": "",
+      "heat": 2
+    },
+    {
+      "id": 2033,
+      "type": "dare",
+      "content": "לשחק את שנינו מתלבטים מה להזמין לאכול, בשני התפקידים.",
+      "level": "couple",
+      "gender": "unisex",
+      "topic": "",
+      "heat": 1
+    },
+    {
+      "id": 2034,
+      "type": "dare",
+      "content": "להגיש לי דוח שנתי על הזוגיות: הישג אחד, פדיחה אחת ויעד לשנה הבאה.",
+      "level": "couple",
+      "gender": "unisex",
+      "topic": "",
+      "heat": 2
+    },
+    {
+      "id": 2035,
+      "type": "dare",
+      "content": "לשאת נאום תודה של חצי דקה על זכייה בפרס הסבלנות לזוגיות איתי.",
+      "level": "couple",
+      "gender": "unisex",
+      "topic": "",
+      "heat": 2
+    },
+    {
+      "id": 2036,
+      "type": "dare",
+      "content": "לגלול בטלפון עד תמונה שלנו מלפני יותר משנה, ולספר מה קרה רגע אחרי הצילום.",
+      "level": "couple",
+      "gender": "unisex",
+      "topic": "phone",
+      "heat": 1
+    },
+    {
+      "id": 2037,
+      "type": "dare",
+      "content": "להגיד לי \"צדקת\" על משהו אמיתי, בפנים רציניות ובלי המילה \"אבל\".",
+      "level": "couple",
+      "gender": "unisex",
+      "topic": "",
+      "heat": 2
+    },
+    {
+      "id": 2038,
+      "type": "dare",
+      "content": "לקרוא לי בכף היד, בטון של מגדת עתידות, מה מחכה לנו בשנה הקרובה.",
+      "level": "couple",
+      "gender": "unisex",
+      "topic": "touch",
+      "heat": 1
+    },
+    {
+      "id": 2039,
+      "type": "dare",
+      "content": "לדקלם את רשימת הקניות שלנו כמו שיר אהבה, עם הפסקות מרגשות.",
+      "level": "couple",
+      "gender": "unisex",
+      "topic": "",
+      "heat": 1
+    },
+    {
+      "id": 2040,
+      "type": "dare",
+      "content": "להציע לי זוגיות מחדש, על ברך אחת או בכל תנוחה שהגב מאשר, עם נימוק מעשי בלבד.",
+      "level": "couple",
+      "gender": "unisex",
+      "topic": "",
+      "heat": 2
+    },
+    {
+      "id": 2041,
+      "type": "truth",
+      "content": "לאן ברחו לך העיניים הערב, כשהיה נדמה לך שלא שמים לב?",
+      "level": "spicy",
+      "gender": "unisex",
+      "topic": "talk",
+      "heat": 2
+    },
+    {
+      "id": 2042,
+      "type": "truth",
+      "content": "מתי הערב בא לך לנשק אותי, ומה עצר אותך?",
+      "level": "spicy",
+      "gender": "unisex",
+      "topic": "talk",
+      "heat": 2
+    },
+    {
+      "id": 2043,
+      "type": "truth",
+      "content": "מה מכבה לך את החשק בשנייה אחת?",
+      "level": "spicy",
+      "gender": "unisex",
+      "topic": "talk",
+      "heat": 2
+    },
+    {
+      "id": 2044,
+      "type": "truth",
+      "content": "איזו מילה בלחש עובדת עליך, ואיזו הורסת את הכול?",
+      "level": "spicy",
+      "gender": "unisex",
+      "topic": "talk",
+      "heat": 2
+    },
+    {
+      "id": 2045,
+      "type": "truth",
+      "content": "מה ההבדל אצלך בין נשיקה נחמדה לנשיקה שאחריה כבר לא חוזרים לסרט?",
+      "level": "spicy",
+      "gender": "unisex",
+      "topic": "talk",
+      "heat": 3
+    },
+    {
+      "id": 2046,
+      "type": "truth",
+      "content": "איזה מקום או איזו נגיעה נעימים לך במיוחד, ורוב האנשים שוכחים מהם?",
+      "level": "spicy",
+      "gender": "unisex",
+      "topic": "talk",
+      "heat": 3
+    },
+    {
+      "id": 2047,
+      "type": "truth",
+      "content": "בפעם האחרונה שבהית בי ולא שמעת מילה, איפה היה לך הראש?",
+      "level": "spicy",
+      "gender": "unisex",
+      "topic": "talk",
+      "heat": 2
+    },
+    {
+      "id": 2048,
+      "type": "truth",
+      "content": "אם המחשבות שלך עכשיו היו סרט, איזו הגבלת גיל הוא היה מקבל, ולמה?",
+      "level": "spicy",
+      "gender": "unisex",
+      "topic": "talk",
+      "heat": 2
+    },
+    {
+      "id": 2049,
+      "type": "truth",
+      "content": "איזה דבר לגמרי לא סקסי מדליק אותך, נגיד חניה ברוורס בניסיון אחד?",
+      "level": "spicy",
+      "gender": "unisex",
+      "topic": "talk",
+      "heat": 2
+    },
+    {
+      "id": 2050,
+      "type": "truth",
+      "content": "איזה כישרון שלך מתגלה רק מאוחר בלילה?",
+      "level": "spicy",
+      "gender": "unisex",
+      "topic": "talk",
+      "heat": 3
+    },
+    {
+      "id": 2051,
+      "type": "truth",
+      "content": "אם לחשק שלך היה עכשיו שלט על הדלת, מה היה כתוב עליו?",
+      "level": "spicy",
+      "gender": "unisex",
+      "topic": "talk",
+      "heat": 2
+    },
+    {
+      "id": 2052,
+      "type": "truth",
+      "content": "מה פותח לך יותר את התיאבון אליי: כלים שטופים, ריח טוב או הודעה באמצע היום?",
+      "level": "spicy",
+      "gender": "unisex",
+      "topic": "talk",
+      "heat": 2
+    },
+    {
+      "id": 2053,
+      "type": "dare",
+      "content": "לשדר כמו פרשן ספורט נשיקה שעוד לא קרתה, ואז לבדוק איתי אם הפרשנות צדקה.",
+      "level": "spicy",
+      "gender": "unisex",
+      "topic": "kiss",
+      "heat": 3
+    },
+    {
+      "id": 2054,
+      "type": "dare",
+      "content": "ללחוש לי באוזן מתכון לשקשוקה, בקול הכי מפתה שיש לך.",
+      "level": "spicy",
+      "gender": "unisex",
+      "topic": "touch",
+      "heat": 2
+    },
+    {
+      "id": 2055,
+      "type": "dare",
+      "content": "לנשק לי את פרק היד ולעלות לאט עד המרפק.",
+      "level": "spicy",
+      "gender": "unisex",
+      "topic": "kiss",
+      "heat": 3
+    },
+    {
+      "id": 2056,
+      "type": "dare",
+      "content": "להעביר את קצה האף מהכתף שלי עד מאחורי האוזן, בלי לנשק.",
+      "level": "spicy",
+      "gender": "unisex",
+      "topic": "touch",
+      "heat": 3
+    },
+    {
+      "id": 2057,
+      "type": "dare",
+      "content": "להוריד משהו אחד בתנועות של פרסומת לבושם. גם גרב נחשבת.",
+      "level": "spicy",
+      "gender": "unisex",
+      "topic": "strip",
+      "heat": 3
+    },
+    {
+      "id": 2058,
+      "type": "dare",
+      "content": "לשלוח לי תוך חצי דקה הודעה במילים בלבד, בלי תמונות, שאסור לפתוח ליד אמא.",
+      "level": "spicy",
+      "gender": "unisex",
+      "topic": "phone",
+      "heat": 3
+    },
+    {
+      "id": 2059,
+      "type": "dare",
+      "content": "לסמן באצבע שלוש נקודות על כף היד, הפנים או הצוואר שלי, ולנשק את זו שאבחר.",
+      "level": "spicy",
+      "gender": "unisex",
+      "topic": "kiss",
+      "heat": 3
+    },
+    {
+      "id": 2060,
+      "type": "dare",
+      "content": "לקום, ללכת אליי לאט כמו בפרסומת, ולשאול בקול הכי נמוך שלך: \"חיכית לי?\"",
+      "level": "spicy",
+      "gender": "unisex",
+      "topic": "loud",
+      "heat": 2
     }
   ],
   "this_or_that": [
