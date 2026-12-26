@@ -4,7 +4,7 @@
       "id": 501,
       "type": "truth",
       "content": "מה הדבר הראשון שמשך אותך במראה שלי?",
-      "level": "all",
+      "level": "date",
       "gender": "unisex"
     },
     {
@@ -18,7 +18,7 @@
       "id": 503,
       "type": "dare",
       "content": "תני לי את המבט שלך כשאת רוצה משהו בטירוף.",
-      "level": "all",
+      "level": "date",
       "gender": "female"
     },
     {
@@ -32,7 +32,7 @@
       "id": 505,
       "type": "dare",
       "content": "לדבר במבטא צרפתי במשך שלושת התורים הבאים.",
-      "level": "all",
+      "level": "date",
       "gender": "unisex"
     },
     {
@@ -46,7 +46,7 @@
       "id": 507,
       "type": "dare",
       "content": "שלח לאח, לאחות או לחבר טוב הודעה קולית: \"זהו, אני מאוהב\".",
-      "level": "all",
+      "level": "date",
       "gender": "male"
     },
     {
@@ -109,7 +109,7 @@
       "id": 516,
       "type": "dare",
       "content": "לקום ולהכריז בקול: \"זה הדייט הכי טוב בעיר!\"",
-      "level": "all",
+      "level": "date",
       "gender": "unisex"
     },
     {
@@ -186,7 +186,7 @@
       "id": 527,
       "type": "truth",
       "content": "אם הגובה שלי היה נמוך בעשרה סנטימטרים, עדיין היה לנו דייט?",
-      "level": "all",
+      "level": "date",
       "gender": "unisex"
     },
     {
@@ -209,6 +209,132 @@
       "content": "תרים אותי כמו שק קמח לסיבוב אחד בסלון, אם הגב מרשה.",
       "level": "couple",
       "gender": "male"
+    },
+    {
+      "id": 1101,
+      "type": "truth",
+      "content": "מה אתה עושה כשאתה מתרגש לפני דייט?",
+      "level": "date",
+      "gender": "male"
+    },
+    {
+      "id": 1102,
+      "type": "truth",
+      "content": "איזו מנה אתה מבשל כשאתה רוצה להרשים?",
+      "level": "date",
+      "gender": "male"
+    },
+    {
+      "id": 1103,
+      "type": "truth",
+      "content": "מה סיפרת לחברות שלך לפני הדייט הזה?",
+      "level": "date",
+      "gender": "female"
+    },
+    {
+      "id": 1104,
+      "type": "truth",
+      "content": "מה הדבר הראשון שאת שמה לב אליו בדייט ראשון?",
+      "level": "date",
+      "gender": "female"
+    },
+    {
+      "id": 1105,
+      "type": "dare",
+      "content": "תמציאי לי כינוי, ותקראי לי ככה עד התור הבא שלך.",
+      "level": "date",
+      "gender": "female"
+    },
+    {
+      "id": 1106,
+      "type": "dare",
+      "content": "לתת לי מחמאה בלי המילים \"יפה\", \"חמוד\" ו\"נחמד\".",
+      "level": "date",
+      "gender": "unisex"
+    },
+    {
+      "id": 1107,
+      "type": "truth",
+      "content": "במה אתה הכי גאה כשאתה חושב עלינו?",
+      "level": "couple",
+      "gender": "male"
+    },
+    {
+      "id": 1108,
+      "type": "dare",
+      "content": "לחבק אותי מאחור ולהישאר ככה עד התור הבא.",
+      "level": "couple",
+      "gender": "unisex"
+    },
+    {
+      "id": 1109,
+      "type": "truth",
+      "content": "איזו פנטזיה את מתביישת לספר לי עליה?",
+      "level": "spicy",
+      "gender": "female"
+    },
+    {
+      "id": 1110,
+      "type": "truth",
+      "content": "איזה מבט שלי עושה לך חשק?",
+      "level": "spicy",
+      "gender": "female"
+    },
+    {
+      "id": 1111,
+      "type": "truth",
+      "content": "איזה בגד שלי אתה הכי אוהב להוריד?",
+      "level": "spicy",
+      "gender": "male"
+    },
+    {
+      "id": 1112,
+      "type": "truth",
+      "content": "מה המקום הכי לא צפוי שבו עלה לך חשק אליי?",
+      "level": "spicy",
+      "gender": "unisex"
+    },
+    {
+      "id": 1113,
+      "type": "truth",
+      "content": "נשיקה ארוכה או מסאז' ארוך: איך פותחים את הלילה?",
+      "level": "spicy",
+      "gender": "unisex"
+    },
+    {
+      "id": 1114,
+      "type": "dare",
+      "content": "תנשקי אותי בדיוק כמו שבא לך שאנשק אותך.",
+      "level": "spicy",
+      "gender": "female"
+    },
+    {
+      "id": 1115,
+      "type": "dare",
+      "content": "שבי עליי עד התור הבא.",
+      "level": "spicy",
+      "gender": "female"
+    },
+    {
+      "id": 1116,
+      "type": "dare",
+      "content": "תנשק לי את הצוואר במשך עשר שניות.",
+      "level": "spicy",
+      "gender": "male"
+    },
+    {
+      "id": 1117,
+      "type": "dare",
+      "content": "להתקרב עד שהשפתיים שלנו כמעט נוגעות, ולהישאר ככה עשר שניות.",
+      "level": "spicy",
+      "gender": "unisex"
+    },
+    {
+      "id": 1118,
+      "type": "dare",
+      "content": "לבחור איפה בגוף מגיעה לך נשיקה ממני.",
+      "level": "spicy",
+      "gender": "unisex"
     }
   ],
   "cards": [
@@ -216,35 +342,35 @@
       "id": 101,
       "type": "truth",
       "content": "איזו עובדה מיותרת לגמרי תקועה לך בראש?",
-      "level": "all",
+      "level": "date",
       "gender": "unisex"
     },
     {
       "id": 102,
       "type": "truth",
       "content": "עוצרים אותך במכס ופותחים לך את המזוודה. מה הדבר הכי מביך שימצאו שם?",
-      "level": "all",
+      "level": "date",
       "gender": "unisex"
     },
     {
       "id": 103,
       "type": "truth",
       "content": "מה הדבר הכי גרוע שבישלת, ובכל זאת ניסית לשכנע שזה טעים?",
-      "level": "all",
+      "level": "date",
       "gender": "unisex"
     },
     {
       "id": 104,
       "type": "truth",
       "content": "איזה שיר מתנגן אצלך באוטו רק כשאף אחד לא שומע?",
-      "level": "all",
+      "level": "date",
       "gender": "unisex"
     },
     {
       "id": 105,
       "type": "truth",
       "content": "איזה ציון מ-1 עד 10 מגיע לך על נהיגה, ומה יגידו מי שנסעו איתך?",
-      "level": "all",
+      "level": "date",
       "gender": "unisex"
     },
     {
@@ -258,7 +384,7 @@
       "id": 107,
       "type": "truth",
       "content": "מה בא לך לשאול אותי, אבל קצת מפחיד לשמוע את התשובה?",
-      "level": "all",
+      "level": "date",
       "gender": "unisex"
     },
     {
@@ -272,7 +398,7 @@
       "id": 109,
       "type": "truth",
       "content": "שנינו בסרט אימה. מי מת ראשון, ולמה?",
-      "level": "all",
+      "level": "date",
       "gender": "unisex"
     },
     {
@@ -321,7 +447,7 @@
       "id": 201,
       "type": "dare",
       "content": "לשדר כל מה שקורה סביבנו כמו שדרן כדורגל נלהב, במשך דקה.",
-      "level": "all",
+      "level": "date",
       "gender": "unisex"
     },
     {
@@ -398,7 +524,7 @@
       "id": 212,
       "type": "dare",
       "content": "לנסות ללקק לעצמך את המרפק. יש לך 10 שניות.",
-      "level": "all",
+      "level": "date",
       "gender": "unisex"
     },
     {
@@ -421,7 +547,7 @@
       "id": 303,
       "type": "truth",
       "content": "[שם], מי צריך לשחק אותך בסרט על החיים שלך?",
-      "level": "all",
+      "level": "date",
       "gender": "unisex",
       "personalized": true
     },
@@ -445,7 +571,7 @@
       "id": 306,
       "type": "dare",
       "content": "[שם], המשימה שלך: להגיד לי משפט אחד שעוד לא היה לך אומץ להגיד בקול.",
-      "level": "all",
+      "level": "couple",
       "gender": "unisex",
       "personalized": true
     },
@@ -461,7 +587,402 @@
       "id": 308,
       "type": "dare",
       "content": "[שם], המשימה שלך: לשלוח לי הודעה קולית עם מחמאה שמביך להגיד פנים אל פנים.",
-      "level": "all",
+      "level": "date",
+      "gender": "unisex",
+      "personalized": true
+    },
+    {
+      "id": 1001,
+      "type": "truth",
+      "content": "מה הדבר הכי ספונטני שעשית בחיים?",
+      "level": "date",
+      "gender": "unisex"
+    },
+    {
+      "id": 1002,
+      "type": "truth",
+      "content": "איזה אוכל לא יימאס לך גם אחרי חודש רצוף?",
+      "level": "date",
+      "gender": "unisex"
+    },
+    {
+      "id": 1003,
+      "type": "truth",
+      "content": "איך נראה אצלך יום שישי מושלם?",
+      "level": "date",
+      "gender": "unisex"
+    },
+    {
+      "id": 1004,
+      "type": "truth",
+      "content": "מה היה החלום שלך בגיל עשר?",
+      "level": "date",
+      "gender": "unisex"
+    },
+    {
+      "id": 1005,
+      "type": "truth",
+      "content": "איזה סרט או סדרה אפשר לראות איתך שוב ושוב?",
+      "level": "date",
+      "gender": "unisex"
+    },
+    {
+      "id": 1006,
+      "type": "truth",
+      "content": "ממה החברים שלך היו מזהירים אותי לגביך?",
+      "level": "date",
+      "gender": "unisex"
+    },
+    {
+      "id": 1007,
+      "type": "truth",
+      "content": "טסים מחר בבוקר, והכול על חשבון הבית. לאן?",
+      "level": "date",
+      "gender": "unisex"
+    },
+    {
+      "id": 1008,
+      "type": "truth",
+      "content": "מה היה הדייט הכי גרוע שלך? בלי שמות.",
+      "level": "date",
+      "gender": "unisex"
+    },
+    {
+      "id": 1009,
+      "type": "truth",
+      "content": "על מה יש לך דעה חזקה שאף אחד לא מסכים איתה?",
+      "level": "date",
+      "gender": "unisex"
+    },
+    {
+      "id": 1010,
+      "type": "truth",
+      "content": "מה הכישרון הכי חסר תועלת שלך?",
+      "level": "date",
+      "gender": "unisex"
+    },
+    {
+      "id": 1011,
+      "type": "truth",
+      "content": "מה גורם לך לצחוק עד דמעות?",
+      "level": "date",
+      "gender": "unisex"
+    },
+    {
+      "id": 1012,
+      "type": "truth",
+      "content": "איזו שאלה חיכית שאשאל אותך, ועוד לא שאלתי?",
+      "level": "date",
+      "gender": "unisex"
+    },
+    {
+      "id": 1013,
+      "type": "dare",
+      "content": "לנחש שלושה דברים עליי. על כל ניחוש נכון מגיעות לך מחיאות כפיים.",
+      "level": "date",
+      "gender": "unisex"
+    },
+    {
+      "id": 1014,
+      "type": "dare",
+      "content": "להכריז על הכניסה שלי כמו כרוז בטקס פרסים.",
+      "level": "date",
+      "gender": "unisex"
+    },
+    {
+      "id": 1015,
+      "type": "dare",
+      "content": "להמציא לנו לחיצת יד סודית וללמד אותי אותה.",
+      "level": "date",
+      "gender": "unisex"
+    },
+    {
+      "id": 1016,
+      "type": "dare",
+      "content": "לספר לי על עצמך שני דברים נכונים ושקר אחד. אחר כך אנחש מה השקר.",
+      "level": "date",
+      "gender": "unisex"
+    },
+    {
+      "id": 1017,
+      "type": "dare",
+      "content": "לספר לי בדיחה בפנים רציניות לגמרי.",
+      "level": "date",
+      "gender": "unisex"
+    },
+    {
+      "id": 1018,
+      "type": "truth",
+      "content": "מה גילית עליי רק אחרי כמה חודשים ביחד?",
+      "level": "couple",
+      "gender": "unisex"
+    },
+    {
+      "id": 1019,
+      "type": "truth",
+      "content": "מה היה הדייט הכי טוב שלנו עד היום?",
+      "level": "couple",
+      "gender": "unisex"
+    },
+    {
+      "id": 1020,
+      "type": "truth",
+      "content": "איפה בא לך שנהיה בעוד חמש שנים?",
+      "level": "couple",
+      "gender": "unisex"
+    },
+    {
+      "id": 1021,
+      "type": "truth",
+      "content": "מתי הרגשת שאפשר לסמוך עליי באמת?",
+      "level": "couple",
+      "gender": "unisex"
+    },
+    {
+      "id": 1022,
+      "type": "truth",
+      "content": "איזה דבר קטן שאני עושה משפר לך את היום?",
+      "level": "couple",
+      "gender": "unisex"
+    },
+    {
+      "id": 1023,
+      "type": "truth",
+      "content": "על מה אנחנו עדיין לא מצליחים להסכים?",
+      "level": "couple",
+      "gender": "unisex"
+    },
+    {
+      "id": 1024,
+      "type": "truth",
+      "content": "איזה סיפור עלינו הכי כיף לך לספר לחברים?",
+      "level": "couple",
+      "gender": "unisex"
+    },
+    {
+      "id": 1025,
+      "type": "dare",
+      "content": "להגיד לי תודה על משהו שעוד לא קיבלתי עליו תודה.",
+      "level": "couple",
+      "gender": "unisex"
+    },
+    {
+      "id": 1026,
+      "type": "dare",
+      "content": "לתכנן בקול את הדייט הבא שלנו: איפה, מתי ומה אוכלים.",
+      "level": "couple",
+      "gender": "unisex"
+    },
+    {
+      "id": 1027,
+      "type": "dare",
+      "content": "לחבק אותי 30 שניות בלי לדבר.",
+      "level": "couple",
+      "gender": "unisex"
+    },
+    {
+      "id": 1028,
+      "type": "truth",
+      "content": "איפה בגוף הכי כיף לך שנוגעים בך?",
+      "level": "spicy",
+      "gender": "unisex"
+    },
+    {
+      "id": 1029,
+      "type": "truth",
+      "content": "איזה בגד שלי הכי מדליק אותך?",
+      "level": "spicy",
+      "gender": "unisex"
+    },
+    {
+      "id": 1030,
+      "type": "truth",
+      "content": "איפה הכי בא לך שנתנשק, דווקא כי אסור?",
+      "level": "spicy",
+      "gender": "unisex"
+    },
+    {
+      "id": 1031,
+      "type": "truth",
+      "content": "איזו פנטזיה בא לך שנגשים השנה?",
+      "level": "spicy",
+      "gender": "unisex"
+    },
+    {
+      "id": 1032,
+      "type": "truth",
+      "content": "אור דלוק, נרות או חושך מוחלט? ולמה?",
+      "level": "spicy",
+      "gender": "unisex"
+    },
+    {
+      "id": 1033,
+      "type": "truth",
+      "content": "איזה לילה שלנו עדיין עולה לך בראש?",
+      "level": "spicy",
+      "gender": "unisex"
+    },
+    {
+      "id": 1034,
+      "type": "truth",
+      "content": "מה אני עושה בלי לשים לב, ומיד עושה לך חשק?",
+      "level": "spicy",
+      "gender": "unisex"
+    },
+    {
+      "id": 1035,
+      "type": "truth",
+      "content": "בוקר, צהריים או לילה: מתי החשק שלך הכי חזק?",
+      "level": "spicy",
+      "gender": "unisex"
+    },
+    {
+      "id": 1036,
+      "type": "truth",
+      "content": "נתקענו לבד במעלית לשעה. מה קורה שם?",
+      "level": "spicy",
+      "gender": "unisex"
+    },
+    {
+      "id": 1037,
+      "type": "truth",
+      "content": "מה הדבר הכי נועז שעשית אי פעם?",
+      "level": "spicy",
+      "gender": "unisex"
+    },
+    {
+      "id": 1038,
+      "type": "truth",
+      "content": "איזה שיר מתאים לפסקול של הלילה שלנו?",
+      "level": "spicy",
+      "gender": "unisex"
+    },
+    {
+      "id": 1039,
+      "type": "truth",
+      "content": "מה הדבר החדש שהכי בא לך לנסות איתי?",
+      "level": "spicy",
+      "gender": "unisex"
+    },
+    {
+      "id": 1040,
+      "type": "truth",
+      "content": "מה בא לך שאעשה יותר, ומה יותר לאט?",
+      "level": "spicy",
+      "gender": "unisex"
+    },
+    {
+      "id": 1041,
+      "type": "truth",
+      "content": "איזו הודעה נועזת בא לך לקבל ממני באמצע יום עבודה?",
+      "level": "spicy",
+      "gender": "unisex"
+    },
+    {
+      "id": 1042,
+      "type": "dare",
+      "content": "לנשק אותי בצוואר במשך 20 שניות, לאט.",
+      "level": "spicy",
+      "gender": "unisex"
+    },
+    {
+      "id": 1043,
+      "type": "dare",
+      "content": "ללחוש לי באוזן מה בא לך שיקרה אחרי המשחק.",
+      "level": "spicy",
+      "gender": "unisex"
+    },
+    {
+      "id": 1044,
+      "type": "dare",
+      "content": "לעשות לי מסאז' בכתפיים במשך דקה, עם נשיקה אחת בסוף.",
+      "level": "spicy",
+      "gender": "unisex"
+    },
+    {
+      "id": 1045,
+      "type": "dare",
+      "content": "לעצום עיניים ולהכיר את הפנים שלי מחדש, רק עם הידיים.",
+      "level": "spicy",
+      "gender": "unisex"
+    },
+    {
+      "id": 1046,
+      "type": "dare",
+      "content": "לרקוד לי ריקוד חושני עד סוף הפזמון של שיר שאבחר.",
+      "level": "spicy",
+      "gender": "unisex"
+    },
+    {
+      "id": 1047,
+      "type": "dare",
+      "content": "להוריד פריט לבוש אחד, לבחירתך.",
+      "level": "spicy",
+      "gender": "unisex"
+    },
+    {
+      "id": 1048,
+      "type": "dare",
+      "content": "לנשק אותי במקום שעוד לא קיבל נשיקה הערב.",
+      "level": "spicy",
+      "gender": "unisex"
+    },
+    {
+      "id": 1049,
+      "type": "dare",
+      "content": "להעביר קוביית קרח לאט על הזרוע או על הצוואר שלי.",
+      "level": "spicy",
+      "gender": "unisex"
+    },
+    {
+      "id": 1050,
+      "type": "dare",
+      "content": "להסתכל לי בעיניים דקה שלמה בלי לגעת. מי שנשבר ראשון נותן נשיקה.",
+      "level": "spicy",
+      "gender": "unisex"
+    },
+    {
+      "id": 1051,
+      "type": "dare",
+      "content": "להתקרב אליי כאילו עומדת לבוא נשיקה, ולעצור ברגע האחרון.",
+      "level": "spicy",
+      "gender": "unisex"
+    },
+    {
+      "id": 1052,
+      "type": "dare",
+      "content": "לכתוב לי באצבע מילה נועזת על הגב, ולחכות שאנחש.",
+      "level": "spicy",
+      "gender": "unisex"
+    },
+    {
+      "id": 1053,
+      "type": "dare",
+      "content": "להגיד לי בשלוש מילים מה הכי סקסי בי.",
+      "level": "spicy",
+      "gender": "unisex"
+    },
+    {
+      "id": 1054,
+      "type": "truth",
+      "content": "[שם], מה היה הרגע הכי לוהט שלנו עד היום?",
+      "level": "spicy",
+      "gender": "unisex",
+      "personalized": true
+    },
+    {
+      "id": 1055,
+      "type": "truth",
+      "content": "[שם], מה הדבר הכי סקסי שאמרתי לך אי פעם?",
+      "level": "spicy",
+      "gender": "unisex",
+      "personalized": true
+    },
+    {
+      "id": 1056,
+      "type": "dare",
+      "content": "[שם], המשימה שלך: לתאר לי במשפט אחד את הלילה המושלם שלנו.",
+      "level": "spicy",
       "gender": "unisex",
       "personalized": true
     }
@@ -592,70 +1113,70 @@
     {
       "id": 601,
       "content": "למצוא שלושה חפצים כחולים ולהניח אותם על השולחן.",
-      "level": "all",
+      "level": "date",
       "gender": "unisex",
       "type": "task"
     },
     {
       "id": 602,
       "content": "לתת לי חמש מחמאות שלא קשורות למראה.",
-      "level": "all",
+      "level": "date",
       "gender": "unisex",
       "type": "task"
     },
     {
       "id": 603,
       "content": "לצייר אותי על מפית או על דף, כמה שיותר מצחיק.",
-      "level": "all",
+      "level": "date",
       "gender": "unisex",
       "type": "task"
     },
     {
       "id": 604,
       "content": "לספר לי בדיחה. אם לא צחקתי, זה לא נחשב.",
-      "level": "all",
+      "level": "date",
       "gender": "unisex",
       "type": "task"
     },
     {
       "id": 605,
       "content": "למצוא בטלפון תמונה של חיה ולהראות לי.",
-      "level": "all",
+      "level": "date",
       "gender": "unisex",
       "type": "task"
     },
     {
       "id": 606,
       "content": "לצלם אותנו בסלפי עם הפרצוף הכי מכוער שלנו.",
-      "level": "all",
+      "level": "date",
       "gender": "unisex",
       "type": "task"
     },
     {
       "id": 607,
       "content": "לפנות מהשולחן כל מה שלא צריך להיות עליו.",
-      "level": "all",
+      "level": "date",
       "gender": "unisex",
       "type": "task"
     },
     {
       "id": 608,
       "content": "להקליט לי הודעה קולית בקול של קריין חדשות.",
-      "level": "all",
+      "level": "date",
       "gender": "unisex",
       "type": "task"
     },
     {
       "id": 609,
       "content": "לעמוד על רגל אחת ולשיר את \"יום הולדת שמח\" עד הסוף.",
-      "level": "all",
+      "level": "date",
       "gender": "unisex",
       "type": "task"
     },
     {
       "id": 610,
       "content": "להחליף איתי נעל אחת.",
-      "level": "all",
+      "level": "date",
       "gender": "unisex",
       "type": "task"
     },
@@ -732,14 +1253,14 @@
     {
       "id": 621,
       "content": "להגיד את האלף-בית מהסוף להתחלה.",
-      "level": "all",
+      "level": "date",
       "gender": "unisex",
       "type": "task"
     },
     {
       "id": 622,
       "content": "לחקות שלוש חיות עד שאנחש את כולן.",
-      "level": "all",
+      "level": "date",
       "gender": "unisex",
       "type": "task"
     },
@@ -753,7 +1274,7 @@
     {
       "id": 624,
       "content": "למצוא שיר ששנינו אוהבים ולהפעיל אותו.",
-      "level": "all",
+      "level": "date",
       "gender": "unisex",
       "type": "task"
     },
@@ -761,6 +1282,118 @@
       "id": 625,
       "content": "להגיד לי \"אהבה שלי\" בשלוש שפות שונות.",
       "level": "couple",
+      "gender": "unisex",
+      "type": "task"
+    },
+    {
+      "id": 1201,
+      "content": "להגיד מהם שלושת המאכלים האהובים עליי.",
+      "level": "couple",
+      "gender": "unisex",
+      "type": "task"
+    },
+    {
+      "id": 1202,
+      "content": "להיזכר בחמישה מקומות שהיינו בהם ביחד.",
+      "level": "couple",
+      "gender": "unisex",
+      "type": "task"
+    },
+    {
+      "id": 1203,
+      "content": "לחקות את הריקוד שלי במסיבות.",
+      "level": "couple",
+      "gender": "unisex",
+      "type": "task"
+    },
+    {
+      "id": 1204,
+      "content": "לספר את הסיפור שלנו בשלושה אימוג'ים ולשלוח לי.",
+      "level": "couple",
+      "gender": "unisex",
+      "type": "task"
+    },
+    {
+      "id": 1205,
+      "content": "לגרום לי לצחוק בלי לדבר ובלי לגעת בי.",
+      "level": "couple",
+      "gender": "unisex",
+      "type": "task"
+    },
+    {
+      "id": 1206,
+      "content": "לנשק אותי בחמישה מקומות שונים, בלי לחזור על אף אחד.",
+      "level": "spicy",
+      "gender": "unisex",
+      "type": "task"
+    },
+    {
+      "id": 1207,
+      "content": "להוריד לי את הנעליים ואת הגרביים.",
+      "level": "spicy",
+      "gender": "unisex",
+      "type": "task"
+    },
+    {
+      "id": 1208,
+      "content": "לגרום לי להסמיק במשפט אחד.",
+      "level": "spicy",
+      "gender": "unisex",
+      "type": "task"
+    },
+    {
+      "id": 1209,
+      "content": "להגיד שלושה דברים שמדליקים אותך אצלי.",
+      "level": "spicy",
+      "gender": "unisex",
+      "type": "task"
+    },
+    {
+      "id": 1210,
+      "content": "לפתוח לי כפתור אחד, רק ביד אחת.",
+      "level": "spicy",
+      "gender": "unisex",
+      "type": "task"
+    },
+    {
+      "id": 1211,
+      "content": "למצוא את הנקודה בצוואר שעושה לי צמרמורת.",
+      "level": "spicy",
+      "gender": "unisex",
+      "type": "task"
+    },
+    {
+      "id": 1212,
+      "content": "להחליף איתי חולצה.",
+      "level": "spicy",
+      "gender": "unisex",
+      "type": "task"
+    },
+    {
+      "id": 1213,
+      "content": "לתת לי שלוש נשיקות שונות לגמרי זו מזו.",
+      "level": "spicy",
+      "gender": "unisex",
+      "type": "task"
+    },
+    {
+      "id": 1214,
+      "content": "ללחוש לי שלוש מילים שעושות לך חשק.",
+      "level": "spicy",
+      "gender": "unisex",
+      "type": "task"
+    },
+    {
+      "id": 1215,
+      "content": "לעשות לי מסאז' קצר בירכיים.",
+      "level": "spicy",
+      "gender": "unisex",
+      "type": "task"
+    },
+    {
+      "id": 1216,
+      "content": "לנשום לי על העורף עד שתהיה לי צמרמורת.",
+      "level": "spicy",
       "gender": "unisex",
       "type": "task"
     }
@@ -781,23 +1414,43 @@
       },
       {
         "text": "עיסוי ב...",
-        "level": "all"
+        "level": "date"
       },
       {
         "text": "לחיצה עדינה ב...",
-        "level": "all"
+        "level": "date"
       },
       {
         "text": "נגיעה עדינה ב...",
-        "level": "all"
+        "level": "date"
       },
       {
         "text": "דגדוג ב...",
-        "level": "all"
+        "level": "date"
       },
       {
         "text": "נשיקת פרפר ב...",
         "level": "couple"
+      },
+      {
+        "text": "נשיקה ארוכה ב...",
+        "level": "spicy"
+      },
+      {
+        "text": "ליקוק קטן ב...",
+        "level": "spicy"
+      },
+      {
+        "text": "נשיכה עדינה ב...",
+        "level": "spicy"
+      },
+      {
+        "text": "נשיפה חמה ב...",
+        "level": "spicy"
+      },
+      {
+        "text": "ליטוף איטי ב...",
+        "level": "spicy"
       }
     ],
     "parts": [
@@ -811,15 +1464,15 @@
       },
       {
         "text": "כף יד",
-        "level": "all"
+        "level": "date"
       },
       {
         "text": "מצח",
-        "level": "all"
+        "level": "date"
       },
       {
         "text": "כתף",
-        "level": "all"
+        "level": "date"
       },
       {
         "text": "שפתיים",
@@ -827,11 +1480,39 @@
       },
       {
         "text": "ראש",
-        "level": "all"
+        "level": "date"
       },
       {
         "text": "גב",
-        "level": "all"
+        "level": "date"
+      },
+      {
+        "text": "לחי",
+        "level": "couple"
+      },
+      {
+        "text": "עורף",
+        "level": "couple"
+      },
+      {
+        "text": "בטן",
+        "level": "spicy"
+      },
+      {
+        "text": "ירך",
+        "level": "spicy"
+      },
+      {
+        "text": "תנוך האוזן",
+        "level": "spicy"
+      },
+      {
+        "text": "גב התחתון",
+        "level": "spicy"
+      },
+      {
+        "text": "עצם הבריח",
+        "level": "spicy"
       }
     ]
   }
