@@ -1,1266 +1,508 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="theme-color" content="#050510">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="דייט או חובה">
+<meta name="theme-color" content="#5c1024">
 
-    <!-- Asset URLs carry ?v=<version>; increment_version.ps1 updates them -->
-    <meta name="app-version" content="2.0.2">
+<!-- Asset URLs carry ?v=<version>; increment_version.ps1 updates them -->
+<meta name="app-version" content="2.0.2">
 
-    <title>דייט או חובה</title>
-    <meta property="og:title" content="דייט או חובה">
-    <meta property="og:description" content="המשחק ששבר לדייטים את הקרח">
-    <meta name="apple-mobile-web-app-title" content="דייט או חובה">
-    <link rel="manifest" href="manifest.json">
-    <link rel="apple-touch-icon" href="icon.png?v=2.0.2">
-    <link rel="icon" type="image/png" href="icon.png?v=2.0.2">
+<title>דייט או חובה</title>
+<meta property="og:title" content="דייט או חובה">
+<meta property="og:description" content="המשחק ששבר לדייטים את הקרח">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.png?v=2.0.2">
+<link rel="icon" type="image/png" href="icon.png?v=2.0.2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@500;700;800&family=Suez+One&display=swap">
+<style>
+:root{color-scheme:dark;
+--bg:radial-gradient(circle at 50% 38%,#8d2136 0,#5c1024 42%,#2f0713 100%);--ink:#fff3e2;--soft:#e9c5b8;
+--obj:#f5e8d0;--obj2:#d8bf97;--edge:#b99c6e;--dark:#2b0a12;--mark:#7a1329;--mark2:#1f5a4c;
+--btn:#e0a93e;--btnd:#9a6a17;--btnink:#33090f;--panel:#3d0a19;--line:#a5505f;
+--back:#1f5a4c;--back2:#e0a93e;--shadow:#19020a;
+--title:"Suez One",serif;--body:Assistant,Arial,sans-serif;--r:18px}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:#2f0713;overscroll-behavior:none;-webkit-tap-highlight-color:transparent;color:var(--ink);font:500 17px/1.45 var(--body);overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+h1,h2,p{margin:0}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--bg)}
+#app{max-width:460px;min-height:100dvh;margin:auto;padding:calc(6px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
+.view{flex:1;display:flex;flex-direction:column;align-items:center;gap:14px;padding-top:14px;text-align:center}
+.top{width:100%;display:grid;grid-template-columns:76px 1fr 76px;align-items:center}
+.top h2{font:400 26px/1.1 var(--title)}
+.top button{min-height:44px;text-align:start;font-weight:700}
+.top span{text-align:end;font-size:15px;color:var(--soft)}
+h1{font:400 clamp(44px,14vw,60px)/.95 var(--title)}
+.go{min-height:58px;padding:0 34px;border-radius:var(--r);background:var(--btn);color:var(--btnink);font:700 20px var(--body);box-shadow:0 6px 0 var(--btnd);transition:transform .08s,box-shadow .08s}
+.go:active{transform:translateY(5px);box-shadow:0 1px 0 var(--btnd)}
+.go:disabled{opacity:.55;cursor:default}
+.say{min-height:104px;width:100%;display:grid;place-items:center;padding:14px 18px;border-radius:var(--r);background:var(--panel);font-weight:700;font-size:20px;line-height:1.35;transition:opacity .25s,transform .35s cubic-bezier(.2,1.5,.4,1)}
+.say.wait{opacity:0;transform:translateY(16px) scale(.96)}
+.say small{display:block;font-size:15px;font-weight:500;color:var(--soft)}
+.stage{position:relative;flex:1;width:100%;min-height:290px;display:grid;place-items:center;perspective:900px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.p3{transform-style:preserve-3d}
 
-    <!-- Preconnect to CDNs for faster loading -->
-    <link rel="preconnect" href="https://cdn.tailwindcss.com">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+/* levels */
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%}
+.seg button{min-height:48px;border-radius:14px;border:2px solid var(--line);font-weight:700}
+.seg [aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:var(--btnink)}
 
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&family=Outfit:wght@400;600;800&family=Heebo:wght@400;700;900&display=swap"
-        rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+/* die */
+.die{--s:132px;width:var(--s);height:var(--s);position:relative;pointer-events:none}
+.cam,.spin{position:absolute;inset:0;transform-style:preserve-3d}
+.cam{transform:rotateX(-26deg) rotateY(-24deg)}
+.spin i,.spin b{position:absolute;inset:0;display:grid;place-items:center;backface-visibility:hidden}
+.spin i{border-radius:20%;background:radial-gradient(circle at 34% 26%,var(--obj),var(--obj2));box-shadow:inset 0 0 22px #a47f4a66,inset 0 0 3px #fff8;color:var(--mark)}
+.spin b{inset:3%;background:var(--edge);border-radius:9%}
+.spin svg{width:62%}
+.spin .dare{color:var(--mark2)}
+.floor{position:absolute;width:150px;height:46px;border-radius:50%;background:var(--shadow);filter:blur(13px);opacity:.65;bottom:calc(50% - 116px)}
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: { sans: ['Heebo', 'sans-serif'], display: ['Outfit', 'sans-serif'], handwriting: ['Amatic SC', 'cursive'] },
-                    colors: { brand: { gold: '#FFD700', deep: '#050510', neonBlue: '#00f3ff', neonPink: '#ff00ff', amber: '#ffbf00', purple: '#9d00ff' } }
-                }
-            }
-        }
-    </script>
+/* home */
+.hero{min-height:218px;width:100%;cursor:pointer;flex:none}
+.hero .die{--s:112px}.hero .floor{bottom:16px;width:130px}
+.hero strong{position:absolute;bottom:-4px;font-size:18px}
+.home{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
+.home button{min-height:118px;border-radius:var(--r);background:var(--panel);padding:12px 8px 10px;display:grid;justify-items:center;align-content:space-between;gap:6px;font-weight:700;font-size:17px;box-shadow:0 5px 0 var(--shadow);transition:transform .1s}
+.home button:active{transform:translateY(4px)}
+.home svg{height:62px;width:84px;overflow:visible}
 
-    <style>
-        body {
-            background-color: #050510;
-            color: white;
-            overscroll-behavior: none;
-            -webkit-tap-highlight-color: transparent;
-            font-family: 'Heebo', sans-serif;
-        }
+/* cards */
+.deck{width:min(250px,66vw);aspect-ratio:5/7;position:relative;transform:rotateX(16deg)}
+.deck>div{position:absolute;inset:0}
+.f{position:absolute;inset:0;border-radius:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-items:center;padding:22px}
+.bk{background:repeating-linear-gradient(45deg,transparent 0 12px,color-mix(in srgb,var(--back2) 26%,transparent) 12px 14px),repeating-linear-gradient(-45deg,transparent 0 12px,color-mix(in srgb,var(--back2) 26%,transparent) 12px 14px),var(--back);border:7px solid var(--obj);box-shadow:0 0 0 1px var(--edge);color:var(--back2)}
+.bk svg{width:70px;background:var(--back);border-radius:50%;padding:8px}
+.fr{transform:rotateY(180deg);background:linear-gradient(160deg,var(--obj),var(--obj2));color:var(--dark);font-weight:800;font-size:21px;line-height:1.35;box-shadow:0 0 0 1px var(--edge)}
+.fr svg{position:absolute;width:30px;top:14px;right:14px;color:var(--mark)}
+.fr svg.dare{color:var(--mark2)}
+.fr svg+svg{inset:auto auto 14px 14px;rotate:180deg}
+#top{cursor:grab;touch-action:pan-y}
 
-        .text-neon-blue {
-            color: #00f3ff;
-            text-shadow: 0 0 10px rgba(0, 243, 255, 0.8), 0 0 20px rgba(0, 243, 255, 0.4);
-        }
+/* bottle */
+.stage:has(.bottle){min-height:230px}
+.bottle{height:min(42dvh,380px);min-height:215px;overflow:visible;transform-origin:50% 100%}
+.times{display:flex;gap:8px}
+.times button{min-width:66px;min-height:44px;border-radius:12px;border:2px solid var(--line);font-weight:700}
+.times [aria-pressed=true]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.drop{position:absolute;border-radius:50%;background:#fff6d8;left:50%;top:12%;pointer-events:none}
 
-        .text-neon-pink {
-            color: #ff00ff;
-            text-shadow: 0 0 10px rgba(255, 0, 255, 0.8), 0 0 20px rgba(255, 0, 255, 0.4);
-        }
+/* slot */
+.slot{position:relative;width:min(330px,calc(100% - 44px));margin-inline-end:44px;padding:20px 16px 26px;border-radius:34px 34px 20px 20px;background:linear-gradient(var(--btn),var(--btnd));box-shadow:0 14px 0 -4px var(--shadow),inset 0 4px 0 #fff5}
+.reels{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px;border-radius:16px;background:var(--shadow)}
+.win{height:180px;overflow:hidden;border-radius:10px;perspective:620px;position:relative;background:var(--obj2)}
+.win::after{content:"";position:absolute;inset:0;background:linear-gradient(#000b,transparent 34% 66%,#000b);pointer-events:none}
+.reel{position:absolute;inset:0;transform-style:preserve-3d}
+.reel span{position:absolute;inset:calc(50% - 32px) 0 auto;height:64px;display:grid;place-items:center;background:var(--obj);border-block:1px solid var(--edge);color:var(--dark);font-weight:800;font-size:20px;backface-visibility:hidden}
+.lever{position:absolute;left:-46px;top:34px;width:48px;height:150px;touch-action:none;perspective:300px}
+.lever::before{content:"";position:absolute;right:0;top:84px;width:16px;height:46px;border-radius:0 0 0 0;background:var(--btnd)}
+.arm{position:absolute;left:14px;top:0;width:12px;height:106px;border-radius:6px;background:linear-gradient(90deg,#fff,#8b8b98);transform-origin:50% 100%}
+.arm::before{content:"";position:absolute;left:-12px;top:-14px;width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff,var(--mark) 45%)}
 
-        .glass {
-            background: rgba(255, 255, 255, 0.03);
-            backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-        }
-
-        .active-pill {
-            background: #00f3ff;
-            color: black;
-            box-shadow: 0 0 15px rgba(0, 243, 255, 0.6);
-        }
-
-        .dice-face {
-            backface-visibility: hidden;
-            background: rgba(18, 18, 25, 0.98);
-            border: 1px solid #00f3ff;
-            box-shadow: inset 0 0 20px rgba(0, 243, 255, 0.2);
-        }
-
-        .sparkle {
-            position: absolute;
-            pointer-events: none;
-            background: white;
-            border-radius: 50%;
-            animation: twinkle 1s forwards;
-            z-index: 100;
-        }
-
-        @keyframes twinkle {
-            0% { transform: scale(0); opacity: 0; }
-            50% { opacity: 1; }
-            100% { transform: scale(0); opacity: 0; }
-        }
-
-        .screen {
-            display: none;
-        }
-
-        .screen.active {
-            display: flex;
-            animation: slideUp 0.4s ease-out;
-        }
-
-        @keyframes slideUp {
-            from { transform: translateY(20px); opacity: 0; }
-            to { transform: translateY(0); opacity: 1; }
-        }
-
-        @keyframes slideDown {
-            from { transform: translateY(-20px); opacity: 0; }
-            to { transform: translateY(0); opacity: 1; }
-        }
-
-        .screen.returning {
-            animation: slideDown 0.4s ease-out !important;
-        }
-
-        .share-btn {
-            background: #25D366;
-            color: white;
-            border-radius: 50%;
-            width: 44px;
-            height: 44px;
-            font-size: 18px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.2s;
-            border: none;
-            cursor: pointer;
-            flex-shrink: 0;
-        }
-        .share-btn:active { transform: scale(0.92); }
-
-        .skip-btn {
-            background: rgba(255,255,255,0.07);
-            color: rgba(255,255,255,0.45);
-            border: 1px solid rgba(255,255,255,0.12);
-            border-radius: 12px;
-            padding: 9px 18px;
-            font-weight: bold;
-            font-size: 13px;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            transition: all 0.2s;
-            cursor: pointer;
-        }
-        .skip-btn:active { transform: scale(0.95); color: white; }
-
-        @keyframes timerPulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.06); }
-        }
-        .timer-urgent { animation: timerPulse 0.65s ease-in-out infinite; }
-        .timer-critical { animation: timerPulse 0.3s ease-in-out infinite; }
-
-        @keyframes ttFlash {
-            0%   { opacity: 1; transform: scale(1); }
-            60%  { opacity: 1; transform: scale(1.04); }
-            100% { opacity: 0; transform: scale(1.08); }
-        }
-
-        @keyframes cardSwipeOut {
-            from { transform: translateX(0) rotate(0deg); opacity: 1; }
-            to   { transform: translateX(-120%) rotate(-8deg); opacity: 0; }
-        }
-        @keyframes cardSwipeIn {
-            from { transform: translateX(120%) rotate(6deg); opacity: 0; }
-            to   { transform: translateX(0) rotate(0deg); opacity: 1; }
-        }
-        .card-swipe-out { animation: cardSwipeOut 0.28s ease-in forwards; }
-        .card-swipe-in  { animation: cardSwipeIn 0.32s ease-out forwards; }
-    </style>
+/* this or that */
+.pair{display:grid;gap:22px;width:100%;transform-style:preserve-3d}
+.tile{position:relative;height:clamp(128px,21dvh,176px);transform-style:preserve-3d;transform:rotateX(18deg);width:100%;transition:transform .25s}
+.tile span{position:absolute;inset:0;display:grid;place-items:center;padding:8px;border-radius:24px;border:7px solid var(--obj);background:var(--mark) center/cover;box-shadow:0 13px 0 var(--edge),0 26px 24px color-mix(in srgb,var(--shadow) 60%,transparent);color:#fff;font:400 34px/1.05 var(--title);text-shadow:0 2px 12px #000,0 1px 3px #000}
+.tile+.tile span{background-color:var(--mark2)}
+.tile.press{transform:rotateX(18deg) translateZ(-34px)}
+/* home extras, dialogs */
+.row{display:flex;gap:10px;justify-content:center;align-items:center}
+.ghost{min-height:58px;padding:0 20px;border-radius:var(--r);border:2px solid var(--line);font-weight:700}
+.who{width:100%;min-height:48px;padding:6px 16px;border-radius:14px;background:var(--panel);display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:start}
+.who b{color:var(--btn);flex:none}.who span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fine{color:var(--soft);font-size:16px}
+footer{margin-top:auto;padding-top:14px;font-size:14px;color:var(--soft)}
+footer a{color:inherit;display:inline-flex;align-items:center;gap:8px;min-height:44px}footer img{height:22px;mix-blend-mode:screen}
+dialog{width:min(420px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:0;border-radius:24px;padding:24px 20px;background:var(--panel);color:var(--ink);text-align:center;box-shadow:0 0 0 2px var(--line),0 30px 60px #000}
+dialog::backdrop{background:#14020acc}
+dialog h2{font:400 28px/1.15 var(--title);margin-bottom:8px}
+dialog .go,dialog .ghost{width:100%;margin-top:14px}
+dialog fieldset{border:0;padding:0;margin:16px 0 0;text-align:start}
+dialog legend,dialog label{display:block;padding:0;font-weight:700;margin-bottom:6px}
+dialog label{margin-top:14px;text-align:start}
+dialog input{width:100%;min-height:48px;margin-top:6px;padding:0 14px;border-radius:14px;border:2px solid var(--line);background:#240510;color:var(--ink);font:inherit}
+.two{grid-template-columns:1fr 1fr}
+#install{position:fixed;inset:auto 12px calc(12px + env(safe-area-inset-bottom));max-width:436px;margin:auto;z-index:5;display:flex;align-items:center;gap:8px;padding:12px 14px;border-radius:var(--r);background:var(--ink);color:var(--dark);font-weight:700;box-shadow:0 12px 30px #000a}
+#install span{flex:1}#install button{min-height:44px;padding:0 14px;border-radius:12px;font-weight:700}#install .yes{background:var(--mark);color:#fff}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
+</style>
 </head>
-
-<body class="h-screen w-screen overflow-hidden">
-
-    <!-- Loading -->
-    <div id="loading" class="fixed inset-0 z-[100] bg-black flex flex-col items-center justify-center">
-        <div class="animate-spin rounded-full h-12 w-12 border-t-2 border-brand-amber mb-4"></div>
-        <p class="text-xs text-white/50" id="loading-status">מכין את האווירה...</p>
-    </div>
-
-    <!-- LANDING SCREEN -->
-    <div id="landing-screen"
-        class="fixed inset-0 z-50 bg-black flex flex-col items-center justify-center text-center p-6 bg-cover bg-center hidden"
-        style="background-image: url('https://images.unsplash.com/photo-1543007630-9710e4a00a20?q=80&w=1935&auto=format&fit=crop');">
-        <div class="absolute inset-0 bg-black/60 backdrop-blur-[2px]"></div>
-
-        <div class="relative z-10 flex flex-col items-center">
-            <div class="mb-8 relative">
-                <h1 class="text-7xl font-black text-transparent bg-clip-text bg-gradient-to-r from-brand-neonPink to-brand-neonBlue drop-shadow-[0_0_15px_rgba(255,0,255,0.5)]"
-                    style="font-family: 'Outfit', sans-serif;">
-                    Date<br><span class="text-5xl text-white">or</span><br>Fall
-                </h1>
-                <div class="w-full h-1 bg-gradient-to-r from-transparent via-brand-amber to-transparent mt-4 opacity-70"></div>
-            </div>
-
-            <p class="text-brand-amber text-4xl mb-12 font-bold max-w-sm leading-relaxed font-handwriting">
-                המשחק ששבר לדייטים את הקרח
-            </p>
-
-            <!-- Mini game mode icons -->
-            <div class="flex items-center gap-4 mb-8">
-                <div class="flex flex-col items-center gap-1 opacity-70">
-                    <span class="text-2xl">🃏</span>
-                    <span class="text-[10px] text-white/50">שאלות</span>
-                </div>
-                <i class="fa-solid fa-arrow-left text-white/20 text-xs"></i>
-                <div class="flex flex-col items-center gap-1 opacity-70">
-                    <span class="text-2xl">🎲</span>
-                    <span class="text-[10px] text-white/50">אתגרים</span>
-                </div>
-                <i class="fa-solid fa-arrow-left text-white/20 text-xs"></i>
-                <div class="flex flex-col items-center gap-1 opacity-70">
-                    <span class="text-2xl">⏱</span>
-                    <span class="text-[10px] text-white/50">משחקים</span>
-                </div>
-            </div>
-
-            <button onclick="enterLobby()"
-                class="group relative px-10 py-5 bg-gradient-to-r from-brand-neonPink to-brand-purple rounded-full shadow-[0_0_30px_rgba(255,0,255,0.4)] transition-all active:scale-95 hover:shadow-[0_0_50px_rgba(255,0,255,0.6)]" style="animation:timerPulse 2.5s ease-in-out infinite;">
-                <div class="absolute inset-0 rounded-full bg-white/20 group-hover:bg-white/30 transition-colors"></div>
-                <span class="relative text-white font-black text-2xl tracking-wider flex items-center gap-3">
-                    שחק אותה <i class="fa-solid fa-heart text-white animate-pulse"></i>
-                </span>
-            </button>
-
-            <!-- Social proof -->
-            <p class="mt-5 text-white/30 text-xs">❤️ כבר אלפי זוגות שיחקו</p>
-
-            <div class="mt-4 flex flex-col items-center gap-2">
-                <p class="text-white/40 text-xs tracking-widest uppercase">Premium Dating Experience Powered By</p>
-                <a href="https://gilt73.github.io/GT-AI-Studio/" target="_blank"
-                    class="flex items-center gap-2 group opacity-60 hover:opacity-100 transition-opacity">
-                    <img src="GT_logo.png?v=2.0.2" alt="G.T AI Studio" class="h-6 w-auto object-contain">
-                    <span class="text-white/80 text-sm font-bold tracking-wider group-hover:text-brand-neonBlue transition-colors">G.T AI Studio</span>
-                </a>
-                <p class="text-white/20 text-[10px] mt-1 tracking-wider font-mono">v<span id="app-version">2.0.2</span> 2026 &copy;</p>
-            </div>
-        </div>
-    </div>
-
-    <!-- Setup screen kept as hidden placeholder for compatibility -->
-    <div id="setup-screen" class="hidden"></div>
-
-    <!-- MAIN LOBBY -->
-    <div id="home-screen" class="screen w-full h-full flex flex-col p-6 overflow-y-auto hidden">
-        <!-- Background Overlay -->
-        <div class="fixed inset-0 -z-10 pointer-events-none" style="background: radial-gradient(circle at 50% 20%, rgba(255, 150, 50, 0.15), transparent 70%), linear-gradient(to bottom, #1a1a2e, #0f0f1a);"></div>
-
-        <div class="flex flex-col items-center justify-center mt-10 mb-3">
-            <h1 class="text-6xl font-black text-brand-neonBlue drop-shadow-[0_0_10px_rgba(0,243,255,0.4)]">דייט</h1>
-            <span class="text-xl font-light text-brand-amber my-1" style="font-family: 'Outfit', sans-serif;">OR</span>
-            <h1 class="text-6xl font-black text-brand-neonPink drop-shadow-[0_0_10px_rgba(255,0,255,0.4)]">חובה</h1>
-        </div>
-
-        <!-- Personalization Banner -->
-        <div id="personalization-banner"
-            class="mx-auto w-full max-w-xs mb-3 px-4 py-2 rounded-xl flex items-center justify-between gap-2"
-            style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);">
-            <span class="text-white/40 text-xs">✨ הוסיפו שמות לקלפים מותאמים אישית</span>
-            <button onclick="openPersonalizationModal()" class="text-brand-neonBlue text-xs font-bold">הוסף ←</button>
-        </div>
-
-        <!-- Level Selector -->
-        <div class="flex justify-center mb-1">
-            <div class="bg-black/40 p-1 rounded-full flex items-center w-full max-w-xs border border-white/10 backdrop-blur-md">
-                <button onclick="setLevel('spicy', this)" data-level="spicy"
-                    class="level-btn flex-1 py-2 text-xs font-bold text-white/40 transition-all rounded-full hover:text-white/70 flex flex-col items-center leading-none gap-0.5">
-                    <span>🔥🔥🔥</span><span>Spicy</span>
-                </button>
-                <button onclick="setLevel('couple', this)" data-level="couple"
-                    class="level-btn flex-1 py-2 text-xs font-bold text-white/40 transition-all rounded-full hover:text-white/70 flex flex-col items-center leading-none gap-0.5">
-                    <span>🔥🔥</span><span>Couple</span>
-                </button>
-                <button onclick="setLevel('date', this)" data-level="date"
-                    class="level-btn flex-1 py-2 text-xs font-bold active-pill rounded-full transition-all text-black flex flex-col items-center leading-none gap-0.5">
-                    <span>🔥</span><span>Date</span>
-                </button>
-            </div>
-        </div>
-        <!-- Level description -->
-        <div id="level-desc" class="text-center mb-3">
-            <p class="text-white/30 text-[10px]">מושלם לדייט ראשון — שאלות פתוחות ומשחקיות</p>
-        </div>
-
-        <!-- Gender Selector -->
-        <div class="flex justify-center mb-7">
-            <div class="bg-black/40 p-1 rounded-full flex items-center w-full max-w-xs border border-white/10 backdrop-blur-md">
-                <button onclick="setGender('male', this)" data-gender="male"
-                    class="gender-btn flex-1 py-2 text-sm font-bold text-white/40 transition-all rounded-full hover:text-white/70">זכר ♂</button>
-                <button onclick="setGender('both', this)" data-gender="both"
-                    class="gender-btn flex-1 py-2 text-sm font-bold active-pill rounded-full transition-all text-black">שניהם</button>
-                <button onclick="setGender('female', this)" data-gender="female"
-                    class="gender-btn flex-1 py-2 text-sm font-bold text-white/40 transition-all rounded-full hover:text-white/70">נקבה ♀</button>
-            </div>
-        </div>
-
-        <div class="flex flex-col gap-4 max-w-sm mx-auto w-full">
-            <button onclick="openGame('cards')"
-                class="glass p-6 rounded-[2rem] flex items-center justify-between group active:scale-95 transition-transform hover:border-brand-neonBlue/50 relative overflow-hidden"
-                style="border:1px solid rgba(0,243,255,0.25);">
-                <!-- Start Here glow strip -->
-                <div class="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-brand-neonBlue to-transparent opacity-80"></div>
-                <div class="flex items-center gap-4 text-right">
-                    <div class="w-12 h-12 rounded-2xl bg-brand-neonBlue/10 flex items-center justify-center text-brand-neonBlue shadow-[0_0_15px_rgba(0,243,255,0.2)]">
-                        <i class="fa-solid fa-layer-group text-xl"></i>
-                    </div>
-                    <div>
-                        <div class="flex items-center gap-2 mb-0.5">
-                            <h3 class="text-lg font-bold text-white">קלפי השאלות</h3>
-                            <span class="text-[10px] font-black px-2 py-0.5 rounded-full text-black" style="background:linear-gradient(90deg,#00f3ff,#9d00ff);">התחל כאן ✦</span>
-                        </div>
-                        <p class="text-xs text-brand-amber/80">שאלות ואתגרים שמעמיקים את הקשר</p>
-                    </div>
-                </div>
-                <i class="fa-solid fa-chevron-left text-white/20 group-hover:text-white/60 transition-colors"></i>
-            </button>
-
-            <div class="grid grid-cols-3 gap-3">
-                <button onclick="openGame('timer')"
-                    class="glass aspect-square rounded-[1.5rem] flex flex-col items-center justify-center gap-1 active:scale-95 transition-transform hover:border-purple-400/50 p-2">
-                    <i class="fa-solid fa-hourglass-start text-purple-400 text-xl drop-shadow-[0_0_8px_rgba(192,132,252,0.5)]"></i>
-                    <span class="text-[11px] font-bold text-white/60">Timer</span>
-                    <span class="text-[9px] text-white/30 text-center leading-tight">משימות בזמן</span>
-                </button>
-                <button onclick="openGame('dice')"
-                    class="glass aspect-square rounded-[1.5rem] flex items-center justify-center active:scale-95 transition-transform hover:border-brand-amber/50 overflow-hidden p-0 relative group">
-                    <img src="CubeMaster.webp?v=2.0.2" alt="Dice"
-                        class="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
-                    <span class="absolute bottom-2 inset-x-0 text-center text-[9px] text-white/70 font-bold leading-tight px-1">קוביית<br>הגורל</span>
-                </button>
-                <button onclick="openGame('thisthat')"
-                    class="glass aspect-square rounded-[1.5rem] flex flex-col items-center justify-center gap-1 active:scale-95 transition-transform hover:border-brand-neonPink/50 p-2">
-                    <i class="fa-solid fa-scale-balanced text-brand-neonPink text-xl drop-shadow-[0_0_8px_rgba(255,0,255,0.5)]"></i>
-                    <span class="text-[11px] font-bold text-white/60">This/That</span>
-                    <span class="text-[9px] text-white/30 text-center leading-tight">בחר צד</span>
-                </button>
-            </div>
-
-            <button onclick="openGame('lotto')"
-                class="glass w-full p-4 rounded-2xl flex items-center justify-center gap-3 opacity-80 active:scale-95 transition-transform hover:opacity-100 border border-brand-neonBlue/20">
-                <i class="fa-solid fa-hand-sparkles text-brand-neonBlue"></i>
-                <div class="flex flex-col items-start">
-                    <span class="text-xs font-bold text-white">לוטו מגע (🎰 בונוס)</span>
-                    <span class="text-[9px] text-white/30">גלגל שילוב מגע אקראי</span>
-                </div>
-            </button>
-        </div>
-    </div>
-
-    <!-- DICE -->
-    <div id="dice-screen"
-        class="screen fixed inset-0 bg-black/95 flex-col items-center justify-center z-50 p-6 backdrop-blur-xl">
-        <button onclick="goHome()"
-            class="absolute top-10 right-6 w-12 h-12 glass rounded-full flex items-center justify-center hover:bg-white/10">
-            <i class="fa-solid fa-xmark text-white"></i>
-        </button>
-        <div class="pointer-events-none flex items-center justify-center animate-bounce mb-6 z-10 relative">
-            <i class="fa-solid fa-hand-point-down text-xl text-white drop-shadow-[0_0_15px_rgba(255,255,255,0.8)]"></i>
-        </div>
-
-        <div class="w-48 h-48 relative mb-8 cursor-pointer group" style="perspective:1000px" onclick="rollDice()">
-            <div id="cube" class="w-full h-full relative transition-transform group-hover:scale-105"
-                style="transform-style:preserve-3d; transition:transform 2s cubic-bezier(0.15, 0.9, 0.3, 1.2)"></div>
-        </div>
-
-        <div id="dice-result"
-            class="mt-4 glass p-6 rounded-2xl w-full max-w-xs text-center opacity-0 transition-opacity border border-brand-neonBlue/30">
-            <p id="dice-text" class="text-lg font-bold text-brand-neonBlue drop-shadow-[0_0_5px_rgba(0,243,255,0.8)]"></p>
-            <div id="dice-actions" class="mt-4 flex justify-center items-center gap-3 hidden">
-                <button onclick="shareWhatsApp(document.getElementById('dice-text').innerText)" class="share-btn" title="שתף בוואטסאפ">
-                    <i class="fa-brands fa-whatsapp"></i>
-                </button>
-                <button onclick="rollDice()" class="skip-btn">
-                    <i class="fa-solid fa-forward"></i> דלג
-                </button>
-            </div>
-            <div id="dice-post-actions" class="mt-4 flex justify-center gap-3 hidden" style="animation: slideUp 0.4s ease-out;">
-                <button onclick="rollDice()" class="flex-1 py-3 rounded-xl font-bold text-sm text-black active:scale-95 transition-transform" style="background:linear-gradient(135deg,#00f3ff,#9d00ff);">
-                    🎲 נסה שוב
-                </button>
-                <button onclick="goHome()" class="flex-1 py-3 rounded-xl font-bold text-sm active:scale-95 transition-transform" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.7);">
-                    חזור הביתה
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- CARDS -->
-    <div id="cards-screen" class="screen fixed inset-0 bg-black/95 flex-col items-center justify-center z-50 p-6">
-        <button onclick="goHome()"
-            class="absolute top-10 right-6 w-12 h-12 glass rounded-full flex items-center justify-center hover:bg-white/10">
-            <i class="fa-solid fa-xmark text-white"></i>
-        </button>
-        <div onclick="nextCard()" id="card-display"
-            class="w-full max-w-xs h-[410px] glass rounded-[2.5rem] p-10 flex flex-col items-center justify-center text-center cursor-pointer relative border border-white/10 shadow-[0_0_40px_rgba(0,0,0,0.5)] active:scale-[0.98] transition-all">
-            <div class="text-[10px] tracking-[0.3em] text-brand-amber uppercase mb-8 font-black" id="card-level-label">ALL</div>
-            <p id="card-content" class="text-2xl font-bold leading-relaxed text-white drop-shadow-md"></p>
-            <div class="absolute bottom-10 text-[10px] text-brand-neonBlue font-bold animate-pulse tracking-widest">TAP FOR NEXT CARD</div>
-        </div>
-        <div class="mt-5 flex justify-center items-center gap-3">
-            <button onclick="shareWhatsApp(document.getElementById('card-content').innerText)" class="share-btn" title="שתף בוואטסאפ">
-                <i class="fa-brands fa-whatsapp"></i>
-            </button>
-            <button onclick="nextCard()" class="skip-btn">
-                <i class="fa-solid fa-forward"></i> דלג
-            </button>
-        </div>
-    </div>
-
-    <!-- THIS THAT -->
-    <div id="thisthat-screen" class="screen fixed inset-0 bg-black flex-col z-50">
-        <button onclick="goHome()"
-            class="absolute top-10 right-6 w-10 h-10 glass rounded-full flex items-center justify-center z-[60] bg-black/50 hover:bg-black/70">
-            <i class="fa-solid fa-xmark text-white"></i>
-        </button>
-        <div onclick="selectThisThat(this)" id="tt-1"
-            class="flex-1 relative flex items-center justify-center bg-cover bg-center transition-all duration-700 group cursor-pointer">
-            <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-all"></div>
-            <h2 class="relative text-4xl font-black px-6 text-center text-white drop-shadow-[0_4px_10px_rgba(0,0,0,0.8)] transform group-hover:scale-110 transition-transform duration-500"></h2>
-        </div>
-        <div class="h-16 flex items-center justify-center z-10 bg-[#0f0f1a] border-y border-white/10 relative">
-            <div class="w-14 h-14 rounded-full bg-white text-black font-black flex items-center justify-center text-xl shadow-[0_0_20px_rgba(255,255,255,0.3)] z-20 absolute">VS</div>
-        </div>
-        <div onclick="selectThisThat(this)" id="tt-2"
-            class="flex-1 relative flex items-center justify-center bg-cover bg-center transition-all duration-700 group cursor-pointer">
-            <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-all"></div>
-            <h2 class="relative text-4xl font-black px-6 text-center text-white drop-shadow-[0_4px_10px_rgba(0,0,0,0.8)] transform group-hover:scale-110 transition-transform duration-500"></h2>
-        </div>
-    </div>
-
-    <!-- TIMER -->
-    <div id="timer-screen" class="screen fixed inset-0 bg-black/95 flex-col items-center justify-center z-50 p-6">
-        <button onclick="goHome()"
-            class="absolute top-10 right-6 w-12 h-12 glass rounded-full flex items-center justify-center hover:bg-white/10">
-            <i class="fa-solid fa-xmark text-white"></i>
-        </button>
-
-        <!-- Timer Duration Selector -->
-        <div class="mb-6 bg-black/40 p-1 rounded-full flex items-center w-48 border border-white/10">
-            <button onclick="setTimerDuration(15, this)" data-dur="15"
-                class="timer-dur-btn flex-1 py-2 text-xs font-bold text-white/40 transition-all rounded-full hover:text-white/70">15s</button>
-            <button onclick="setTimerDuration(30, this)" data-dur="30"
-                class="timer-dur-btn flex-1 py-2 text-xs font-bold active-pill rounded-full transition-all text-black">30s</button>
-            <button onclick="setTimerDuration(60, this)" data-dur="60"
-                class="timer-dur-btn flex-1 py-2 text-xs font-bold text-white/40 transition-all rounded-full hover:text-white/70">60s</button>
-        </div>
-
-        <div class="relative w-64 h-64 flex items-center justify-center mb-6">
-            <svg class="absolute inset-0 w-full h-full -rotate-90">
-                <circle cx="50%" cy="50%" r="45%" fill="transparent" stroke="rgba(255,255,255,0.05)" stroke-width="8"></circle>
-                <circle id="timer-ring" cx="50%" cy="50%" r="45%" fill="transparent" stroke="#00f3ff" stroke-width="8"
-                    stroke-dasharray="800" stroke-dashoffset="800" stroke-linecap="round"
-                    class="drop-shadow-[0_0_10px_rgba(0,243,255,0.5)]"></circle>
-            </svg>
-            <div id="timer-display"
-                class="text-7xl font-black text-brand-neonBlue drop-shadow-[0_0_15px_rgba(0,243,255,0.6)]">30</div>
-        </div>
-        <div id="timer-mission"
-            class="mb-8 px-8 text-center text-lg font-bold opacity-0 transition-opacity min-h-[60px] text-white"></div>
-        <button id="timer-start-btn" onclick="startTimer()"
-            class="w-48 py-4 bg-brand-neonBlue text-black font-bold rounded-2xl shadow-[0_0_20px_rgba(0,243,255,0.3)] hover:shadow-[0_0_30px_rgba(0,243,255,0.5)] transition-shadow">התחל
-            משימה</button>
-    </div>
-
-    <!-- LOTTO -->
-    <div id="lotto-screen" class="screen fixed inset-0 bg-black/95 flex-col items-center justify-center z-50 p-6">
-        <button onclick="goHome()"
-            class="absolute top-10 right-6 w-12 h-12 glass rounded-full flex items-center justify-center hover:bg-white/10">
-            <i class="fa-solid fa-xmark text-white"></i>
-        </button>
-        <div class="flex gap-4 mb-12">
-            <div id="slot-1"
-                class="w-36 h-36 glass rounded-3xl flex items-center justify-center text-center p-4 font-bold text-brand-neonBlue text-xl border border-brand-neonBlue/30 shadow-[0_0_20px_rgba(0,243,255,0.1)]">?</div>
-            <div id="slot-2"
-                class="w-36 h-36 glass rounded-3xl flex items-center justify-center text-center p-4 font-bold text-brand-neonPink text-xl border border-brand-neonPink/30 shadow-[0_0_20px_rgba(255,0,255,0.1)]">?</div>
-        </div>
-        <button onclick="spinLotto()"
-            class="w-full max-w-xs py-5 bg-gradient-to-r from-white to-gray-200 text-brand-deep font-black rounded-2xl shadow-xl hover:scale-105 transition-transform">סובב לוטו</button>
-        <div id="lotto-post-actions" class="mt-5 flex gap-3 w-full max-w-xs hidden" style="animation: slideUp 0.4s ease-out;">
-            <button onclick="spinLotto()" class="flex-1 py-3 rounded-xl font-bold text-sm text-black active:scale-95 transition-transform" style="background:linear-gradient(135deg,#00f3ff,#9d00ff);">
-                🎰 סובב שוב
-            </button>
-            <button onclick="goHome()" class="flex-1 py-3 rounded-xl font-bold text-sm active:scale-95 transition-transform" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.7);">
-                חזור הביתה
-            </button>
-        </div>
-    </div>
-
-    <!-- PWA INSTALL PROMPT -->
-    <div id="pwa-prompt" class="hidden fixed bottom-0 left-0 right-0 z-[250] p-4 flex justify-center" style="animation:slideUp 0.4s ease-out;">
-        <div class="w-full max-w-sm glass rounded-2xl p-4 flex items-center gap-4" style="border:1px solid rgba(0,243,255,0.2);background:rgba(5,5,20,0.95);">
-            <div class="w-12 h-12 rounded-2xl bg-brand-neonBlue/10 flex items-center justify-center flex-shrink-0">
-                <i class="fa-solid fa-bolt text-brand-neonBlue text-xl"></i>
-            </div>
-            <div class="flex-1 min-w-0">
-                <p class="text-white font-bold text-sm">גישה מהירה מהמסך הבית ⚡</p>
-                <p class="text-white/40 text-xs">שמרו את המשחק על הטלפון</p>
-            </div>
-            <div class="flex gap-2 flex-shrink-0">
-                <button id="pwa-install-btn" onclick="installPWA()" class="px-3 py-2 rounded-xl text-black font-bold text-xs active:scale-95 transition-transform" style="background:linear-gradient(135deg,#00f3ff,#9d00ff);">התקן</button>
-                <button onclick="dismissPWA()" class="px-3 py-2 rounded-xl text-white/40 text-xs" style="background:rgba(255,255,255,0.07);">✕</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- MILESTONE OVERLAY -->
-    <div id="milestone-overlay" class="hidden fixed inset-0 z-[300] flex items-center justify-center p-6" style="background:rgba(0,0,0,0.85);backdrop-filter:blur(8px);">
-        <div class="text-center max-w-xs" style="animation:slideUp 0.4s ease-out;">
-            <div id="milestone-emoji" class="text-7xl mb-4"></div>
-            <h2 class="text-2xl font-black text-brand-neonBlue mb-2" id="milestone-title"></h2>
-            <p class="text-white/60 text-sm mb-8" id="milestone-text"></p>
-            <button onclick="closeMilestone()" class="w-full py-4 rounded-2xl font-black text-black text-lg active:scale-95 transition-transform" style="background:linear-gradient(135deg,#00f3ff,#9d00ff);">
-                המשך לשחק 🎮
-            </button>
-        </div>
-    </div>
-
-    <!-- DECK FINISHED OVERLAY -->
-    <div id="deck-finished-overlay" class="hidden fixed inset-0 z-[300] flex items-center justify-center p-6" style="background:rgba(0,0,0,0.9);backdrop-filter:blur(8px);">
-        <div class="text-center max-w-xs" style="animation:slideUp 0.4s ease-out;">
-            <div class="text-7xl mb-4">🎉</div>
-            <h2 class="text-2xl font-black text-brand-amber mb-2">סיימתם את הקלפים!</h2>
-            <p class="text-white/50 text-sm mb-8">עברתם על כל הקלפים ברמה הזו — אתם מדהימים!</p>
-            <div class="flex flex-col gap-3">
-                <button onclick="replayCards()" class="w-full py-3 rounded-2xl font-black text-black active:scale-95 transition-transform" style="background:linear-gradient(135deg,#00f3ff,#9d00ff);">
-                    🔄 שחקו שוב מההתחלה
-                </button>
-                <button onclick="closeDeckFinished(); goHome()" class="w-full py-3 rounded-2xl font-bold text-white/70 active:scale-95 transition-transform" style="background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);">
-                    נסו משחק אחר
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- PERSONALIZATION MODAL -->
-    <div id="personalization-modal" class="hidden fixed inset-0 z-[200] flex items-end justify-center" style="background:rgba(0,0,0,0.7);backdrop-filter:blur(4px);" onclick="if(event.target===this)closePersonalizationModal()">
-        <div class="w-full max-w-sm bg-[#0d0d1f] rounded-t-3xl p-6 pb-10" style="border-top:1px solid rgba(0,243,255,0.15);">
-            <div class="w-10 h-1 bg-white/20 rounded-full mx-auto mb-5"></div>
-            <div class="text-center mb-5">
-                <div class="text-3xl mb-2">💑</div>
-                <h2 class="text-xl font-black text-neon-blue mb-1">קצת עלינו</h2>
-                <p class="text-white/35 text-xs">נתאים את המשחק במיוחד לשניכם</p>
-            </div>
-            <div class="glass rounded-2xl p-4 mb-4 space-y-3" style="border:1px solid rgba(0,243,255,0.15)">
-                <div>
-                    <label class="text-white/40 text-xs block mb-1">השם שלך</label>
-                    <input id="my-name-input" type="text" maxlength="20" placeholder="למשל: גיל"
-                        style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.15);color:white;border-radius:10px;padding:9px 14px;width:100%;font-family:'Heebo',sans-serif;font-size:15px;outline:none;"
-                        oninput="this.style.borderColor='#00f3ff'">
-                </div>
-                <div>
-                    <label class="text-white/40 text-xs block mb-1">שם הפרטנר\ית</label>
-                    <input id="partner-name-input" type="text" maxlength="20" placeholder="למשל: יעל"
-                        style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.15);color:white;border-radius:10px;padding:9px 14px;width:100%;font-family:'Heebo',sans-serif;font-size:15px;outline:none;"
-                        oninput="this.style.borderColor='#ff00ff'">
-                </div>
-            </div>
-            <div class="glass rounded-2xl p-4 mb-5" style="border:1px solid rgba(255,255,255,0.08)">
-                <label class="text-white/40 text-xs block mb-2">איפה נפגשתם?</label>
-                <div class="grid grid-cols-2 gap-2">
-                    <button onclick="selectMeeting(this,'אפליקציה')" class="meeting-pill text-sm py-2 px-3 rounded-full border border-white/20 text-white/50 transition-all">📱 אפליקציה</button>
-                    <button onclick="selectMeeting(this,'דרך חברים')" class="meeting-pill text-sm py-2 px-3 rounded-full border border-white/20 text-white/50 transition-all">👥 דרך חברים</button>
-                    <button onclick="selectMeeting(this,'בעבודה')" class="meeting-pill text-sm py-2 px-3 rounded-full border border-white/20 text-white/50 transition-all">💼 בעבודה</button>
-                    <button onclick="selectMeeting(this,'במסיבה')" class="meeting-pill text-sm py-2 px-3 rounded-full border border-white/20 text-white/50 transition-all">🎉 במסיבה</button>
-                </div>
-            </div>
-            <button onclick="confirmSetup()"
-                class="w-full py-4 rounded-2xl font-black text-lg text-black mb-3 transition-all active:scale-95"
-                style="background:linear-gradient(135deg,#00f3ff,#9d00ff);box-shadow:0 0 25px rgba(0,243,255,0.35);">
-                שמור 💫
-            </button>
-            <button onclick="skipSetup()" class="w-full text-white/30 text-sm py-2">
-                סגור ›
-            </button>
-        </div>
-    </div>
-
-    <script>
-        // ─── PWA Install ─────────────────────────────────────────────
-        let deferredInstallPrompt = null;
-        let firstGamePlayed = false;
-
-        window.addEventListener('beforeinstallprompt', (e) => {
-            e.preventDefault();
-            deferredInstallPrompt = e;
-        });
-
-        function maybeShowPWAPrompt() {
-            if (!firstGamePlayed) {
-                firstGamePlayed = true;
-                return; // skip first game
-            }
-            try {
-                if (localStorage.getItem('dof_pwa_dismissed')) return;
-            } catch(e) {}
-            if (deferredInstallPrompt) {
-                setTimeout(() => {
-                    document.getElementById('pwa-prompt').classList.remove('hidden');
-                }, 2000);
-            }
-        }
-
-        function installPWA() {
-            if (!deferredInstallPrompt) return;
-            deferredInstallPrompt.prompt();
-            deferredInstallPrompt.userChoice.then(() => {
-                deferredInstallPrompt = null;
-                document.getElementById('pwa-prompt').classList.add('hidden');
-            });
-        }
-
-        function dismissPWA() {
-            document.getElementById('pwa-prompt').classList.add('hidden');
-            try { localStorage.setItem('dof_pwa_dismissed', '1'); } catch(e) {}
-        }
-
-        let gameData = null;
-        let currentLevel = 'date';
-        let currentGender = 'both';
-        let timerDuration = 30;
-        let timerInterval;
-
-        // Repeat-prevention sets
-        let shownCards = new Set();
-        let shownCube = new Set();
-        let shownTimer = new Set();
-        let shownThisThat = new Set();
-
-        // ─── Personalization ─────────────────────────────────────────
-        let myName = '';
-        let partnerName = '';
-        let meetingPlace = '';
-
-        // ─── Web Audio API ───────────────────────────────────────────
-        let audioCtx = null;
-        function getAudioCtx() {
-            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-            return audioCtx;
-        }
-
-        function playSound(type) {
-            try {
-                const ctx = getAudioCtx();
-                if (ctx.state === 'suspended') ctx.resume();
-                const now = ctx.currentTime;
-                if (type === 'card') {
-                    const osc = ctx.createOscillator(), gain = ctx.createGain();
-                    osc.connect(gain); gain.connect(ctx.destination);
-                    osc.type = 'sine'; osc.frequency.setValueAtTime(700, now);
-                    osc.frequency.exponentialRampToValueAtTime(350, now + 0.12);
-                    gain.gain.setValueAtTime(0.25, now);
-                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
-                    osc.start(now); osc.stop(now + 0.15);
-                } else if (type === 'dice') {
-                    for (let i = 0; i < 8; i++) {
-                        const osc = ctx.createOscillator(), gain = ctx.createGain();
-                        osc.connect(gain); gain.connect(ctx.destination);
-                        osc.type = 'square';
-                        osc.frequency.setValueAtTime(150 + Math.random() * 350, now + i * 0.09);
-                        gain.gain.setValueAtTime(0.07, now + i * 0.09);
-                        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + 0.07);
-                        osc.start(now + i * 0.09); osc.stop(now + i * 0.09 + 0.07);
-                    }
-                } else if (type === 'timerDone') {
-                    [523, 659, 784, 1046].forEach((freq, i) => {
-                        const osc = ctx.createOscillator(), gain = ctx.createGain();
-                        osc.connect(gain); gain.connect(ctx.destination);
-                        osc.type = 'sine'; osc.frequency.value = freq;
-                        gain.gain.setValueAtTime(0.22, now + i * 0.13);
-                        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.13 + 0.45);
-                        osc.start(now + i * 0.13); osc.stop(now + i * 0.13 + 0.45);
-                    });
-                } else if (type === 'timerTick') {
-                    const osc = ctx.createOscillator(), gain = ctx.createGain();
-                    osc.connect(gain); gain.connect(ctx.destination);
-                    osc.type = 'sine'; osc.frequency.value = 1100;
-                    gain.gain.setValueAtTime(0.12, now);
-                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
-                    osc.start(now); osc.stop(now + 0.08);
-                } else if (type === 'lotto') {
-                    for (let i = 0; i < 6; i++) {
-                        const osc = ctx.createOscillator(), gain = ctx.createGain();
-                        osc.connect(gain); gain.connect(ctx.destination);
-                        osc.type = 'triangle'; osc.frequency.value = 700 + i * 120;
-                        gain.gain.setValueAtTime(0.18, now + i * 0.07);
-                        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.07 + 0.06);
-                        osc.start(now + i * 0.07); osc.stop(now + i * 0.07 + 0.06);
-                    }
-                } else if (type === 'ping') {
-                    const osc = ctx.createOscillator(), gain = ctx.createGain();
-                    osc.connect(gain); gain.connect(ctx.destination);
-                    osc.type = 'sine'; osc.frequency.value = 900;
-                    gain.gain.setValueAtTime(0.18, now);
-                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
-                    osc.start(now); osc.stop(now + 0.18);
-                }
-            } catch(e) {}
-        }
-
-        // ─── Session Persistence ─────────────────────────────────────
-        function saveSession() {
-            try {
-                localStorage.setItem('dof_level', currentLevel);
-                localStorage.setItem('dof_gender', currentGender);
-            } catch(e) {}
-        }
-
-        function loadSession() {
-            try {
-                const lvl = localStorage.getItem('dof_level');
-                const gen = localStorage.getItem('dof_gender');
-                if (lvl) currentLevel = lvl;
-                if (gen) currentGender = gen;
-            } catch(e) {}
-        }
-
-        function applySessionToUI() {
-            document.querySelectorAll('.level-btn').forEach(b => {
-                const active = b.dataset.level === currentLevel;
-                b.className = active
-                    ? 'level-btn flex-1 py-2 text-xs font-bold active-pill rounded-full transition-all text-black flex flex-col items-center leading-none gap-0.5'
-                    : 'level-btn flex-1 py-2 text-xs font-bold text-white/40 transition-all rounded-full hover:text-white/70 flex flex-col items-center leading-none gap-0.5';
-            });
-            document.querySelectorAll('.gender-btn').forEach(b => {
-                const active = b.dataset.gender === currentGender;
-                b.className = active
-                    ? 'gender-btn flex-1 py-2 text-sm font-bold active-pill rounded-full transition-all text-black'
-                    : 'gender-btn flex-1 py-2 text-sm font-bold text-white/40 transition-all rounded-full hover:text-white/70';
-            });
-            const desc = document.getElementById('level-desc');
-            if (desc) desc.querySelector('p').innerText = levelDescs[currentLevel] || '';
-        }
-
-        // ─── Navigation ──────────────────────────────────────────────
-        function enterLobby() {
-            const landing = document.getElementById('landing-screen');
-            landing.style.transition = 'transform 0.8s cubic-bezier(0.7, 0, 0.3, 1), opacity 0.5s ease';
-            landing.style.transform = 'scale(1.5)';
-            landing.style.opacity = '0';
-            setTimeout(() => {
-                landing.style.display = 'none';
-                goToLobby();
-            }, 400);
-        }
-
-        function openPersonalizationModal() {
-            loadPersonalization();
-            document.getElementById('my-name-input').value = myName;
-            document.getElementById('partner-name-input').value = partnerName;
-            document.querySelectorAll('.meeting-pill').forEach(p => {
-                if (p.textContent.trim().includes(meetingPlace) && meetingPlace) {
-                    p.style.background = 'rgba(0,243,255,0.15)';
-                    p.style.borderColor = '#00f3ff';
-                    p.style.color = '#00f3ff';
-                }
-            });
-            document.getElementById('personalization-modal').classList.remove('hidden');
-            document.getElementById('personalization-modal').style.animation = 'slideUp 0.35s ease-out';
-        }
-
-        function closePersonalizationModal() {
-            document.getElementById('personalization-modal').classList.add('hidden');
-        }
-
-        function confirmPersonalization() {
-            myName = document.getElementById('my-name-input').value.trim();
-            partnerName = document.getElementById('partner-name-input').value.trim();
-            savePersonalization();
-            closePersonalizationModal();
-            updatePersonalizationBanner();
-        }
-
-        // ─── Personalization ─────────────────────────────────────────
-        function showSetupScreen() {
-            openPersonalizationModal();
-        }
-
-        function updatePersonalizationBanner() {
-            const banner = document.getElementById('personalization-banner');
-            if (!banner) return;
-            if (partnerName) {
-                banner.innerHTML = `<span class="text-brand-neonBlue text-xs">💑 משחקים עם <strong>${partnerName}</strong></span><button onclick="openPersonalizationModal()" class="text-white/40 text-xs underline">עריכה</button>`;
-                banner.style.borderColor = 'rgba(0,243,255,0.2)';
-            } else {
-                banner.innerHTML = `<span class="text-white/40 text-xs">✨ הוסיפו שמות לקלפים מותאמים אישית</span><button onclick="openPersonalizationModal()" class="text-brand-neonBlue text-xs font-bold">הוסף ←</button>`;
-                banner.style.borderColor = 'rgba(255,255,255,0.08)';
-            }
-        }
-
-        function selectMeeting(btn, place) {
-            document.querySelectorAll('.meeting-pill').forEach(p => {
-                p.style.background = '';
-                p.style.borderColor = '';
-                p.style.color = '';
-                p.style.removeProperty('background');
-            });
-            btn.style.background = 'rgba(0,243,255,0.15)';
-            btn.style.borderColor = '#00f3ff';
-            btn.style.color = '#00f3ff';
-            meetingPlace = place;
-        }
-
-        function confirmSetup() {
-            myName = document.getElementById('my-name-input').value.trim();
-            partnerName = document.getElementById('partner-name-input').value.trim();
-            savePersonalization();
-            closePersonalizationModal();
-            updatePersonalizationBanner();
-        }
-
-        function skipSetup() {
-            closePersonalizationModal();
-        }
-
-        function goToLobby() {
-            document.getElementById('setup-screen').classList.remove('active');
-            document.getElementById('setup-screen').classList.add('hidden');
-            loadPersonalization();
-            const lobby = document.getElementById('home-screen');
-            lobby.classList.remove('hidden');
-            lobby.classList.add('active');
-            applySessionToUI();
-            updatePersonalizationBanner();
-        }
-
-        function savePersonalization() {
-            try {
-                localStorage.setItem('dof_myname', myName);
-                localStorage.setItem('dof_partner', partnerName);
-                localStorage.setItem('dof_meeting', meetingPlace);
-            } catch(e) {}
-        }
-
-        function loadPersonalization() {
-            try {
-                myName = localStorage.getItem('dof_myname') || '';
-                partnerName = localStorage.getItem('dof_partner') || '';
-                meetingPlace = localStorage.getItem('dof_meeting') || '';
-            } catch(e) {}
-        }
-
-        function personalizeText(text) {
-            if (!text || !partnerName) return text;
-            return text.replace(/\[שם\]/g, partnerName);
-        }
-
-        function openGame(game) {
-            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-            const target = document.getElementById(game + '-screen');
-            if (target) {
-                target.classList.add('active');
-                if (game === 'dice') initDice();
-                if (game === 'cards') nextCard();
-                if (game === 'thisthat') nextThisThat();
-                if (game === 'timer') resetTimer();
-            }
-        }
-
-        function goHome() {
-            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-            const home = document.getElementById('home-screen');
-            home.classList.add('active', 'returning');
-            setTimeout(() => home.classList.remove('returning'), 400);
-            if (timerInterval) clearInterval(timerInterval);
-            maybeShowPWAPrompt();
-        }
-
-        // ─── Level, Gender, Timer Duration ───────────────────────────
-        const levelDescs = {
-            date:   'מושלם לדייט ראשון — שאלות פתוחות ומשחקיות',
-            couple: 'לזוגות — שאלות אינטימיות שמחזקות קשר',
-            spicy:  'למי שמוכנים — אתגרים חמים ומרגשים 🔞'
-        };
-
-        function setLevel(level, btn) {
-            currentLevel = level;
-            document.querySelectorAll('.level-btn').forEach(b => {
-                b.className = 'level-btn flex-1 py-2 text-xs font-bold text-white/40 transition-all rounded-full hover:text-white/70 flex flex-col items-center leading-none gap-0.5';
-            });
-            btn.className = 'level-btn flex-1 py-2 text-xs font-bold active-pill rounded-full transition-all text-black flex flex-col items-center leading-none gap-0.5';
-            const desc = document.getElementById('level-desc');
-            if (desc) desc.querySelector('p').innerText = levelDescs[level] || '';
-            spawnSparkles(btn.getBoundingClientRect().left + btn.offsetWidth / 2, btn.getBoundingClientRect().top + btn.offsetHeight / 2, 10);
-            playSound('ping');
-            saveSession();
-            shownCards.clear(); shownCube.clear(); shownTimer.clear();
-        }
-
-        function setGender(gender, btn) {
-            currentGender = gender;
-            document.querySelectorAll('.gender-btn').forEach(b => {
-                b.className = 'gender-btn flex-1 py-2 text-sm font-bold text-white/40 transition-all rounded-full hover:text-white/70';
-            });
-            btn.className = 'gender-btn flex-1 py-2 text-sm font-bold active-pill rounded-full transition-all text-black';
-            spawnSparkles(btn.getBoundingClientRect().left + btn.offsetWidth / 2, btn.getBoundingClientRect().top + btn.offsetHeight / 2, 8);
-            playSound('ping');
-            saveSession();
-            shownCards.clear(); shownCube.clear(); shownTimer.clear();
-        }
-
-        function setTimerDuration(secs, btn) {
-            timerDuration = secs;
-            document.querySelectorAll('.timer-dur-btn').forEach(b => {
-                b.className = 'timer-dur-btn flex-1 py-2 text-xs font-bold text-white/40 transition-all rounded-full hover:text-white/70';
-            });
-            btn.className = 'timer-dur-btn flex-1 py-2 text-xs font-bold active-pill rounded-full transition-all text-black';
-            resetTimer();
-            playSound('ping');
-        }
-
-        // ─── Repeat Prevention ───────────────────────────────────────
-        function getNoRepeat(pool, shownSet) {
-            if (!pool || pool.length === 0) return null;
-            if (shownSet.size >= pool.length) shownSet.clear();
-            const available = pool.filter(item => !shownSet.has(item.id));
-            const item = available.length > 0
-                ? available[Math.floor(Math.random() * available.length)]
-                : pool[Math.floor(Math.random() * pool.length)];
-            if (item) shownSet.add(item.id);
-            return item;
-        }
-
-        function getNoRepeatTT(pool) {
-            if (!pool || pool.length === 0) return null;
-            if (shownThisThat.size >= pool.length) shownThisThat.clear();
-            const availableIdx = pool.map((_, i) => i).filter(i => !shownThisThat.has(i));
-            const idx = availableIdx.length > 0
-                ? availableIdx[Math.floor(Math.random() * availableIdx.length)]
-                : Math.floor(Math.random() * pool.length);
-            shownThisThat.add(idx);
-            return pool[idx];
-        }
-
-        // ─── Level Filter ────────────────────────────────────────────
-        // all = every level, date = first date only, couple = couple and spicy, spicy = spicy only
-        const levelIncludes = {
-            date:   ['all', 'date'],
-            couple: ['all', 'couple'],
-            spicy:  ['all', 'couple', 'spicy']
-        };
-
-        function filterByLevel(items) {
-            const allowed = levelIncludes[currentLevel] || levelIncludes.date;
-            return items.filter(i => allowed.includes(i.level));
-        }
-
-        // ─── Gender Filter ───────────────────────────────────────────
-        function filterByGender(items) {
-            if (currentGender === 'both') return items;
-            return items.filter(i => i.gender === 'unisex' || i.gender === currentGender);
-        }
-
-        // ─── WhatsApp Share ──────────────────────────────────────────
-        function shareWhatsApp(text) {
-            if (!text || !text.trim()) return;
-            const msg = encodeURIComponent('🎮 דייט או חובה:\n"' + text.trim() + '"\n\n🔗 שחק גם אתה: https://gilt73.github.io/DateOrFall/');
-            window.open('https://wa.me/?text=' + msg, '_blank');
-        }
-
-        // ─── DICE ────────────────────────────────────────────────────
-        function initDice() {
-            const cube = document.getElementById('cube');
-            const faces = [
-                { rot: 'rotateY(0deg)', img: 'deep_man.webp?v=2.0.2', type: 'truth', gender: 'male' },
-                { rot: 'rotateY(180deg)', img: 'deep_woman.webp?v=2.0.2', type: 'truth', gender: 'female' },
-                { rot: 'rotateY(90deg)', img: 'wild_man.webp?v=2.0.2', type: 'dare', gender: 'male' },
-                { rot: 'rotateY(-90deg)', img: 'wild_woman.webp?v=2.0.2', type: 'dare', gender: 'female' },
-                { rot: 'rotateX(90deg)', img: 'cheers_man.webp?v=2.0.2', type: 'truth', gender: 'unisex' },
-                { rot: 'rotateX(-90deg)', img: 'cheers_woman.webp?v=2.0.2', type: 'dare', gender: 'unisex' }
-            ];
-            cube.innerHTML = faces.map(f => `
-                <div class="dice-face absolute w-full h-full flex items-center justify-center text-center rounded-3xl border border-brand-neonBlue/50 shadow-[0_0_15px_rgba(0,243,255,0.2)]"
-                     style="transform:${f.rot} translateZ(96px); background: url('${f.img}') center/cover; overflow: hidden;"
-                     data-type="${f.type}" data-gender="${f.gender}"></div>`).join('');
-        }
-
-        function rollDice() {
-            const resCard = document.getElementById('dice-result');
-            const resText = document.getElementById('dice-text');
-            const diceActions = document.getElementById('dice-actions');
-            const dicePostActions = document.getElementById('dice-post-actions');
-            const cube = document.getElementById('cube');
-            const finalRotations = [
-                { x: 0, y: 0 }, { x: 0, y: 180 }, { x: 0, y: 90 },
-                { x: 0, y: -90 }, { x: 90, y: 0 }, { x: -90, y: 0 }
-            ];
-            const chosen = finalRotations[Math.floor(Math.random() * finalRotations.length)];
-            const spinX = (Math.floor(Math.random() * 3 + 3) * 360) + chosen.x;
-            const spinY = (Math.floor(Math.random() * 3 + 3) * 360) + chosen.y;
-            cube.style.transform = `rotateX(${spinX}deg) rotateY(${spinY}deg)`;
-            resCard.style.opacity = '0';
-            diceActions.classList.add('hidden');
-            dicePostActions.classList.add('hidden');
-            playSound('dice');
-            setTimeout(() => {
-                const pool = filterByGender(filterByLevel(gameData.cube).filter(m => !m.personalized || partnerName));
-                const item = getNoRepeat(pool, shownCube);
-                resText.innerText = item ? personalizeText(item.content) : 'אין משימות';
-                resCard.style.opacity = '1';
-                diceActions.classList.remove('hidden');
-                spawnSparkles(window.innerWidth / 2, window.innerHeight / 3, 30);
-                setTimeout(() => dicePostActions.classList.remove('hidden'), 4500);
-            }, 2000);
-        }
-
-        // ─── CARDS ───────────────────────────────────────────────────
-        let cardCount = 0;
-
-        function nextCard() {
-            if (!gameData) return;
-            const card = document.getElementById('card-display');
-            const content = document.getElementById('card-content');
-            const label = document.getElementById('card-level-label');
-
-            // Swipe out animation, then swap content, then swipe in
-            card.classList.add('card-swipe-out');
-            card.style.pointerEvents = 'none';
-
-            setTimeout(() => {
-                card.classList.remove('card-swipe-out');
-                const genderLabel = currentGender === 'male' ? ' · ♂' : currentGender === 'female' ? ' · ♀' : '';
-                label.innerText = currentLevel.toUpperCase() + genderLabel;
-                const pool = filterByGender(filterByLevel(gameData.cards).filter(c => !c.personalized || partnerName));
-
-                // Deck exhausted? Checked before drawing, so the last card is shown too
-                if (pool.every(c => shownCards.has(c.id))) {
-                    shownCards.clear();
-                    showDeckFinished();
-                    card.style.pointerEvents = 'auto';
-                    return;
-                }
-                const item = getNoRepeat(pool, shownCards);
-
-                content.innerText = personalizeText(item.content);
-                card.classList.add('card-swipe-in');
-                card.style.pointerEvents = 'auto';
-                setTimeout(() => card.classList.remove('card-swipe-in'), 350);
-
-                playSound('card');
-                spawnSparkles(window.innerWidth / 2, window.innerHeight / 2, 15);
-
-                cardCount++;
-                if (cardCount > 0 && cardCount % 10 === 0) {
-                    setTimeout(() => showMilestone(cardCount), 600);
-                }
-            }, 280);
-        }
-
-        // ─── THIS THAT ───────────────────────────────────────────────
-        function selectThisThat(sideEl) {
-            const bgImage = sideEl.style.backgroundImage;
-            const label = sideEl.querySelector('h2').innerText;
-            const flash = document.createElement('div');
-            flash.style.cssText = `
-                position: fixed; inset: 0; z-index: 200;
-                background-image: ${bgImage};
-                background-size: cover; background-position: center;
-                display: flex; align-items: center; justify-content: center;
-                pointer-events: none;
-                animation: ttFlash 0.55s ease-out forwards;
-            `;
-            flash.innerHTML = `<div style="font-size:72px;filter:drop-shadow(0 0 20px rgba(255,255,255,0.9));">✓</div>`;
-            document.body.appendChild(flash);
-            setTimeout(() => { flash.remove(); nextThisThat(); }, 520);
-        }
-
-        function nextThisThat() {
-            if (!gameData || !gameData.this_or_that.length) return;
-            const item = getNoRepeatTT(gameData.this_or_that);
-            const d1 = document.getElementById('tt-1');
-            const d2 = document.getElementById('tt-2');
-            d1.style.backgroundImage = `url(${item.img1})`;
-            d1.querySelector('h2').innerText = item.opt1;
-            d2.style.backgroundImage = `url(${item.img2})`;
-            d2.querySelector('h2').innerText = item.opt2;
-            playSound('card');
-        }
-
-        // ─── TIMER ───────────────────────────────────────────────────
-        function startTimer() {
-            const display = document.getElementById('timer-display');
-            const ring = document.getElementById('timer-ring');
-            const mission = document.getElementById('timer-mission');
-            const btn = document.getElementById('timer-start-btn');
-            const item = getNoRepeat(filterByLevel(gameData.timer_missions), shownTimer);
-            mission.innerText = item ? personalizeText(item.content) : 'בצעו משימה!';
-            mission.style.opacity = '1';
-            let left = timerDuration;
-            display.innerText = left;
-            ring.setAttribute('stroke', '#00f3ff');
-            ring.style.filter = 'drop-shadow(0 0 10px rgba(0,243,255,0.5))';
-            display.style.color = '#00f3ff';
-            display.style.textShadow = '0 0 15px rgba(0,243,255,0.6)';
-            display.classList.remove('timer-urgent', 'timer-critical');
-            ring.style.strokeDashoffset = '800';
-            btn.disabled = true;
-            playSound('ping');
-            timerInterval = setInterval(() => {
-                left--;
-                display.innerText = left;
-                ring.style.strokeDashoffset = 800 - (left / timerDuration * 800);
-                if (left <= 10 && left > 5) {
-                    ring.setAttribute('stroke', '#ff4444');
-                    ring.style.filter = 'drop-shadow(0 0 12px rgba(255,68,68,0.8))';
-                    display.style.color = '#ff4444';
-                    display.style.textShadow = '0 0 15px rgba(255,68,68,0.6)';
-                    display.classList.add('timer-urgent');
-                    display.classList.remove('timer-critical');
-                }
-                if (left <= 5 && left > 0) {
-                    display.classList.remove('timer-urgent');
-                    display.classList.add('timer-critical');
-                    playSound('timerTick');
-                }
-                if (left <= 0) {
-                    clearInterval(timerInterval);
-                    btn.disabled = false;
-                    display.innerText = '🔥';
-                    display.classList.remove('timer-urgent', 'timer-critical');
-                    display.style.color = '';
-                    display.style.textShadow = '';
-                    playSound('timerDone');
-                    spawnSparkles(window.innerWidth / 2, window.innerHeight / 3, 40);
-                }
-            }, 1000);
-        }
-
-        function resetTimer() {
-            if (timerInterval) clearInterval(timerInterval);
-            const display = document.getElementById('timer-display');
-            const ring = document.getElementById('timer-ring');
-            display.innerText = timerDuration;
-            display.classList.remove('timer-urgent', 'timer-critical');
-            display.style.color = '#00f3ff';
-            display.style.textShadow = '0 0 15px rgba(0,243,255,0.6)';
-            ring.setAttribute('stroke', '#00f3ff');
-            ring.style.filter = 'drop-shadow(0 0 10px rgba(0,243,255,0.5))';
-            ring.style.strokeDashoffset = '800';
-            document.getElementById('timer-mission').style.opacity = '0';
-            document.getElementById('timer-start-btn').disabled = false;
-        }
-
-        // ─── LOTTO ───────────────────────────────────────────────────
-        function spinLotto() {
-            const s1 = document.getElementById('slot-1');
-            const s2 = document.getElementById('slot-2');
-            const postActions = document.getElementById('lotto-post-actions');
-            postActions.classList.add('hidden');
-            const actions = filterByLevel(gameData.lotto.actions);
-            const parts = filterByLevel(gameData.lotto.parts);
-            let i = 0;
-            playSound('lotto');
-            const interval = setInterval(() => {
-                s1.innerText = getRandom(actions).text;
-                s2.innerText = getRandom(parts).text;
-                i++;
-                if (i > 20) {
-                    clearInterval(interval);
-                    playSound('timerDone');
-                    spawnSparkles(window.innerWidth / 2, window.innerHeight / 2, 40);
-                    setTimeout(() => postActions.classList.remove('hidden'), 4500);
-                }
-            }, 80);
-        }
-
-        // ─── Milestone & Deck Finished ───────────────────────────────
-        const milestones = [
-            { emoji: '🔥', title: '10 קלפים!', text: 'אתם חמים! הדייט הזה הולך מעולה 😏' },
-            { emoji: '⚡', title: '20 קלפים!', text: 'כבר 20 שאלות? הכימיה פה מדברת בעד עצמה 💫' },
-            { emoji: '💎', title: '30 קלפים!', text: 'שלושים! אתם ממש נכנסים לעומק — כל הכבוד 🌟' },
-            { emoji: '👑', title: '40 קלפים!', text: 'אלופים של הדייט! אולי כבר תזמינו דייט שני? 😄' },
-        ];
-
-        function showMilestone(count) {
-            const idx = Math.min(Math.floor(count / 10) - 1, milestones.length - 1);
-            const m = milestones[idx] || milestones[milestones.length - 1];
-            document.getElementById('milestone-emoji').innerText = m.emoji;
-            document.getElementById('milestone-title').innerText = m.title;
-            document.getElementById('milestone-text').innerText = m.text;
-            document.getElementById('milestone-overlay').classList.remove('hidden');
-            spawnSparkles(window.innerWidth / 2, window.innerHeight / 2, 50);
-            playSound('timerDone');
-        }
-
-        function closeMilestone() {
-            document.getElementById('milestone-overlay').classList.add('hidden');
-        }
-
-        function showDeckFinished() {
-            document.getElementById('deck-finished-overlay').classList.remove('hidden');
-            spawnSparkles(window.innerWidth / 2, window.innerHeight / 2, 60);
-            playSound('timerDone');
-        }
-
-        function closeDeckFinished() {
-            document.getElementById('deck-finished-overlay').classList.add('hidden');
-        }
-
-        function replayCards() {
-            shownCards.clear();
-            closeDeckFinished();
-            nextCard();
-        }
-
-        // ─── Utilities ───────────────────────────────────────────────
-        function getRandom(arr) {
-            if (!arr || arr.length === 0) return null;
-            return arr[Math.floor(Math.random() * arr.length)];
-        }
-
-        function spawnSparkles(x, y, amount) {
-            for (let i = 0; i < amount; i++) {
-                const s = document.createElement('div');
-                s.className = 'sparkle';
-                s.style.left = x + 'px'; s.style.top = y + 'px';
-                const size = Math.random() * 5 + 2;
-                s.style.width = size + 'px'; s.style.height = size + 'px';
-                s.style.backgroundColor = Math.random() > 0.5 ? '#00f3ff' : '#ff00ff';
-                document.body.appendChild(s);
-                const tx = (Math.random() - 0.5) * 200;
-                const ty = (Math.random() - 0.5) * 200;
-                s.animate([
-                    { transform: 'translate(0,0) scale(1)', opacity: 1 },
-                    { transform: `translate(${tx}px,${ty}px) scale(0)`, opacity: 0 }
-                ], { duration: 1000 });
-                setTimeout(() => s.remove(), 1000);
-            }
-        }
-
-        // ─── Game Data ───────────────────────────────────────────────
-        async function loadGameContent() {
-            loadSession();
-            const status = document.getElementById('loading-status');
-            try {
-                // no-cache = revalidate with the server, so edited content shows up right away
-                const res = await fetch('gamecontent.json', { cache: 'no-cache' });
-                if (!res.ok) throw new Error('HTTP ' + res.status);
-                gameData = await res.json();
-            } catch (e) {
-                console.error('Failed to load gamecontent.json', e);
-                status.innerHTML = 'לא הצלחנו לטעון את המשחק. בדקו את החיבור לאינטרנט.<br><button onclick="location.reload()" class="mt-4 px-6 py-3 rounded-full border border-white/20 text-white font-bold">נסו שוב</button>';
-                status.classList.add('text-center');
-                return;
-            }
-
-            setTimeout(() => {
-                document.getElementById('loading').style.display = 'none';
-                document.getElementById('landing-screen').classList.remove('hidden');
-                document.getElementById('landing-screen').classList.add('flex');
-            }, 500);
-        }
-
-        loadGameContent();
-    </script>
+<body>
+<div id="app"><main id="main" class="view"><p style="margin:auto" role="status">מכינים את השולחן…</p></main></div>
+
+<dialog id="players" aria-labelledby="players-title">
+  <form method="dialog">
+    <h2 id="players-title">מי משחק?</h2>
+    <fieldset><legend>משימות בשביל</legend>
+      <div class="seg" id="genders"><button type="button" data-gender="both">שניכם</button><button type="button" data-gender="male">גבר</button><button type="button" data-gender="female">אישה</button></div></fieldset>
+    <label>השם שלך<input id="my-name" maxlength="20" autocomplete="off" placeholder="למשל: גיל"></label>
+    <label>השם של מי שמולך<input id="partner-name" maxlength="20" autocomplete="off" placeholder="למשל: יעל"></label>
+    <p class="fine" style="text-align:start;margin-top:6px">עם שם נפתחים גם הקלפים האישיים.</p>
+    <fieldset><legend>איפה נפגשתם?</legend>
+      <div class="seg two" id="places"><button type="button" data-place="אפליקציה">אפליקציה</button><button type="button" data-place="דרך חברים">דרך חברים</button><button type="button" data-place="בעבודה">בעבודה</button><button type="button" data-place="במסיבה">במסיבה</button></div></fieldset>
+    <button class="go" value="save">שמירה</button>
+    <button class="ghost" value="cancel" formnovalidate>ביטול</button>
+  </form>
+</dialog>
+<dialog id="milestone" aria-labelledby="ms-title"><form method="dialog"><h2 id="ms-title"></h2><p id="ms-text"></p><button class="go">ממשיכים לשחק</button></form></dialog>
+<dialog id="finished" aria-labelledby="fin-title"><form method="dialog"><h2 id="fin-title">סיימתם את הקלפים!</h2><p>עברתם על כל הקלפים ברמה הזו.</p><button class="go" value="again">ערבוב ומשחק חוזר</button><button class="ghost" value="home">משחק אחר</button></form></dialog>
+<div id="install" hidden><span>לשמור את המשחק במסך הבית?</span><button class="yes">התקנה</button><button class="no">לא עכשיו</button></div>
+
+<script>
+{
+const VERSION = document.querySelector('meta[name=app-version]').content;
+const GAMES = { dice: 'קוביית הגורל', cards: 'קלפים', bottle: 'לפני שהפקק עף', slot: 'מכונת המזל', pick: 'זה או זה' };
+// all = every level, date = first date only, couple = couple and spicy, spicy = spicy only.
+// Keep the lists in step with INCLUDES in admin.html.
+const LEVELS = {
+  date: { name: 'דייט ראשון', includes: ['all', 'date'], about: 'שאלות פתוחות ומשחקיות להיכרות' },
+  couple: { name: 'זוגות', includes: ['all', 'couple'], about: 'שאלות אינטימיות שמחזקות קשר' },
+  spicy: { name: 'נועז', includes: ['all', 'couple', 'spicy'], about: 'אתגרים חמים, מגיל 18 ומעלה' }
+};
+const main = document.getElementById('main'), $ = s => main.querySelector(s), byId = id => document.getElementById(id);
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const mem = { get: k => { try { return localStorage.getItem(k) || ''; } catch { return ''; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
+
+let data = null;
+let level = Object.hasOwn(LEVELS, mem.get('dof_level')) ? mem.get('dof_level') : 'date';
+let gender = ['male', 'female'].includes(mem.get('dof_gender')) ? mem.get('dof_gender') : 'both';
+let myName = mem.get('dof_myname'), partner = mem.get('dof_partner'), place = mem.get('dof_meeting');
+let leave = () => {};           // stops whatever the open screen is running
+
+// ── content ──
+const lvl = a => a.filter(x => LEVELS[level].includes.includes(x.level));
+const playable = a => lvl(a).filter(x => (!x.personalized || partner) && (gender === 'both' || !x.gender || x.gender === 'unisex' || x.gender === gender));
+const text = x => partner ? x.content.replaceAll('[שם]', partner) : x.content;
+const pickOne = a => a[Math.floor(Math.random() * a.length)];
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+// One shuffled pile per game: nothing repeats until the pile is used up, even after going home and back.
+let piles = {}, played = 0;
+const draw = (name, items) => { if (!piles[name]?.length) piles[name] = shuffle(items); return piles[name].pop(); };
+const newPiles = () => { piles = { pick: piles.pick }; };
+const NOTHING = 'אין עדיין תוכן ברמה הזו. נסו רמה אחרת.';
+
+// ── icons ──
+const svg = (d, c = '') => `<svg class="${c}" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">${d}</svg>`;
+const HEART = '<path d="M24 42C8 30 4 23 4 16A10 10 0 0 1 24 12 10 10 0 0 1 44 16c0 7-4 14-20 26Z"/>';
+const FLAME = '<path d="M25 3c3 9 14 14 14 26a15 15 0 0 1-30 1c0-7 4-10 6-15 2 3 3 5 4 8 4-5 7-11 6-20Zm0 24c-2 5-6 6-6 11a6 6 0 0 0 11 0c0-4-4-6-5-11Z" fill-rule="evenodd"/>';
+const who = { male: '<path d="M31 3h14v14h-5V12l-7 7-4-4 7-7h-5Z"/>', female: '<path d="M34 3h5v6h6v5h-6v6h-5v-6h-6V9h6Z"/>', unisex: '' };
+const icon = (type, g = 'unisex') => svg((g === 'unisex' ? (type === 'truth' ? HEART : FLAME)
+  : `<g transform="translate(0 12) scale(.76)">${type === 'truth' ? HEART : FLAME}</g>${who[g]}`), type);
+
+// ── feel ──
+const buzz = p => { try { navigator.vibrate?.(p); } catch {} };
+let ac;
+function knock(freq = 180, len = .09, vol = .25) {       // short wooden/plastic hit
+  try {
+    ac ||= new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume();
+    const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime;
+    o.type = 'triangle'; o.frequency.setValueAtTime(freq, t); o.frequency.exponentialRampToValueAtTime(freq * .45, t + len);
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + len);
+    o.connect(g).connect(ac.destination); o.start(); o.stop(t + len);
+  } catch {}
+}
+function run(ms, step, done) {                            // one animation loop, cancelled on leave
+  if (calm) ms = 1;
+  let id, t0; const f = t => { t0 ??= t; const p = Math.min(1, (t - t0) / ms); step(p); if (p < 1) id = requestAnimationFrame(f); else done?.(); };
+  id = requestAnimationFrame(f); return () => cancelAnimationFrame(id);
+}
+const head = g => `<div class="top"><button data-home>חזרה</button><h2 tabindex="-1">${GAMES[g]}</h2><span>${g === 'pick' ? '' : LEVELS[level].name}</span></div>`;
+const share = '<button class="ghost" data-share hidden>שיתוף</button>';
+let shareText = '';
+const canShare = t => { shareText = t; $('[data-share]').hidden = !t; };
+
+// ── die ──
+const FACES = [['truth', 'unisex', 'rotateY(0deg)', 0, 0], ['dare', 'male', 'rotateY(90deg)', 0, -90], ['truth', 'female', 'rotateY(180deg)', 0, 180],
+  ['dare', 'female', 'rotateY(-90deg)', 0, 90], ['dare', 'unisex', 'rotateX(90deg)', -90, 0], ['truth', 'male', 'rotateX(-90deg)', 90, 0]];
+const dieHTML = () => `<div class="floor"></div><div class="die"><div class="cam"><div class="spin">${FACES.map(f =>
+  `<b style="transform:${f[2]} translateZ(calc(var(--s)*.47))"></b><i class="${f[0]}" style="transform:${f[2]} translateZ(calc(var(--s)/2))">${icon(f[0], f[1])}</i>`).join('')}</div></div></div>`;
+
+const screens = {
+  home() {
+    main.innerHTML = `<h1>דייט או חובה</h1><p style="margin-top:-8px">המשחק ששבר לדייטים את הקרח</p>
+      <div class="seg" role="group" aria-label="רמה">${Object.entries(LEVELS).map(([k, v]) => `<button data-level="${k}" aria-pressed="${k === level}">${v.name}</button>`).join('')}</div>
+      <p class="fine" id="about" aria-live="polite">${LEVELS[level].about}</p>
+      <button class="who" data-players><span></span><b></b></button>
+      <button class="stage hero" data-go="dice" aria-label="${GAMES.dice}">${dieHTML()}<strong>${GAMES.dice}</strong></button>
+      <div class="home">
+        <button data-go="cards"><svg viewBox="0 0 84 62"><g stroke="var(--edge)"><rect x="14" y="8" width="34" height="48" rx="5" fill="var(--back)" transform="rotate(-14 31 32)"/><rect x="26" y="6" width="34" height="48" rx="5" fill="var(--obj2)"/><rect x="38" y="8" width="34" height="48" rx="5" fill="var(--obj)" transform="rotate(14 55 32)"/></g><g transform="translate(45 19) rotate(14) scale(.44)" fill="var(--mark)">${HEART}</g></svg>${GAMES.cards}</button>
+        <button data-go="bottle"><svg viewBox="0 0 84 62"><g transform="rotate(18 42 40)"><path d="M37 14h10v12c0 6 8 8 8 17v19H29V43c0-9 8-11 8-17Z" fill="var(--mark2)"/><path d="M29 44h26v12H29Z" fill="var(--obj)"/></g><circle cx="64" cy="8" r="6" fill="var(--btn)"/><path d="m58 1-3-4M70 14l5 3M57 15l-3 4" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/></svg>${GAMES.bottle}</button>
+        <button data-go="slot"><svg viewBox="0 0 84 62"><rect x="12" y="6" width="54" height="52" rx="11" fill="var(--btn)"/><rect x="19" y="18" width="19" height="26" rx="3" fill="var(--obj)"/><rect x="41" y="18" width="19" height="26" rx="3" fill="var(--obj)"/><g fill="var(--mark)"><g transform="translate(20.500 23) scale(.33)">${HEART}</g><g transform="translate(42.500 23) scale(.33)">${HEART}</g></g><path d="M69 38V16" stroke="var(--soft)" stroke-width="5"/><circle cx="69" cy="13" r="7" fill="var(--mark)"/></svg>${GAMES.slot}</button>
+        <button data-go="pick"><svg viewBox="0 0 84 62"><rect x="8" y="6" width="42" height="26" rx="7" fill="var(--obj)" stroke="var(--edge)"/><rect x="38" y="34" width="42" height="26" rx="7" fill="var(--mark2)" transform="rotate(16 59 47)"/><path d="m20 19 6 6 12-13" fill="none" stroke="var(--mark)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>${GAMES.pick}</button>
+      </div>
+      <footer>כבר אלפי זוגות שיחקו<br><a href="https://gilt73.github.io/GT-AI-Studio/" target="_blank" rel="noopener"><img src="GT_logo.png?v=2.0.2" alt="">G.T AI Studio</a><br>גרסה ${VERSION}</footer>`;
+    showPlayers();
+    // the die turns slowly so its sides show; it is the only thing moving here
+    const spin = $('.spin'); let id, t0;
+    if (!calm) { const f = t => { t0 ??= t; spin.style.transform = `rotateY(${(t - t0) / 45}deg)`; id = requestAnimationFrame(f); }; id = requestAnimationFrame(f); }
+    leave = () => cancelAnimationFrame(id);
+  },
+
+  dice() {
+    main.innerHTML = head('dice') + `<div class="stage" style="touch-action:none;cursor:grab">${dieHTML()}</div><div class="say wait" aria-live="polite"></div><div class="row"><button class="go">הטלת קובייה</button>${share}</div>`;
+    const spin = $('.spin'), die = $('.die'), floor = $('.floor'), say = $('.say'), go = $('.go'), stage = $('.stage');
+    let x = 0, y = 0, busy = false, stop = () => {};
+    const bounce = p => {                                 // height of three shrinking bounces
+      const seg = [[0, .46, 1], [.46, .72, .38], [.72, .88, .13], [.88, 1, .04]].find(s => p <= s[1]), q = (p - seg[0]) / (seg[1] - seg[0]);
+      return 4 * q * (1 - q) * seg[2];
+    };
+    const throwDie = (dx = 0, dy = -1) => {
+      if (busy) return; 
+      // the task is drawn first and the die lands on the face that matches it
+      const q = draw('cube', playable(data.cube)); if (!q) { say.textContent = NOTHING; say.classList.remove('wait'); return; }
+      busy = true; go.disabled = true; canShare(''); say.classList.add('wait');
+      const f = FACES.find(f => f[0] === q.type && f[1] === q.gender) || FACES.find(f => f[0] === q.type) || FACES[0], power = Math.min(3, 1 + Math.hypot(dx, dy) / 160), sx = dy <= 0 ? 1 : -1, sy = dx < 0 ? -1 : 1;
+      const from = [x, y], near = v => Math.round(v / 360) * 360;
+      x = near(x) + sx * 360 * Math.round(1 + power) + f[3]; y = near(y) + sy * 360 * Math.round(power) + f[4];
+      const drift = Math.max(-70, Math.min(70, dx / 2)), hits = [.46, .72, .88]; let n = 0;
+      stop = run(1500, p => {
+        const e = 1 - (1 - p) ** 2.6, h = bounce(p) * 150, side = drift * Math.sin(p * Math.PI);
+        spin.style.transform = `rotateX(${from[0] + (x - from[0]) * e}deg) rotateY(${from[1] + (y - from[1]) * e}deg)`;
+        die.style.transform = `translate(${side}px,${-h}px) scale(${1 + h / 620})`;
+        floor.style.transform = `translateX(${side}px) scale(${1 - h / 330})`; floor.style.opacity = .65 - h / 330;
+        if (n < 3 && p >= hits[n]) { knock(210 - n * 25, .1, .3 / (n + 1)); buzz(18 - n * 5); n++; }
+      }, () => {
+        const title = (f[0] === 'truth' ? 'אמת' : 'חובה') + { unisex: '', male: ' לגבר', female: ' לאישה' }[f[1]];
+        say.innerHTML = '<div><small></small><span></span></div>'; say.querySelector('small').textContent = title; say.querySelector('span').textContent = text(q); canShare(text(q));
+        say.classList.remove('wait'); busy = false; go.disabled = false; go.textContent = 'הטלה נוספת';
+      });
+    };
+    let p0; stage.onpointerdown = e => { p0 = [e.clientX, e.clientY]; };
+    window.onpointerup = e => { if (p0) { throwDie(e.clientX - p0[0], e.clientY - p0[1] || -1); p0 = null; } };
+    window.onpointercancel = () => { p0 = null; };
+    go.onclick = () => throwDie();
+    leave = () => { stop(); window.onpointerup = window.onpointercancel = null; };
+  },
+
+  cards() {
+    main.innerHTML = head('cards') + `<div class="stage"><div class="deck p3" id="deck"></div></div><p id="left" aria-live="polite"></p><div class="row"><button class="go">קלף הבא</button>${share}</div>`;
+    let top = null, card = null, busy = false, stop = () => {}, drag = null;
+    const pile = piles.cards?.length ? piles.cards : piles.cards = shuffle(playable(data.cards));
+    const deck = $('#deck'), go = $('.go');
+    const under = () => Array.from({ length: Math.min(4, pile.length) }, (_, i, a = Math.min(4, pile.length)) => `<div class="p3" style="transform:translate3d(0,${(a - i) * 5}px,${-(a - i) * 7}px) rotateZ(${[1.5, -2, 1, -1][i]}deg)"><div class="f bk">${svg(HEART)}</div></div>`).join('');
+    const pose = (x, y, r, flip = 180, z = 0) => { top.style.transform = `translate3d(${x}px,${y}px,${z}px) rotateZ(${r}deg) rotateY(${flip}deg)`; };
+    const deal = () => {
+      const c = card = pile.pop(); if (!c) { $('#left').textContent = NOTHING; go.disabled = true; return; }
+      deck.innerHTML = under() + `<div class="p3" id="top"><div class="f bk">${svg(HEART)}</div><div class="f fr">${icon(c.type)}<span></span>${icon(c.type)}</div></div>`;
+      top = $('#top'); top.querySelector('span').textContent = text(c); canShare(text(c));
+      $('#left').textContent = pile.length ? `נשארו ${pile.length} קלפים` : 'זה הקלף האחרון'; go.textContent = pile.length ? 'קלף הבא' : 'סיום';
+      busy = true; knock(420, .05, .12);
+      stop = run(560, p => { const e = 1 - (1 - p) ** 3; pose(0, -Math.sin(p * Math.PI) * 34, 0, 180 * e, Math.sin(p * Math.PI) * 120); }, () => { busy = false; });
+    };
+    const toss = (dx, dy = 0) => {
+      if (busy) return; busy = true; buzz(12); knock(300, .07, .15);
+      const s = Math.sign(dx) || 1, x0 = drag ? dx : 0;
+      stop = run(300, p => pose(x0 + s * 520 * p, dy - 60 * p, (x0 / 14) + s * 42 * p, 180, 60 * p), () => {
+        top = card = null; busy = false; played++;
+        if (!pile.length) { deck.innerHTML = ''; canShare(''); go.disabled = true; finish(); return; }
+        deal(); if (played % 10 === 0) milestone(played);
+      });
+    };
+    deck.onpointerdown = e => { if (!busy && top) { drag = [e.clientX, e.clientY]; } };
+    window.onpointermove = e => { if (drag && !busy) pose(e.clientX - drag[0], (e.clientY - drag[1]) / 3, (e.clientX - drag[0]) / 14, 180, 40); };
+    window.onpointerup = e => { if (!drag) return; const dx = e.clientX - drag[0], dy = (e.clientY - drag[1]) / 3;
+      if (Math.abs(dx) > 70) toss(dx, dy); else if (!busy) stop = run(180, p => pose(dx * (1 - p), dy * (1 - p), dx / 14 * (1 - p), 180, 40 * (1 - p))); drag = null; };
+    window.onpointercancel = () => { if (drag && !busy) pose(0, 0, 0); drag = null; };
+    go.onclick = () => toss(-1);
+    deal(); leave = () => { stop(); if (card) pile.push(card); window.onpointermove = window.onpointerup = window.onpointercancel = null; };
+  },
+
+  bottle() {
+    let secs = 30, stop = () => {}, on = false, bell;
+    main.innerHTML = head('bottle') + `<div class="times" role="group" aria-label="זמן">${[15, 30, 60].map(s => `<button data-s="${s}" aria-pressed="${s === secs}">${s} שנ׳</button>`).join('')}</div>
+      <div class="stage"><svg class="bottle" viewBox="0 0 150 400" role="img" aria-label="בקבוק שמפניה">
+        <defs><linearGradient id="gl"><stop offset="0" stop-color="#000" stop-opacity=".5"/><stop offset=".25" stop-color="#fff" stop-opacity=".45"/><stop offset=".38" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></linearGradient>
+        <clipPath id="shape"><path d="M56 62h38v78c0 34 42 44 42 96v140a18 18 0 0 1-18 18H32a18 18 0 0 1-18-18V236c0-52 42-62 42-96Z"/></clipPath></defs>
+        <g clip-path="url(#shape)"><rect width="150" height="400" fill="var(--mark2)"/><rect id="fizz" y="400" width="150" height="400" fill="#ffd76a"/><g id="bub" fill="#fff" opacity=".85"></g><rect width="150" height="400" fill="url(#gl)"/></g>
+        <rect x="14" y="250" width="122" height="92" fill="var(--obj)"/><rect x="14" y="250" width="122" height="92" fill="url(#gl)" opacity=".5"/>
+        <text id="num" x="75" y="318" text-anchor="middle" font-size="62" font-weight="800" fill="#2b0a12" style="font-family:var(--title)">30</text>
+        <path d="M54 62h42v46c-14 8-28 8-42 0Z" fill="var(--btn)"/><path d="M54 62h42v46c-14 8-28 8-42 0Z" fill="url(#gl)" opacity=".6"/>
+        <g id="cork" style="transform-box:fill-box;transform-origin:center"><path d="M59 34h32v32H59Z" fill="#c99457"/><path d="M52 14q23-18 46 0v22H52Z" fill="#e0b077"/></g></svg></div>
+      <div class="say wait" aria-live="polite"></div><button class="go">פתיחת משימה</button>`;
+    const bottle = $('.bottle'), num = $('#num'), fizz = $('#fizz'), bub = $('#bub'), cork = $('#cork'), say = $('.say'), go = $('.go'), stage = $('.stage');
+    bub.innerHTML = Array.from({ length: 22 }, () => `<circle r="${2 + Math.random() * 4}" cx="${22 + Math.random() * 106}"/>`).join('');
+    const bubs = [...bub.children].map(c => [c, Math.random(), .15 + Math.random() * .3]);
+    const reset = () => { stop(); on = false; num.textContent = secs; fizz.setAttribute('y', 400); bub.style.display = 'none'; bottle.style.transform = cork.style.transform = ''; cork.style.opacity = 1; };
+    const end = win => {
+      stop(); on = false; go.textContent = 'משימה נוספת'; go.disabled = false; bottle.style.transform = '';
+      if (win) { knock(660, .18, .2); bell = setTimeout(() => knock(880, .25, .2), 110); say.innerHTML = '<div>הספקתם! הבקבוק ניצל<small>השני בתור לבחור עונש קטן או לוותר</small></div>'; return; }
+      knock(900, .06, .5); knock(90, .3, .5); buzz([60, 40, 120]); num.textContent = '!';
+      say.innerHTML = '<div>הפקק עף<small>מי שלא הספיק חייב תשובה כנה אחת</small></div>';
+      stop = run(800, p => { cork.style.transform = `translate(${70 * p}px,${-260 * p + 180 * p * p}px) rotate(${620 * p}deg) scale(${1 + p * 5})`; cork.style.opacity = 1 - Math.max(0, p - .6) / .4; });
+      if (!calm) for (let i = 0; i < 34; i++) {
+        const d = document.createElement('div'), s = 6 + Math.random() * 16, a = (Math.random() - .5) * 2; d.className = 'drop'; d.style.cssText += `width:${s}px;height:${s}px`; stage.append(d);
+        d.animate([{ transform: 'none', opacity: 1 }, { transform: `translate(${a * 110}px,${-70 - Math.random() * 90}px)`, opacity: 1, offset: .35, easing: 'ease-in' }, { transform: `translate(${a * 190}px,330px)`, opacity: 0 }], { duration: 900 + Math.random() * 700 }).onfinish = () => d.remove();
+      }
+    };
+    const start = () => {
+      reset(); const q = draw('timer', playable(data.timer_missions)); say.textContent = q ? text(q) : NOTHING; say.classList.remove('wait'); if (!q) return;
+      on = true; go.textContent = 'הספקתי!'; bub.style.display = ''; const total = secs; let shown = total, t0 = performance.now(), id;
+      const f = t => {
+        const s = Math.max(0, (t - t0) / 1000), p = Math.min(1, s / total), left = Math.ceil(total - s);
+        if (left !== shown) { shown = left; num.textContent = Math.max(0, left); if (left <= 5 && left > 0) { knock(500 + (5 - left) * 60, .06, .2); buzz(20); } }
+        fizz.setAttribute('y', 395 - 330 * p);
+        for (const b of bubs) { b[1] = (b[1] + b[2] * (.006 + p * .05)) % 1; b[0].setAttribute('cy', 390 - b[1] * (330 * p + 10)); }
+        if (!calm) { const k = p ** 3 * 5; bottle.style.transform = `rotate(${Math.sin(t / 26) * k}deg) scale(${1 + p * .05})`; cork.style.transform = `translateY(${-10 * p ** 4}px)`; }
+        if (p < 1) id = requestAnimationFrame(f); else end(false);
+      };
+      id = requestAnimationFrame(f); stop = () => cancelAnimationFrame(id);
+    };
+    reset(); go.onclick = () => on ? end(true) : start();
+    $('.times').onclick = e => { const b = e.target.closest('button'); if (!b) return; secs = +b.dataset.s; for (const x of $('.times').children) x.setAttribute('aria-pressed', x === b); reset(); say.classList.add('wait'); go.textContent = 'פתיחת משימה'; };
+    leave = () => { stop(); clearTimeout(bell); };
+  },
+
+  slot() {
+    const N = 12, R = 32 / Math.tan(Math.PI / N), pools = [lvl(data.lotto.actions).map(x => x.text), lvl(data.lotto.parts).map(x => x.text)];
+    const reel = `<div class="win"><div class="reel" style="transform:translateZ(${-R}px)">${Array.from({ length: N }, (_, i) => `<span style="transform:rotateX(${i * 360 / N}deg) translateZ(${R}px)"></span>`).join('')}</div></div>`;
+    main.innerHTML = head('slot') + `<div class="stage"><div class="slot"><div class="reels">${reel}${reel}</div><button class="lever" aria-label="משיכה בידית"><span class="arm"></span></button></div></div><div class="say wait" aria-live="polite"></div><button class="go">משיכה בידית</button>`;
+    const label = s => s.replace(/\s*ב?\.\.\.$/, '');
+    const fill = (r, pool, at, win) => { const a = shuffle(pool); [...r.children].forEach((s, i) => { s.textContent = label(i === at ? win : a[i % a.length] || ''); }); };
+    const reels = [...main.querySelectorAll('.reel')], arm = $('.arm'), lever = $('.lever'), go = $('.go'), say = $('.say'), at = [0, 0]; let busy = false, stops = [];
+    reels.forEach((r, k) => fill(r, pools[k]));
+    const bend = p => { arm.style.transform = `rotateX(${-p * 125}deg)`; };
+    const pull = (from = 0) => {
+      if (busy) return; if (!pools[0].length || !pools[1].length) { say.textContent = NOTHING; say.classList.remove('wait'); bend(0); return; }
+      busy = true; go.disabled = true; say.classList.add('wait'); buzz(25); knock(140, .12, .3);
+      stops = [run(520, p => bend(p < .35 ? from + (1 - from) * p / .35 : 1 - (p - .35) / .65))];
+      const hit = [0, 1].map(() => Math.floor(Math.random() * N)), won = pools.map(pickOne);
+      reels.forEach((r, k) => {
+        const a0 = at[k], turn = 360 * (4 + k * 2), end = Math.floor(a0 / 360) * 360 - turn - hit[k] * 360 / N; let tick = 0, filled = false; at[k] = end;
+        stops.push(run(1700 + k * 750, p => {
+          const e = p < .9 ? (1 - (1 - p / .9) ** 3) * 1.004 : 1.004 - .004 * (p - .9) / .1, a = a0 + (end - a0) * e;
+          r.style.transform = `translateZ(${-R}px) rotateX(${a}deg)`;
+          if (!filled && p > .25) { filled = true; fill(r, pools[k], hit[k], won[k]); }   // new labels while it is a blur
+          const t = Math.floor(a / 30); if (t !== tick) { tick = t; if (p > .35) knock(700, .02, .05); }
+        }, () => { knock(220, .1, .3); buzz(20); if (k) { say.textContent = won[0].replace(/\.\.\.$/, '') + won[1]; say.classList.remove('wait'); busy = false; go.disabled = false; go.textContent = 'עוד סיבוב'; } }));
+      });
+    };
+    let y0 = null, d = 0, used = false;
+    lever.onpointerdown = e => { if (busy) return; y0 = e.clientY; d = 0; lever.setPointerCapture(e.pointerId); };
+    lever.onpointermove = e => { if (y0 === null) return; d = Math.max(0, Math.min(1, (e.clientY - y0) / 110)); bend(d); };
+    lever.onpointerup = () => { if (y0 === null) return; y0 = null; if (d > .5) { used = true; pull(d); } else bend(0); };
+    lever.onpointercancel = () => { y0 = null; bend(0); };
+    lever.onclick = () => { if (used) used = false; else pull(); };
+    go.onclick = () => pull(); leave = () => stops.forEach(s => s());
+  },
+
+  pick() {
+    let current, first = null, busy = false, same = 0, all = 0, timers = [], stop = () => {};
+    main.innerHTML = head('pick') + `<p id="turn" aria-live="polite" style="font-weight:700;font-size:19px;min-height:56px"></p><div class="stage"><div class="pair"><button class="tile"><span></span></button><button class="tile"><span></span></button></div></div><p id="score"></p>`;
+    const tiles = [...main.querySelectorAll('.tile')], turn = $('#turn'), score = $('#score'), later = (f, ms) => timers.push(setTimeout(f, ms));
+    const next = () => {
+      const q = current = draw('pick', data.this_or_that); first = null; busy = false;
+      if (!q) { turn.textContent = NOTHING; busy = true; return; }
+      const coming = piles.pick.at(-1); if (coming) for (const u of [coming.img1, coming.img2]) if (u) new Image().src = u;
+      tiles.forEach((t, i) => { t.style.transition = ''; t.style.transform = ''; t.style.opacity = 1; t.firstChild.textContent = q['opt' + (i + 1)];
+        const u = q['img' + (i + 1)]; t.firstChild.style.backgroundImage = u ? `linear-gradient(#2b0a1266,#2b0a1266),url(${JSON.stringify(u)})` : ''; });
+      turn.textContent = 'הראשון בוחר, בלי להראות'; score.textContent = all ? `הסכמתם על ${same} מתוך ${all}` : 'שניכם בוחרים. מה שלא נבחר נופל.';
+    };
+    const fall = t => { t.style.transition = 'none'; stop = run(750, p => { t.style.transform = `translateY(${p * p * 620}px) rotateX(${18 - 150 * p}deg) rotateZ(${26 * p}deg)`; t.style.opacity = 1 - Math.max(0, p - .7) / .3; }); };
+    tiles.forEach((t, i) => t.onclick = () => {
+      if (busy) return; buzz(15); knock(260, .08, .2);
+      if (first === null) {
+        first = i; busy = true;                           // both tiles dip, so the choice stays secret
+        tiles.forEach(x => x.classList.add('press')); later(() => { tiles.forEach(x => x.classList.remove('press')); busy = false; }, 260);
+        turn.textContent = 'נבחר. העבירו את הטלפון, ועכשיו השני בוחר'; return;
+      }
+      busy = true; all++;
+      if (first === i) { same++; turn.textContent = 'בול! אותה בחירה'; fall(tiles[1 - i]); t.style.transform = 'rotateX(0) translateZ(60px)'; later(() => knock(90, .25, .4), 560); buzz([20, 60, 40]); }
+      else { turn.textContent = 'לא הסכמתם. לכל אחד עשר שניות לשכנע'; tiles[0].style.transform = 'rotateX(18deg) rotateZ(-5deg)'; tiles[1].style.transform = 'rotateX(18deg) rotateZ(5deg)'; }
+      score.textContent = `הסכמתם על ${same} מתוך ${all}`; later(next, first === i ? 1900 : 3200);
+    });
+    next(); leave = () => { stop(); timers.forEach(clearTimeout); if (current && !(busy && first !== null)) piles.pick.push(current); };
+  }
+};
+
+// ── dialogs ──
+const press = (box, key, value) => { for (const b of box.children) b.setAttribute('aria-pressed', b.dataset[key] === value); };
+function showPlayers() {
+  const w = $('.who'); if (!w) return;
+  const names = partner ? (myName ? `${myName} ו${partner}` : `משחקים עם ${partner}`) : 'הוסיפו שמות לקלפים אישיים';
+  w.firstChild.textContent = names + { both: '', male: ', משימות לגבר', female: ', משימות לאישה' }[gender];
+  w.lastChild.textContent = partner || gender !== 'both' ? 'שינוי' : 'הוספה';
+}
+const players = byId('players'); let form = {};
+function openPlayers() {
+  form = { gender, place }; byId('my-name').value = myName; byId('partner-name').value = partner;
+  press(byId('genders'), 'gender', gender); press(byId('places'), 'place', place); players.returnValue = ''; players.showModal();
+}
+byId('genders').onclick = e => { if (e.target.dataset.gender) press(byId('genders'), 'gender', form.gender = e.target.dataset.gender); };
+byId('places').onclick = e => { if (e.target.dataset.place) press(byId('places'), 'place', form.place = e.target.dataset.place); };
+players.onclose = () => {
+  if (players.returnValue !== 'save') return;
+  myName = byId('my-name').value.trim(); partner = byId('partner-name').value.trim(); ({ gender, place } = form);
+  mem.set('dof_myname', myName); mem.set('dof_partner', partner); mem.set('dof_gender', gender); mem.set('dof_meeting', place);
+  newPiles(); showPlayers();
+};
+const MILESTONES = [['10 קלפים!', 'אתם חמים! הדייט הזה הולך מעולה'], ['20 קלפים!', 'הכימיה פה מדברת בעד עצמה'], ['30 קלפים!', 'אתם ממש נכנסים לעומק. כל הכבוד'], ['', 'אלופים של הדייט! אולי כבר תזמינו דייט שני?']];
+function milestone(n) {
+  const m = MILESTONES[Math.min(n / 10, 4) - 1]; byId('ms-title').textContent = m[0] || `${n} קלפים!`; byId('ms-text').textContent = m[1];
+  byId('milestone').showModal(); knock(660, .18, .2); buzz([20, 60, 40]);
+}
+const finished = byId('finished');
+function finish() { finished.returnValue = ''; finished.showModal(); knock(660, .18, .2); buzz([20, 60, 40]); }
+finished.onclose = () => { if (finished.returnValue === 'again') show(); else goHome(); };
+
+// ── install prompt: offered after the second game, never again once declined ──
+let installer = null, visits = 0; const install = byId('install');
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installer = e; });
+install.querySelector('.yes').onclick = () => { install.hidden = true; installer?.prompt(); installer = null; };
+install.querySelector('.no').onclick = () => { install.hidden = true; mem.set('dof_pwa_dismissed', '1'); };
+
+// ── keep the screen on during a game ──
+let lock = null;
+async function awake() {
+  const want = openGame !== 'home' && document.visibilityState === 'visible';
+  try { if (want && (!lock || lock.released)) lock = await navigator.wakeLock?.request('screen'); else if (!want && lock) { lock.release(); lock = null; } } catch {}
+}
+document.addEventListener('visibilitychange', awake);
+
+// ── screens: each game is a #hash, so the phone's back button returns home ──
+let openGame = 'home', cameFromHome = false;
+function show() {
+  leave(); leave = () => {}; for (const d of document.querySelectorAll('dialog[open]')) if (d !== finished) d.close();
+  const h = location.hash.slice(1), next = Object.hasOwn(GAMES, h) ? h : 'home';
+  if (next === 'home' && openGame !== 'home' && ++visits >= 2 && installer && !mem.get('dof_pwa_dismissed')) install.hidden = false;
+  if (next !== 'home') install.hidden = true;
+  cameFromHome = next !== 'home' && (openGame === 'home' ? started : cameFromHome); openGame = next; started = true;
+  screens[next](); scrollTo(0, 0); $('.top h2')?.focus({ preventScroll: true }); awake();
+}
+let started = false;
+const goHome = () => { if (openGame === 'home') return; if (cameFromHome) history.back(); else location.replace('#home'); };
+main.addEventListener('click', e => {
+  const b = e.target.closest('[data-go],[data-home],[data-level],[data-players],[data-share]'); if (!b) return;
+  if (b.dataset.go) location.hash = b.dataset.go;
+  else if ('home' in b.dataset) goHome();
+  else if ('players' in b.dataset) openPlayers();
+  else if ('share' in b.dataset) window.open('https://wa.me/?text=' + encodeURIComponent(`דייט או חובה:\n"${shareText}"\n\nשחקו גם אתם: https://gilt73.github.io/DateOrFall/`), '_blank', 'noopener');
+  else { level = b.dataset.level; mem.set('dof_level', level); newPiles(); press(b.parentNode, 'level', level); byId('about').textContent = LEVELS[level].about; knock(420, .05, .12); }
+});
+
+async function start() {
+  try {
+    // no-cache = check with the server, so content edited in the dashboard shows up right away
+    const res = await fetch('gamecontent.json', { cache: 'no-cache' }); if (!res.ok) throw new Error('HTTP ' + res.status);
+    data = await res.json();
+  } catch (e) {
+    console.error('Failed to load gamecontent.json', e);
+    main.innerHTML = '<div style="margin:auto"><p>לא הצלחנו לטעון את המשחק.<br>בדקו את החיבור לאינטרנט.</p><br><button class="go" onclick="location.reload()">ניסיון נוסף</button></div>'; return;
+  }
+  window.onhashchange = show; show();
+}
+start();
+}
+</script>
+<!-- increment_version.ps1 reads the version here --><div hidden><span id="app-version">2.0.2</span></div>
 </body>
-
 </html>
