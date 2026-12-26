@@ -10,14 +10,14 @@
 <meta name="theme-color" content="#5c1024">
 
 <!-- Asset URLs carry ?v=<version>; increment_version.ps1 updates them -->
-<meta name="app-version" content="2.0.6">
+<meta name="app-version" content="2.1.0">
 
 <title>דייט או חובה</title>
 <meta property="og:title" content="דייט או חובה">
 <meta property="og:description" content="המשחק ששבר לדייטים את הקרח">
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icon.png?v=2.0.6">
-<link rel="icon" type="image/png" href="icon.png?v=2.0.6">
+<link rel="apple-touch-icon" href="icon.png?v=2.1.0">
+<link rel="icon" type="image/png" href="icon.png?v=2.1.0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@500;700;800&family=Suez+One&display=swap">
@@ -84,6 +84,10 @@ h1{font:400 clamp(44px,14vw,60px)/.95 var(--title)}
 .home button{min-height:118px;border-radius:var(--r);background:var(--panel);padding:12px 8px 10px;display:grid;justify-items:center;align-content:space-between;gap:6px;font-weight:700;font-size:17px;box-shadow:0 5px 0 var(--shadow);transition:transform .1s}
 .home button:active{transform:translateY(4px)}
 .home svg{height:62px;width:84px;overflow:visible}
+
+.evening{width:100%;display:grid;gap:2px;padding:11px 16px;border-radius:var(--r);background:var(--btn);color:var(--btnink);box-shadow:0 5px 0 var(--btnd);text-decoration:none;text-align:center;line-height:1.25}
+.evening b{font:400 24px/1.1 var(--title)}.evening span{font-size:14px;font-weight:700}
+.evening:active{transform:translateY(4px);box-shadow:0 1px 0 var(--btnd)}
 
 /* cards */
 .deck{width:min(250px,66vw);aspect-ratio:5/7;position:relative;transform:rotateX(16deg)}
@@ -257,6 +261,7 @@ const screens = {
       <div class="seg levels" role="group" aria-label="רמה">${Object.entries(LEVELS).map(([k, v]) => `<button data-level="${k}" aria-pressed="${k === level}">${chip(k)}${v.name}</button>`).join('')}</div>
       <p class="fine" id="about" aria-live="polite">${LEVELS[level].about}</p>
       <button class="who" data-players><span></span><b></b></button>
+      <a class="evening" href="evening.html"><b>ערב מודרך</b><span>ערב שלם לשניים, מתחילתו ועד סופו. מגיל 18</span></a>
       <button class="stage hero" data-go="dice" aria-label="${GAMES.dice}">${dieHTML()}<strong>${GAMES.dice}</strong></button>
       <div class="home">
         <button data-go="cards"><svg viewBox="0 0 84 62"><g stroke="var(--edge)"><rect x="14" y="8" width="34" height="48" rx="5" fill="var(--back)" transform="rotate(-14 31 32)"/><rect x="26" y="6" width="34" height="48" rx="5" fill="var(--obj2)"/><rect x="38" y="8" width="34" height="48" rx="5" fill="var(--obj)" transform="rotate(14 55 32)"/></g><g transform="translate(45 19) rotate(14) scale(.44)" fill="var(--mark)">${HEART}</g></svg>${GAMES.cards}</button>
@@ -264,7 +269,7 @@ const screens = {
         <button data-go="slot"><svg viewBox="0 0 84 62"><rect x="12" y="6" width="54" height="52" rx="11" fill="var(--btn)"/><rect x="19" y="18" width="19" height="26" rx="3" fill="var(--obj)"/><rect x="41" y="18" width="19" height="26" rx="3" fill="var(--obj)"/><g fill="var(--mark)"><g transform="translate(20.500 23) scale(.33)">${HEART}</g><g transform="translate(42.500 23) scale(.33)">${HEART}</g></g><path d="M69 38V16" stroke="var(--soft)" stroke-width="5"/><circle cx="69" cy="13" r="7" fill="var(--mark)"/></svg>${GAMES.slot}</button>
         <button data-go="pick"><svg viewBox="0 0 84 62"><rect x="8" y="6" width="42" height="26" rx="7" fill="var(--obj)" stroke="var(--edge)"/><rect x="38" y="34" width="42" height="26" rx="7" fill="var(--mark2)" transform="rotate(16 59 47)"/><path d="m20 19 6 6 12-13" fill="none" stroke="var(--mark)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>${GAMES.pick}</button>
       </div>
-      <footer><a href="https://gilt73.github.io/GT-AI-Studio/" target="_blank" rel="noopener"><img src="GT_logo.png?v=2.0.6" alt="">G.T AI Studio</a><br>גרסה ${VERSION}</footer>`;
+      <footer><a href="https://gilt73.github.io/GT-AI-Studio/" target="_blank" rel="noopener"><img src="GT_logo.png?v=2.1.0" alt="">G.T AI Studio</a><br>גרסה ${VERSION}</footer>`;
     showPlayers();
     // the die turns slowly so its sides show; it is the only thing moving here
     const spin = $('.spin'); let id, t0;
@@ -531,6 +536,6 @@ async function start() {
 start();
 }
 </script>
-<!-- increment_version.ps1 reads the version here --><div hidden><span id="app-version">2.0.6</span></div>
+<!-- increment_version.ps1 reads the version here --><div hidden><span id="app-version">2.1.0</span></div>
 </body>
 </html>

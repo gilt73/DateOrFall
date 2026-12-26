@@ -15,4 +15,10 @@ $content = $content -replace '(<meta name="app-version" content=")\d+\.\d+\.\d+(
 $content = $content -replace '(\.(?:webp|png)\?v=)\d+\.\d+\.\d+', "`${1}$newVersion"
 
 [System.IO.File]::WriteAllText($file, $content, $utf8)
+$evening = Join-Path $PSScriptRoot 'evening.html'
+$page = [System.IO.File]::ReadAllText($evening, $utf8)
+$page = $page -replace '(<meta name="app-version" content=")\d+\.\d+\.\d+(")', "`${1}$newVersion`${2}"
+$page = $page -replace '(\.(?:webp|png)\?v=)\d+\.\d+\.\d+', "`${1}$newVersion"
+[System.IO.File]::WriteAllText($evening, $page, $utf8)
+
 Write-Host "Version updated to $newVersion" -ForegroundColor Green

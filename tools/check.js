@@ -89,8 +89,8 @@ check('content: [שם] exactly where personalized is true', fail => {
   content().this_or_that.forEach((p, i) => { if ((p.opt1 + p.opt2).includes('[שם]')) fail(`this_or_that #${i + 1}: this game does not fill in [שם]`); });
 });
 
-const scripts = f => [...read(f).matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map(m => m[1]);
-for (const f of ['index.html', 'admin.html']) check(`code: scripts in ${f} parse`, fail => {
+const scripts = f => [...read(f).matchAll(/<script\b(?![^>]*application\/json)[^>]*>([\s\S]*?)<\/script>/gi)].map(m => m[1]);
+for (const f of ['index.html', 'admin.html', 'evening.html']) check(`code: scripts in ${f} parse`, fail => {
   const list = scripts(f);
   if (!list.length) fail('no script found');
   list.forEach(code => new vm.Script(code, { filename: f }));
@@ -109,6 +109,17 @@ check('code: LEVELS in index.html matches INCLUDES in admin.html', fail => {
   if (Object.keys(game).sort().join() !== [...LEVELS].sort().join()) fail(`levels are ${Object.keys(game)}; update tools/check.js too`);
 });
 
+check('evening: content has no slash forms and no repeated text', fail => {
+  const c = JSON.parse(read('evening.html').match(/<script type="application\/json" id="content">([\s\S]*?)<\/script>/)[1]);
+  const seen = new Set();
+  for (const [kind, list] of Object.entries(c)) for (const x of list) {
+    const text = JSON.stringify(x);
+    if (SLASH.test(Array.isArray(x) ? x.join(' ') : x)) fail(`${kind}: ${text}`);
+    if (seen.has(kind + text)) fail(`${kind} repeats ${text}`);
+    seen.add(kind + text);
+  }
+});
+
 check('version: the same everywhere', fail => {
   const html = read('index.html');
   const version = html.match(/<meta name="app-version" content="([^"]+)"/)?.[1];
@@ -117,6 +128,9 @@ check('version: the same everywhere', fail => {
   if (span !== version) fail(`app-version span is ${span}, meta is ${version}`);
   for (const [, file, v] of html.matchAll(/([\w.-]+\.(?:webp|png))\?v=([\d.]+)/g)) if (v !== version) fail(`${file}?v=${v}, expected ${version}`);
   for (const [, file] of html.matchAll(/(?:src|href)="([\w.-]+\.(?:webp|png))"/g)) fail(`${file} is loaded without ?v=`);
+  const evening = read('evening.html');
+  if (evening.match(/<meta name="app-version" content="([^"]+)"/)?.[1] !== version) fail(`evening.html is not version ${version}`);
+  for (const [, file, v] of evening.matchAll(/([\w.-]+\.(?:webp|png))\?v=([\d.]+)/g)) if (v !== version) fail(`evening.html: ${file}?v=${v}, expected ${version}`);
   const log = read('CHANGELOG.md').match(/^## (\d+\.\d+\.\d+)/m)?.[1];
   if (log !== version) fail(`newest CHANGELOG.md entry is ${log}, app is ${version}`);
 });

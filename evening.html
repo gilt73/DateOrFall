@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>דייט או חובה: הערב המודרך</title>
+<meta name="app-version" content="2.1.0">
+<meta name="theme-color" content="#5c1024">
+<link rel="icon" type="image/png" href="icon.png?v=2.1.0">
+<link rel="apple-touch-icon" href="icon.png?v=2.1.0">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@500;700;800&family=Suez+One&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#fff3e2;--soft:#ecc9bc;--obj:#f5e8d0;--obj2:#d8bf97;--edge:#b99c6e;--dark:#2b0a12;--red:#7a1329;--green:#1f5a4c;--gold:#e0a93e;--goldd:#9a6a17;--panel:#3d0a19;--line:#a5505f;--shadow:#19020a;--hot:0;
+--title:"Suez One",serif;--body:Assistant,Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:#2f0713;color:var(--ink);font:500 17px/1.45 var(--body);overflow-x:clip;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+/* the room warms up as the evening goes on */
+body::before,body::after{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 50% 36%,#8d2136 0,#5c1024 42%,#2f0713 100%)}
+body::after{background:radial-gradient(circle at 50% 100%,#f0762a 0,#b8261f 38%,#4a0914 100%);opacity:calc(var(--hot)*.75);transition:opacity 1.6s}
+h1,h2,p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}h1:focus,h2:focus{outline:0}
+#main{max-width:460px;min-height:100dvh;margin:auto;padding:calc(10px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
+h1{font:400 clamp(46px,15vw,64px)/.95 var(--title)}
+h2{font:400 30px/1.12 var(--title);text-wrap:balance}
+.big{font-size:clamp(34px,10vw,42px)}
+.grow{flex:1;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+.fine{color:var(--soft);font-size:16px;text-wrap:balance}
+.go{min-height:58px;padding:0 30px;border-radius:18px;background:var(--gold);color:#33090f;font:700 20px var(--body);box-shadow:0 6px 0 var(--goldd);transition:transform .08s,box-shadow .08s}
+.go:active{transform:translateY(5px);box-shadow:0 1px 0 var(--goldd)}
+.go:disabled{opacity:.5;cursor:default}
+.ghost{min-height:58px;padding:0 20px;border-radius:18px;border:2px solid var(--line);font-weight:700}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;width:100%;margin-bottom:6px}
+.row .go{flex:1 1 auto;max-width:320px}
+
+.top{width:100%;display:flex;gap:10px;align-items:center}.top .path{flex:1}
+.back{flex:none;width:44px;height:48px;border-radius:14px;display:grid;place-items:center;color:var(--obj)}.back svg{width:26px}
+.chip{flex:none}
+.chip{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:var(--gold);background:radial-gradient(circle,var(--red) 0 56%,var(--obj) 57% 61%,transparent 62%),repeating-conic-gradient(from -15deg,var(--obj) 0 30deg,var(--red) 30deg 60deg);box-shadow:0 4px 0 #0005,0 9px 14px #0008}
+.chip svg{width:22px}
+.path{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.path i{height:9px;border-radius:9px;background:#0006;overflow:hidden}
+.path i::before{content:"";display:block;height:100%;width:var(--w);border-radius:9px;background:var(--gold);transition:width .5s}
+.pts{display:grid;font-size:15px;line-height:1.25;text-align:end;font-weight:700}
+.pts span{max-width:110px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pts .on{color:var(--gold)}
+
+/* the host */
+.host{overflow:visible;filter:drop-shadow(0 10px 8px #0007)}
+.host .body{transform-origin:80px 176px;animation:sway 3.2s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(3deg) scaleY(.985)}}
+.pop{animation:pop .5s cubic-bezier(.2,1.7,.4,1)}
+@keyframes pop{0%{transform:translateY(26px) scale(.8)}}
+.talk{width:100%;display:grid;grid-template-columns:84px 1fr;gap:12px;align-items:end;text-align:start}
+.talk .host{width:84px}
+.bub{position:relative;background:var(--obj);color:var(--dark);border-radius:20px;padding:12px 16px;font-weight:700;font-size:18px;line-height:1.32;margin-bottom:12px;box-shadow:0 6px 0 var(--edge)}
+.bub::before{content:"";position:absolute;right:-9px;bottom:16px;border:9px solid transparent;border-right:0;border-left-color:var(--obj)}
+.solo{text-align:center;margin:0;max-width:360px}
+.solo::before{right:calc(50% - 10px);bottom:-10px;border:10px solid transparent;border-bottom:0;border-top-color:var(--edge)}
+
+form,.list{width:100%;display:grid;gap:14px;text-align:start}
+label{display:grid;gap:6px;font-weight:700}
+input{width:100%;min-height:50px;padding:0 14px;border-radius:14px;border:2px solid var(--line);background:#240510;color:var(--ink);font:inherit;font-size:18px}
+input::placeholder{color:#c08f95}
+fieldset{border:0;margin:0;padding:0}legend{padding:0;font-weight:700;margin-bottom:6px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg button,.opt{min-height:50px;border-radius:14px;border:2px solid var(--line);font-weight:700;padding:6px 12px}
+[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#33090f}
+.list{gap:8px}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:start;background:#0003;line-height:1.25;width:100%}
+.opt[aria-pressed=true]{background:var(--gold)}
+.opt::after{content:"לא הערב";flex:none;font-size:15px;font-weight:500;opacity:.85}
+.opt[aria-pressed=true]::after{content:"בסדר";font-weight:800;opacity:1}
+.wish .opt::after{content:""}
+
+/* cards */
+.stage{flex:1;width:100%;min-height:250px;display:grid;place-items:center;perspective:1000px}
+.card{width:min(300px,78vw);min-height:min(380px,48dvh);position:relative;transform-style:preserve-3d;display:grid;animation:deal .62s cubic-bezier(.2,.9,.3,1) both}
+@keyframes deal{0%{transform:translateY(60px) rotateX(16deg) rotateY(180deg)}50%{transform:translateY(-26px) rotateX(16deg) rotateY(80deg)}100%{transform:rotateX(8deg)}}
+.f{grid-area:1/1;border-radius:20px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-items:center;padding:52px 22px 26px}
+.fr{position:relative;background:linear-gradient(160deg,var(--obj),var(--obj2));color:var(--dark);font-weight:800;font-size:24px;line-height:1.32;box-shadow:0 9px 0 var(--edge),0 24px 26px #0007;text-wrap:balance}
+.fr b{position:absolute;top:14px;right:18px;font:400 21px var(--title);color:var(--red)}.fr b.g{color:var(--green)}
+.fr em{position:absolute;top:16px;left:18px;font-style:normal;font-size:16px;color:#5b3a2a}
+.bk{transform:rotateY(180deg);border:8px solid var(--obj);background:repeating-linear-gradient(45deg,transparent 0 12px,#e0a93e44 12px 14px),repeating-linear-gradient(-45deg,transparent 0 12px,#e0a93e44 12px 14px),var(--green)}
+.two{display:grid;gap:20px;width:100%;perspective:900px}
+.tile{min-height:clamp(112px,19dvh,160px);border-radius:24px;border:7px solid var(--obj);background:var(--red);box-shadow:0 12px 0 var(--edge),0 24px 22px #0007;font:400 30px/1.1 var(--title);padding:12px;transform:rotateX(14deg);transition:transform .15s}
+.tile:active{transform:rotateX(14deg) translateY(9px)}
+.tile small{display:block;font:500 17px/1.3 var(--body);margin-top:4px}
+.tile+.tile{background:var(--green)}.tile+.tile+.tile{background:#d0461d}
+.three{gap:16px}.three .tile{min-height:clamp(88px,14dvh,122px);font-size:27px}
+.hit{outline:5px solid var(--gold);outline-offset:4px}
+.count{font:400 150px/1 var(--title);color:var(--gold)}
+.pop2{animation:pop .3s cubic-bezier(.2,1.7,.4,1)}
+
+.bottle{height:min(36dvh,320px);min-height:190px;overflow:visible;transform-origin:50% 100%}
+.drop{position:absolute;left:50%;top:50%;width:12px;height:12px;border-radius:50%;background:#fff6d8;pointer-events:none}
+.stage.b{position:relative;min-height:200px}
+/* every station has its own object: a bar mat, cards, a bottle, casino chips */
+.dare .fr{background:linear-gradient(160deg,#2a7463,var(--green));color:var(--ink);border:7px solid var(--obj)}.dare .fr b{color:var(--gold)}.dare .fr em{color:var(--obj)}
+.truth .bk{background-color:var(--red)}
+.mat,.bet{width:min(310px,82vw,46dvh);min-height:0;aspect-ratio:1;animation:slide .5s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes slide{0%{transform:translate(90vw,-40px) rotate(60deg)}}
+.mat .fr{border-radius:30px;transform:rotate(-2.5deg);padding:62px 34px 44px;background:var(--obj)}
+.mat .fr::before{content:"";position:absolute;inset:11px;border:3px solid var(--red);border-radius:21px}
+.mat .fr::after{content:"";position:absolute;width:74%;aspect-ratio:1;border-radius:50%;border:9px solid #a8734426;left:-7%;bottom:-5%}
+.mat .fr b{top:28px;right:0;left:0}.mat .fr em{top:auto;bottom:24px;right:0;left:0}
+.bet{width:min(330px,88vw,50dvh);--c:var(--red);animation-name:toss}.h2{--c:var(--green)}.h3{--c:#c8401a}
+@keyframes toss{0%{transform:translateY(-70vh) rotate(-200deg)}70%{transform:translateY(8px) rotate(8deg)}}
+.bet .fr,.stake i{border-radius:50%;background:radial-gradient(circle closest-side,var(--obj) 0 78%,var(--c) 78.500% 83%,transparent 83.500%),repeating-conic-gradient(from -15deg,var(--obj) 0 30deg,var(--c) 30deg 60deg)}
+.bet .fr{padding:20% 16%;font-size:clamp(19px,5.700vw,22px);line-height:1.25;box-shadow:0 10px 0 var(--edge),0 26px 28px #0008}
+.bet .fr b{top:13.500%;right:0;left:0;color:var(--c)}.bet .fr em{top:auto;bottom:13%;right:0;left:0}
+.bets{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;max-width:390px}
+.stake{--c:var(--red);transition:transform .12s}.stake.h2{--c:var(--green)}.stake.h3{--c:#c8401a}
+.stake i{width:100%;aspect-ratio:1;display:grid;place-items:center;font:400 23px/1 var(--title);color:var(--dark);box-shadow:0 7px 0 var(--edge),0 16px 18px #0007}
+.stake:active{transform:translateY(6px)}
+.ans{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;margin-bottom:6px}.ans button{min-height:64px;padding:4px 6px;border-radius:18px;background:var(--obj);color:var(--dark);font-weight:800;line-height:1.2;box-shadow:0 6px 0 var(--edge)}
+.ans button:active{transform:translateY(5px);box-shadow:0 1px 0 var(--edge)}
+.rib{background:var(--gold);color:#33090f;border-radius:99px;padding:6px 18px;font-weight:800;box-shadow:0 5px 0 var(--goldd);animation:pop .5s cubic-bezier(.2,1.7,.4,1)}
+#toast{position:fixed;inset:calc(66px + env(safe-area-inset-top)) 16px auto;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:var(--obj);color:var(--dark);border-radius:14px;padding:10px 18px;font-weight:800;box-shadow:0 5px 0 var(--edge);pointer-events:none;z-index:9;transition:opacity .3s}#toast:empty{opacity:0;padding:0}
+/* envelopes */
+.env{position:relative;width:min(300px,80vw);aspect-ratio:3/2;border-radius:12px;background:var(--obj2);box-shadow:0 12px 0 var(--edge),0 26px 26px #0007;perspective:800px;margin-top:20px}
+.env::after{content:"";position:absolute;inset:0;border-radius:12px;background:linear-gradient(33.7deg,var(--obj) 50%,transparent 50.300%),linear-gradient(-33.7deg,var(--obj) 50%,transparent 50.300%);z-index:2}
+.env i{position:absolute;inset:0 0 38%;background:#e6cfa8;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;z-index:3;transition:transform .6s .1s,z-index 0s .4s}
+.env u{position:absolute;left:calc(50% - 32px);top:44%;width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d8344c,var(--red));z-index:4;display:grid;place-items:center;text-decoration:none;font:400 28px var(--title);box-shadow:0 4px 8px #0006;transition:opacity .3s}
+.env p{position:absolute;inset:6% 6% 10%;background:#fffaf0;color:var(--dark);border-radius:8px;padding:12px;font-weight:800;font-size:21px;line-height:1.25;display:grid;align-content:start;justify-items:center;z-index:1;transition:transform .8s .6s cubic-bezier(.2,1.2,.4,1)}
+.env.open{margin-top:120px}.env.open i{transform:rotateX(180deg);z-index:0}.env.open u{opacity:0}.env.open p{transform:translateY(-62%)}
+.shot{width:min(300px,76vw);border-radius:18px;box-shadow:0 20px 40px #000a}
+dialog{width:min(380px,calc(100% - 32px));border:0;border-radius:24px;padding:24px 20px;background:var(--panel);color:var(--ink);text-align:center;box-shadow:0 0 0 2px var(--line),0 30px 60px #000}
+dialog::backdrop{background:#14020acc}dialog .go,dialog .ghost{width:100%;margin-top:14px}
+@media(max-height:680px){#main{gap:12px}.stage{min-height:220px}.card{min-height:min(300px,44dvh)}.f{padding:48px 20px 20px}.fr{font-size:22px}.mat,.bet{min-height:0}.grow{gap:12px}.rib{padding:3px 16px}.tile{min-height:96px}.two{gap:18px}.solo+.host{height:150px}h1+.fine{font-size:15px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+a.back{color:inherit;display:inline-block;padding:12px 16px}
+</style>
+</head>
+<body>
+<main id="main"></main>
+<div id="toast" role="status"></div>
+<dialog id="quit" aria-labelledby="qt"><form method="dialog" style="display:block;text-align:center"><h2 id="qt">לעצור את הערב?</h2><p class="fine">הערב נשמר בטלפון הזה, ואפשר להמשיך אותו עד מחר.</p><button class="go" value="stay">ממשיכים לשחק</button><button class="ghost" value="leave">יציאה</button></form></dialog>
+
+<!-- Content. r: b = everyone, d = first date, c = couple. t: a topic both players must allow. h: heat 1-3.
+     The person opposite the player reads aloud, so "me" is the reader. -->
+<script type="application/json" id="content">
+{"who":[
+["b","מי משנינו יפספס טיסה, למרות שהגיע לשדה שלוש שעות לפני?"],["b","מי משנינו ישרוד יותר זמן על אי בודד?"],["b","מי משנינו יתחיל לדבר עם זרים בתור לסופר?"],["b","מי משנינו ישכח איפה חנה?"],["b","מי משנינו יבכה ראשון בסרט של דיסני?"],["b","מי משנינו יגנוב צ'יפס מהצלחת של השני?"],["b","מי משנינו יזמין את המנה הכי מוזרה בתפריט?"],
+["d","מי משנינו התרגש יותר לפני שנפגשנו?"],["d","מי משנינו החליף יותר בגדים לפני הדייט הזה?"],["d","מי משנינו כבר סיפר לחברים על הערב הזה?"],
+["c","מי משנינו אומר \"אני עוד חמש דקות מוכן\" ומשקר?"],["c","מי משנינו מוותר ראשון אחרי ריב?"],["c","מי משנינו תופס יותר מקום במיטה?"],["c","מי משנינו התאהב ראשון?"]],
+"pairs":[["חומוס","סושי"],["זריחה בים","לישון עד הצהריים"],["קריוקי מול כולם","לרקוד על השולחן"],["שנה בלי מתוק","שנה בלי נטפליקס"],["טיול עם תיק גב","מלון עם חלוק"],["לדעת מה כולם חושבים עליך","לא לדעת לעולם"],["ארוחת בוקר ענקית","ארוחת ערב מאוחרת"],["לריב ולגמור עם זה","לשתוק עד שזה עובר"],["הודעה קולית","לכתוב הכול"],["מסיבה של מאה איש","ארבעה חברים ויין"]],
+"truth":[
+["b","",1,"איזה שקר קטן סיפרת השבוע?"],["b","",1,"מה הדבר הכי ספונטני שעשית בחיים?"],["b","",1,"איזה הרגל שלך מביך אותך, אבל אין סיכוי להפסיק?"],["b","",1,"על מה בזבזת הכי הרבה כסף בלי להתחרט?"],["b","",1,"מה החיפוש האחרון שלך בגוגל שלא היה בא לך שאראה?"],["b","",2,"ממה קשה לך להודות שאכפת לך?"],["b","",2,"מה הדבר שאנשים הכי טועים לגביך?"],["b","",2,"מתי בפעם האחרונה התרגשת באמת?"],["b","",2,"איזו מחמאה קיבלת פעם ועוד זכורה לך?"],
+["d","",1,"מה חשבת בשנייה הראשונה שראית אותי?"],["d","",2,"מה היה גורם לך לרצות עוד דייט איתי?"],["d","",2,"איזה דבר עליך חשוב לך שאדע כבר עכשיו?"],["d","",1,"מה הנורה האדומה הכי מצחיקה שראית בדייט?"],["d","",1,"מה סיפרת לחברים על הדייט הזה?"],
+["c","",1,"איזה דבר קטן שאני עושה תמיד מצחיק אותך?"],["c","",2,"מתי הרגשת שאנחנו צוות מנצח?"],["c","",2,"מה חסר לך שהיינו עושים פעם?"],["c","",2,"על מה מגיעה לי ממך תודה שעוד לא אמרת?"],["c","",1,"איזו מתנה ממני קיבלת בחיוך, ובפנים חשבת אחרת?"],
+["b","talk",2,"מה הכי מושך אותך בי הערב?"],["b","talk",2,"איזה מבט שלי עובד עליך?"],["b","talk",2,"איפה הכי נעים לך שנוגעים בך?"],["c","talk",3,"איזו פנטזיה עוד לא סיפרת לי עליה?"],["c","talk",3,"איזה לילה שלנו היה בא לך לשחזר?"],["c","talk",3,"מה בא לך שאעשה לאט יותר?"],["d","talk",3,"אם היינו לבד עכשיו, מה היה קורה?"]],
+"dare":[
+["b","",1,"לספר לי בדיחה בפנים רציניות לגמרי. צחקת? מתחילים מחדש."],["b","",1,"להמציא לנו לחיצת יד סודית וללמד אותי אותה."],["b","",1,"לתאר אותי כאילו מכרת אותי עכשיו במודעה ביד שנייה."],["b","",2,"להסתכל לי בעיניים חצי דקה. אסור לדבר, מותר לחייך."],["b","",2,"לתת לי שלוש מחמאות. אף אחת מהן לא על המראה."],["b","",1,"לחקות אותי מזמין אוכל במסעדה."],["b","",2,"להרים כוסית לכבודנו עם נאום של חצי דקה."],
+["d","",1,"לנחש שלושה דברים עליי. על כל טעות מגיע לי סיפור ממך."],["d","",2,"להציג אותי בקול, כאילו זכיתי עכשיו באוסקר."],["c","",1,"לחקות אותי כשאני בעצבים."],["c","",2,"להמחיז בשלושים שניות איך הכרנו."],
+["b","loud",1,"לשדר כל מה שקורה סביבנו כמו שדרן כדורגל, דקה שלמה."],["b","loud",2,"לקום ולהכריז בקול: \"זה הערב הכי טוב שהיה לי השנה!\""],["b","loud",2,"לשיר לי פזמון שלם, עם תנועות ידיים."],
+["b","phone",1,"להראות לי את התמונה הכי מצחיקה שיש לך בטלפון."],["b","phone",2,"לשלוח לי הודעה קולית עם משהו שקשה להגיד פנים אל פנים."],["b","phone",1,"לצלם אותנו בסלפי עם הפרצוף הכי מכוער שלנו."],
+["b","touch",2,"להזמין אותי לריקוד צמוד עד סוף השיר."],["b","touch",2,"לכתוב לי באצבע מילה על כף היד. אם ניחשתי, הצלחת."],["b","touch",2,"לעשות לי מסאז' בכתפיים במשך דקה."],["c","touch",3,"להעביר לי אצבע לאט מהעורף עד סוף הגב."],
+["b","kiss",2,"לתת לי נשיקה במקום לא צפוי בפנים."],["b","kiss",3,"לנשק אותי כאילו השדה תעופה מתרוקן והטיסה יוצאת עכשיו."],["c","kiss",3,"לנשק אותי לאט בצוואר, עשר שניות."],
+["c","strip",3,"להוריד פריט לבוש אחד. הבחירה שלך."],["c","strip",3,"לתת לי להוריד לך פריט לבוש אחד."]],
+"timer":[
+["b","","להגיד חמש חיות שמתחילות באות כ'."],["b","","לספור לאחור מ-50 בקפיצות של 7."],["b","","לגרום לי לצחוק בלי לגעת בי."],["b","","להגיד עשר מילים שמתחרזות עם \"אהבה\"."],["b","","למצוא שלושה דברים אדומים ולהצביע עליהם."],["b","","להגיד \"שרה שרה שיר שמח\" חמש פעמים בלי לטעות."],
+["d","","לזכור חמישה דברים שסיפרתי לך הערב."],["c","","להגיד חמישה מקומות שהיינו בהם ביחד."],["c","","להגיד את שלושת המאכלים האהובים עליי."],
+["b","phone","למצוא בטלפון תמונה של חיה ולהראות לי."],["b","kiss","לתת לי שלוש נשיקות בשלושה מקומות בפנים."],["b","touch","לגרום לי לעצום עיניים מרוב נעימות."]],
+"finale":[
+["b","",1,"לבחור שיר שמתאים לערב הזה, ולהסביר למה דווקא הוא."],["b","",1,"לסכם את הערב בשלוש מילים."],["b","",1,"לבחור לי כינוי חדש, שיישאר איתי עד סוף הערב."],["b","",1,"להצדיע לי ולהגיד למה מגיעה לי מדליה."],
+["b","",2,"להגיד לי משהו שלמדת עליי הערב והפתיע אותך."],["b","",2,"לספר לי על רגע שבו הכי פחדת, ומה עשית."],["b","",2,"להשלים את המשפט: \"לידך אני מרגיש או מרגישה...\""],["b","",2,"לספר לי איזה חלום ויתרת עליו, ולמה."],
+["b","",3,"להגיד לי משהו שהיה לך קשה להגיד עד הרגע הזה."],["b","",3,"להסתכל לי בעיניים דקה שלמה בלי לדבר. מי שצוחק מתחיל מחדש."],["b","",3,"לבקש ממני משהו אחד שחשוב לך באמת."],["b","",3,"להגיד לי מה מפחיד אותך בינינו, ומה מרגש."],
+["b","touch",2,"לרקוד איתי ריקוד איטי בלי מוזיקה, חצי דקה."],["b","touch",3,"להניח לי יד על הלב ולהישאר ככה עשר נשימות."],["b","kiss",2,"לתת לי נשיקה על כף היד, כמו בסרט ישן."],["b","kiss",3,"להתקרב אליי עד שהשפתיים כמעט נוגעות. מה שקורה אחר כך, עליכם."],["b","kiss",3,"לתת לי את הנשיקה שתיזכר מהערב הזה."],
+["b","talk",3,"ללחוש לי באוזן מה בא לך שיקרה אחרי המשחק."],["c","strip",3,"להוריד לי פריט לבוש אחד, בלי להשתמש בידיים."]],
+"wish":["בדייט הבא אני מחליט לאן יוצאים","קינוח על חשבונך, עוד הערב","שיר בביצוע שלך, מההתחלה עד הסוף","יום שלם שבו אני תמיד צודק"]}
+</script>
+<script>
+{
+const C = JSON.parse(document.getElementById('content').textContent);
+const main = document.getElementById('main'), $ = s => main.querySelector(s), $$ = s => [...main.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt()};`);
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+// Luck comes from a saved seed, so the same answers always rebuild the same evening.
+let luck = Math.random, said = new Set();
+const seeded = a => () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const pick = a => a[Math.floor(luck() * a.length)];
+const say = a => { let left = a.filter(x => !said.has(x)); if (!left.length) { a.forEach(x => said.delete(x)); left = a; } const x = pick(left); said.add(x); return x; };   // a line returns only after all the others
+const pause = ms => new Promise(r => setTimeout(r, ms));
+const mem = { get: k => { try { return localStorage.getItem(k) || ''; } catch { return ''; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} }, del: k => { try { localStorage.removeItem(k); } catch {} },
+  read: k => { try { return JSON.parse(mem.get(k)); } catch { return null; } } };
+const TOPICS = { touch: 'מגע קל: ריקוד, מסאז\', יד על הכתף', kiss: 'נשיקות', talk: 'שאלות על משיכה וסקס', strip: 'להוריד פריט לבוש', phone: 'תמונות והודעות מהטלפון', loud: 'לעשות מעצמי צחוק מול אנשים' };
+const STATIONS = [['שוברים את הקרח', 'מצביעים, מנחשים וצוחקים אחד על השני.'], ['אמת או חובה', 'כל תור בוחרים: לגלות משהו או לעשות משהו.'], ['לפני שהפקק עף', 'משימה אחת, 20 שניות, ואני על הבקבוק.'], ['הרגע שלכם', 'בוחרים מה נעים עכשיו. כל בחירה שווה אותן נקודות.']];
+
+// ── sound and touch ──
+let ac, quiet = false;
+function knock(freq = 320, len = .08, vol = .16) {
+  if (quiet) return;
+  try {
+    ac ||= new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume();
+    const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime;
+    o.type = 'triangle'; o.frequency.setValueAtTime(freq, t); o.frequency.exponentialRampToValueAtTime(freq * .5, t + len);
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + len);
+    o.connect(g).connect(ac.destination); o.start(); o.stop(t + len);
+  } catch {}
+}
+const win = () => [392, 494, 587, 784].forEach((f, i) => setTimeout(knock, i * 90, f, .22, .16));
+const buzz = p => { if (!quiet) try { navigator.vibrate?.(p); } catch {} };
+
+// ── the host: a champagne cork wearing its own cap ──
+const FACE = {
+  hi: ['M62 142q18 20 36 0Z', -2, 0, 0], sly: ['M66 146q16 8 30-6', -2, -9, 5], wow: ['M70 146a10 12 0 1 0 20 0 10 12 0 1 0-20 0Z', -10, -10, 0],
+  aww: ['M66 142q14 12 28 0', -4, -4, 0], shh: ['M74 146h12', 0, 0, -4], sad: ['M66 150q14-12 28 0', 3, 3, 0]
+};
+const host = (mood = 'hi', h = 0) => { const [m, a, b, look] = FACE[mood], open = /Z$/.test(m);
+  const eye = x => mood === 'aww' ? `<path d="M${x - 9} 120q9-12 18 0" fill="none" stroke="#2b0a12" stroke-width="5" stroke-linecap="round"/>` : `<circle cx="${x}" cy="118" r="11.500" fill="#fff"/><circle cx="${x + look}" cy="119" r="5.500" fill="#2b0a12"/>`;
+  return `<svg class="host pop" viewBox="0 0 160 190" ${h ? `height="${h}"` : ''} role="img" aria-label="המנחה, פקק של שמפניה"><g class="body">
+  <g fill="none" stroke="#b98a55" stroke-width="9" stroke-linecap="round"><path d="${mood === 'shh' ? 'M126 142q22-2 6-24' : mood === 'wow' ? 'M124 138q26-14 20-44' : 'M126 142q22 6 20 26'}"/><path d="${mood === 'hi' || mood === 'wow' ? 'M36 138Q10 124 16 94' : 'M34 142q-22 6-18 26'}"/></g>
+  <path d="M48 58h64l-3 40c0 22 21 38 18 68-24 13-70 13-94 0-3-30 18-46 18-68Z" fill="#d9ab72"/><path d="M96 58h16l-3 40c0 22 21 38 18 68-8 4-18 7-29 9 12-32-3-50-2-77Z" fill="#b98a55" opacity=".6"/>
+  <g fill="#a87440"><circle cx="54" cy="158" r="3"/><circle cx="110" cy="162" r="2.500"/><circle cx="62" cy="88" r="2"/><circle cx="92" cy="166" r="2"/><circle cx="103" cy="96" r="2.500"/></g>
+  <path d="M42 56c0-30 76-30 76 0 0 11-76 11-76 0Z" fill="#e0a93e"/><path d="M52 47c4-12 28-15 40-12" fill="none" stroke="#fff3c9" stroke-width="5" stroke-linecap="round"/>
+  <path d="M48 60l6 34h52l6-34M80 64v30M50 94q30 9 60 0" fill="none" stroke="#8b8b98" stroke-width="3"/>
+  ${eye(63)}${eye(97)}
+  <g stroke="#5a3218" stroke-width="5" stroke-linecap="round"><path d="M53 ${103 + a}l18 ${mood === 'sad' ? -4 : 1}"/><path d="M89 ${104 + b}l18 ${mood === 'sad' ? 4 : -1}"/></g>
+  <path d="${m}" fill="${open ? '#7a1329' : 'none'}" stroke="#2b0a12" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></svg>`; };
+const talk = (line, mood = 'hi') => `<div class="talk">${host(mood)}<p class="bub" aria-live="polite">${line}</p></div>`;
+const big = (line, mood = 'hi') => `<p class="bub solo">${line}</p>${host(mood, 200)}`;
+
+// ── one screen at a time: draw it, then wait for a button ──
+// During the evening every answer goes into `log`. Undo and resume run the evening again on that log.
+let clean = () => {}, log = null, pos = 0, lock = 0, seed = 0, drawn = 0;
+const VER = document.getElementById('content').textContent.length + '-3', DAY = 864e5;
+const save = () => mem.set('eve_save', JSON.stringify({ v: VER, t: Date.now(), rel, long, seed, log, p: P.map(p => ({ name: p.name, ok: [...p.ok], wish: p.wish })) }));
+const saved = () => { const x = mem.read('eve_save'); if (x && Date.now() - x.t < DAY && x.p?.length === 2 && x.p.every(p => p.name && p.wish && Array.isArray(p.ok))) return x.v === VER ? x : { ...x, log: [], seed: Math.random() * 2 ** 32 | 0, older: true }; mem.del('eve_save'); return null; };
+const seal = () => { lock = pos; };                       // something was revealed: no way back past here
+const undoAt = () => { for (let j = pos - 1; j >= lock; j--) if (log?.[j] !== 'ok') return j; return -1; };
+const ask = (html, after) => log && pos < log.length ? Promise.resolve(log[pos++]) : new Promise(done => {
+  clean(); clean = () => {}; quiet = false; main.innerHTML = html; scrollTo(0, 0); main.querySelector('h1,h2')?.focus({ preventScroll: true });
+  if (log) save();
+  let over = false; drawn = performance.now();
+  const end = (v = 'ok') => { if (over) return; over = true; clean(); clean = () => {}; if (log) { log.push(v); pos = log.length; } done(v); };
+  main.onclick = e => { const b = e.target.closest('[data-v]'); if (!b || b.disabled || e.detail && performance.now() - drawn < 280) return; knock(); buzz(8); end(b.dataset.v); };
+  after?.(end);
+});
+let toastId; const toast = t => { const el = document.getElementById('toast'); el.textContent = t; clearTimeout(toastId); toastId = setTimeout(() => { el.textContent = ''; }, 2200); };
+function undo() { const j = undoAt(); if (j < 0) return; clean(); clean = () => {}; log.length = j; evening(); toast('חזרנו צעד אחורה'); }
+const go = (t, v = 'ok') => `<button class="go" data-v="${v}">${t}</button>`;
+let P, rel, long, at, done, total, used, agree;
+const N = i => esc(P[i].name);
+const top = turn => `<div class="top"><button class="chip" data-quit aria-label="עצירת הערב"><svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M24 7 5 23.500h5.500V40a2 2 0 0 0 2 2H20V30.500a4 4 0 0 1 8 0V42h7.500a2 2 0 0 0 2-2V23.500H43Z"/></svg></button>
+  ${undoAt() < 0 ? '' : '<button class="back" data-undo aria-label="חזרה לבחירה הקודמת"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l5 5-5 5M20 10H9a5 5 0 0 0 0 10h3"/></svg></button>'}
+  <div class="path" role="img" aria-label="${at > 3 ? 'סוף הערב' : `תחנה ${at + 1} מתוך 4`}">${STATIONS.map((_, i) => `<i style="--w:${i < at ? 100 : i > at ? 0 : Math.round(done / total * 100)}%"></i>`).join('')}</div>
+  <div class="pts">${P.map((p, i) => `<span class="${i === turn ? 'on' : ''}">${N(i)} ${p.pts}</span>`).join('')}</div></div>`;
+const score = (i, n) => { P[i].pts += n; };
+
+// ── content: only topics that both players allowed ──
+const allowed = x => (x[0] === 'b' || x[0] === rel) && (!x[1] || P.every(p => p.ok.has(x[1])));
+function draw(kind, heat) {
+  const topic = !['who', 'pairs'].includes(kind), all = kind === 'pairs' ? C.pairs : C[kind].filter(topic ? allowed : x => x[0] === 'b' || x[0] === rel);
+  let left = all.filter(x => !used.has(x)); if (!left.length) { all.forEach(x => used.delete(x)); left = all; }
+  if (heat) { const gap = x => Math.abs(x[2] - heat), best = Math.min(...left.map(gap)); left = left.filter(x => gap(x) === best); }
+  const spicy = topic ? left.filter(x => x[1]) : [], own = left.filter(x => x[0] === rel);
+  const x = pick(spicy.length && luck() < .6 ? spicy : own.length && luck() < .5 ? own : left); used.add(x); return x;
+}
+const card = (look, kind, text, pts) => `<div class="stage"><div class="card ${look}">${/mat|bet/.test(look) ? '' : '<div class="f bk"></div>'}<div class="f fr"><b class="${kind === 'חובה' ? 'g' : ''}">${kind}</b><em>${pts}</em><span>${esc(text)}</span></div></div></div>`;
+const points = n => n === 1 ? 'נקודה אחת' : n === 2 ? 'שתי נקודות' : `${n} נקודות`;
+
+// ── screens ──
+async function start() {
+  log = null; luck = Math.random; document.body.style.setProperty('--hot', 0); const old = saved();
+  const v = await ask(`<div class="grow"><h1 tabindex="-1">דייט או חובה</h1>${old ? big(`${esc(old.p[0].name)} ו${esc(old.p[1].name)}, ${old.older ? 'המשחק התעדכן בינתיים. הבחירות והמעטפות שלכם שמורות, ומתחילים מהתחנה הראשונה.' : 'שמרתי לכם את המקום ליד השולחן.'}`, 'aww') : `<p class="fine" style="font-size:19px">ערב אחד, שניכם, טלפון אחד. אני כבר אנהל את השאר.</p>${host('hi', 230)}`}</div>
+    <div class="row">${old ? `${go(old.older ? 'מתחילים עם אותן מעטפות' : 'ממשיכים מאיפה שעצרנו', 'resume')}<button class="ghost" data-v="ok">ערב חדש</button>` : go('פותחים את הערב')}</div><p class="fine">מגיל 18 ומעלה</p><p class="fine"><a class="back" href="./">לכל המשחקים</a></p>`);
+  if (v !== 'resume') return setup();
+  ({ rel, long, seed, log } = old); P = old.p.map(p => ({ ...p, ok: new Set(p.ok) })); await evening();
+}
+async function setup() {
+  log = null; luck = Math.random; document.body.style.setProperty('--hot', 0); rel = mem.get('eve_rel') || 'd'; long = false;
+  const seg = (k, o, v) => `<div class="seg" data-k="${k}">${o.map(([a, t]) => `<button type="button" id="${k}-${a}" data-a="${a}" aria-pressed="${a === v}">${t}</button>`).join('')}</div>`;
+  await ask(`<form id="f"><h2 tabindex="-1" style="text-align:center">מי יושב מולי?</h2>
+    <label>שחקן או שחקנית ראשונים<input id="n0" maxlength="12" autocomplete="off" required placeholder="למשל: דנה" value="${esc(mem.get('eve_n0'))}"></label>
+    <label>ומי מולם<input id="n1" maxlength="12" autocomplete="off" required placeholder="למשל: יואב" value="${esc(mem.get('eve_n1'))}"></label>
+    <fieldset><legend>מה אתם?</legend>${seg('rel', [['d', 'בדייט'], ['c', 'כבר זוג']], rel)}</fieldset>
+    <fieldset><legend>כמה זמן יש לכם?</legend>${seg('len', [['s', 'קצר, כ-10 דקות'], ['l', 'ערב מלא, כחצי שעה']], 's')}</fieldset>
+    <button class="go">מתחילים</button></form>${talk('שמות קצרים, בבקשה. אני פקק, לא מזכירה.', 'sly')}`, done => {
+    $('#f').onclick = e => { const b = e.target.closest('[data-a]'); if (!b) return; [...b.parentNode.children].forEach(x => x.setAttribute('aria-pressed', x === b)); if (b.parentNode.dataset.k === 'rel') rel = b.dataset.a; else long = b.dataset.a === 'l'; knock(); };
+    $('#f').onsubmit = e => { e.preventDefault(); const n = [0, 1].map(i => $('#n' + i).value.trim()); if (n.some(x => !x)) return $('#n' + n.findIndex(x => !x)).focus();
+      P = n.map(name => ({ name, ok: new Set(), wish: '' })); mem.set('eve_n0', n[0]); mem.set('eve_n1', n[1]); mem.set('eve_rel', rel); done(); };
+  });
+  await ask(`<div class="grow">${big(mem.read('eve_env')?.pair === pair(P.map(p => p.name)) ? `${N(0)} ו${N(1)}, חזרתם! המעטפה הסגורה מהפעם הקודמת עדיין אצלי. עכשיו אוספים סודות חדשים.` : `${N(0)} ו${N(1)}, לפני שמתחילים יש לי שני סודות לאסוף. אחד מכל אחד.`, 'shh')}<p class="fine">כל אחד מסמן לבד מה בסדר מבחינתו, וחותם במעטפה את הפרס שלו. בסוף הערב נפתחת רק המעטפה של מי שניצח.</p></div><div class="row">${go('סקרן אותי')}</div>`);
+  for (const i of [0, 1]) await secret(i);
+  await ask(`<div class="grow"><h2 class="big" tabindex="-1">המעטפות חתומות</h2>${big('ראיתי הכול ואני לא מספר כלום. יעלו רק דברים ששניכם אישרתם, וגם מהם לא הכול. אז אל תנסו לנחש.', 'sly')}</div><div class="row">${go('יאללה, לשולחן')}</div>`);
+  log = []; seed = Math.random() * 2 ** 32 | 0; await evening();
+}
+const pair = a => [...a].sort().join('|');
+async function secret(i) {
+  await ask(`<div class="grow"><h2 class="big" tabindex="-1">הטלפון עובר אל ${N(i)}</h2>${big(`${N(1 - i)}, תקרה יפה, נכון? להסתכל עליה, בבקשה.`, 'shh')}</div><div class="row">${go(`${N(i)} כאן, אפשר להמשיך`)}</div>`);
+  const p = P[i], t = Object.entries(TOPICS).filter(([k]) => k !== 'strip' || rel === 'c');
+  await ask(`<h2 tabindex="-1">מה בסדר מבחינתך הערב?</h2><p class="fine">זה נשאר בינינו. מה שלא סימנת פשוט לא יופיע, ואף אחד לא ידע למה.</p>
+    <div class="list">${t.map(([k, v]) => `<button class="opt" id="t-${k}" data-t="${k}" aria-pressed="false">${v}</button>`).join('')}</div><div style="flex:1"></div><div class="row">${go('זה הגבול שלי')}</div>`,
+    () => { $('.list').onclick = e => { const b = e.target.closest('[data-t]'); if (!b) return; const on = !p.ok.has(b.dataset.t); p.ok[on ? 'add' : 'delete'](b.dataset.t); b.setAttribute('aria-pressed', on); knock(on ? 420 : 260); }; });
+  const env = mem.read('eve_env'), kept = env && env.pair === pair(P.map(p => p.name)) && env.name === p.name ? env.wish : '';
+  await ask(`<h2 tabindex="-1">${N(i)}, מה הפרס שלך אם ניצחת?</h2><p class="fine">בוחרים או כותבים. אם יש לך הכי הרבה נקודות, המעטפה נפתחת.</p>
+    <div class="list wish">${kept ? `<button class="opt" id="w-k" data-w="k" aria-pressed="false">המעטפה מהפעם הקודמת: ${esc(kept)}</button>` : ''}${C.wish.map((w, j) => `<button class="opt" id="w-${j}" data-w="${j}" aria-pressed="false">${esc(w)}</button>`).join('')}<label>או משהו משלך<input id="own" maxlength="60" autocomplete="off" placeholder="למשל: ארוחת בוקר למיטה"></label></div><div style="flex:1"></div><div class="row"><button class="go" data-v="ok" disabled>לחתום את המעטפה</button></div>`,
+    () => { const set = v => { p.wish = v.trim(); $('.go').disabled = !p.wish; };
+      $('.list').onclick = e => { const b = e.target.closest('[data-w]'); if (!b) return; $$('[data-w]').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#own').value = ''; set(b.dataset.w === 'k' ? kept : C.wish[b.dataset.w]); knock(); };
+      $('#own').oninput = e => { $$('[data-w]').forEach(x => x.setAttribute('aria-pressed', false)); set(e.target.value); }; });
+}
+async function station(n, rounds) {
+  at = n; done = 0; total = rounds; document.body.style.setProperty('--hot', n / 3);
+  const lead = P[0].pts === P[1].pts ? null : P[0].pts > P[1].pts ? 0 : 1;
+  const line = [
+    'מתחילים בקטן. אף אחד עוד לא מת מלצחוק על עצמו, בדקתי.',
+    agree[0] * 2 >= agree[1] ? 'אתם מסתדרים טוב מדי. בואו נקלקל את זה קצת.' : 'לא הסכמתם כמעט על כלום. מצוין, יהיה מעניין.',
+    lead === null ? 'תיקו. לא על המשמרת שלי. עכשיו אני נכנס למשחק.' : `${N(lead)} בראש. ${N(1 - lead)}, זה הזמן להתעורר. ועכשיו אני נכנס למשחק.`,
+    lead === null ? 'עדיין תיקו, ונשארה תחנה אחת. לאט, אין לאן למהר.' : Math.abs(P[0].pts - P[1].pts) <= 3 ? `${N(lead)} בראש, אבל ממש בקטנה. הכול עוד פתוח.` : `${N(lead)} בראש. את התחנה הזאת משחקים בשביל הרגע, לא בשביל הנקודות.`][n];
+  knock(200, .3, .2);
+  await ask(`${top()}<div class="grow"><p class="fine">תחנה ${n + 1} מתוך 4</p><h2 class="big" tabindex="-1">${STATIONS[n][0]}</h2>${big(line, ['hi', 'sly', 'wow', 'sly'][n])}<p class="fine">${STATIONS[n][1]}</p></div><div class="row">${go('קדימה')}</div>`);
+}
+async function who() {
+  const x = draw('who');
+  await ask(`${top()}${card('mat', 'מצביעים', x[1], 'שניכם ביחד')}${talk(done ? say(['מוכנים? האצבעות באוויר.', 'בלי להציץ לאן השני מכוון.', 'את זה אני דווקא רוצה לראות.', 'לחשוב מהר, להצביע בביטחון.', 'גם "אני" זו תשובה. אמיצה, אבל תשובה.']) : 'לקרוא בקול. סופרים שלוש, ומצביעים ביחד.', done % 2 ? 'sly' : 'hi')}<div class="row">${go('לספור')}</div>`);
+  await ask(`${top()}<div class="grow"><p class="count" aria-live="assertive">3</p></div>`, async r => { let live = true; clean = () => { live = false; }; for (const n of ['3', '2', '1', 'עכשיו!']) { if (!live) return; const c = $('.count'); c.textContent = n; if (n.length > 1) c.style.fontSize = '86px'; c.className = 'count'; void c.offsetWidth; c.className = 'count pop2'; knock(n.length > 1 ? 620 : 300, .12, .25); buzz(15); await pause(750); } if (live) r(); });
+  // both lines are drawn before the tap, so a replayed evening uses up the same luck
+  const line = { y: say(['פה אחד! נקודה לכל אחד, ותנחומים לנבחר.', 'הסכמתם. נקודה לכל אחד. מי שהצביעו עליו רשאי להיעלב.', 'גם אני הייתי מצביע ככה, אם היו לי אצבעות. נקודה לכל אחד.', 'אפילו לא היססתם. נקודה לכל אחד.', 'אותה אצבע, אותו כיוון. נקודה לכל אחד.', 'יש דברים שפשוט יודעים. נקודה לכל אחד.']),
+    n: say(['מחלוקת! לכל אחד עשר שניות להגן על עצמו.', 'אחד מכם חי בסרט. עשר שניות לכל אחד להסביר מי.', 'לא הסכמתם. ספרו דוגמה אחת מהחיים, ונראה מי משכנע.', 'שתי אצבעות, שתי דעות. מי מתחיל להסביר?', 'מעניין. כל אחד מביא הוכחה אחת.', 'אני לא מתערב. טוב, קצת: תסבירו.']) };
+  const v = await ask(`${top()}<div class="grow"><h2 class="big" tabindex="-1">על מי הצבעתם?</h2><p class="fine">${esc(x[1])}</p><div class="seg" style="width:100%"><button data-p="y" aria-pressed="false">על אותו אחד</button><button data-p="n" aria-pressed="false">כל אחד אחרת</button></div></div><div id="say">${talk('נו, מה יצא?', 'sly')}</div><div class="row"><button class="go" data-v="" disabled>הלאה</button></div>`, () => {
+    $('.seg').onclick = e => { const b = e.target.closest('[data-p]'); if (!b) return; const k = b.dataset.p; $$('[data-p]').forEach(o => o.setAttribute('aria-pressed', o === b)); $('#say').innerHTML = talk(line[k], k === 'y' ? 'aww' : 'wow'); const g = $('.go'); g.dataset.v = k; g.disabled = false; knock(k === 'y' ? 520 : 260); buzz(8); }; });
+  agree[1]++; if (v === 'y') { agree[0]++; score(0, 1); score(1, 1); }
+  done++;
+}
+async function guess(i) {
+  const x = draw('pairs'), o = 1 - i, tiles = `<div class="two">${x.map((t, j) => `<button class="tile" data-v="${j}">${t}</button>`).join('')}</div>`;
+  const a = await ask(`${top(i)}<div class="grow"><h2 tabindex="-1">${N(i)}, מה עדיף לך?</h2><p class="fine">לבחור בלי להראות ל${N(o)}</p>${tiles}</div>`);
+  const b = await ask(`${top(o)}<div class="grow"><h2 tabindex="-1">${N(o)}, מה הבחירה של ${N(i)}?</h2><p class="fine">הטלפון עובר אליך. ניחוש נכון שווה שתי נקודות.</p>${tiles}</div>`);
+  seal(); const ok = a === b; score(ok ? o : i, ok ? 2 : 1); if (ok) { P[o].guess++; win(); } done++;
+  await ask(`${top()}<div class="grow"><p class="fine">הבחירה של ${N(i)}</p><h2 class="big" tabindex="-1">${x[a]}</h2>${ok ? big(pick([`בול. שתי נקודות ל${N(o)}. קצת מפחיד, אבל יפה.`, `שתי נקודות ל${N(o)}. מישהו פה מקשיב.`]), 'aww') : big(pick([`פספוס! נקודה ל${N(i)} על המסתורין. עכשיו להסביר למה.`, `לא ולא. נקודה ל${N(i)}. ${N(o)}, יש עוד מה ללמוד.`]), 'wow')}</div><div class="row">${go('הלאה')}</div>`);
+}
+// what the cork says next depends on what just happened
+const REACT = {
+  truth: [['aww', 'תשובה יפה. אני שומר אותה מתחת לכובע.'], ['sly', 'מעניין. מאוד מעניין. ממשיכים.'], ['wow', 'את זה לא ראיתי מגיע, ואני רואה הכול מהבקבוק.'], ['hi', 'כנות מוסיפה לטעם. ככה אומרים ביקב.']],
+  dare: [['wow', 'זה באמת קרה עכשיו? יפה.'], ['aww', 'מחיאות כפיים. דמיינו שיש לי כפיים.'], ['sly', 'השולחן ליד כבר מסתכל. ממשיכים.'], ['hi', 'ככה פותחים ערב. מי הבא?']],
+  skip: [['aww', 'ויתור זו תשובה מצוינת. לא ירדה אף נקודה.'], ['hi', 'דילגנו, וזה בסדר גמור. ממשיכים.'], ['aww', 'הכול טוב. יש עוד ערב לפנינו.']]
+};
+let last = '';
+const react = lines => { const a = REACT[last]; last = ''; if (!a) return talk(say(lines), 'sly'); const line = say(a.map(x => x[1])); return talk(line, a.find(x => x[1] === line)[0]); };
+async function play(i, kind, x, pts, line, mood, both, warm) {     // one task; a skip never costs anything
+  let swapped = false; const look = at === 3 ? `bet h${warm}` : kind === 'אמת' ? 'truth' : 'dare';
+  for (;;) {
+    const v = await ask(`${top(both ? -1 : i)}<p class="fine">${both ? `${N(1 - i)} בהקראה, ושניכם בביצוע` : `${N(1 - i)} בהקראה, ${N(i)} בביצוע`}</p>${card(look, kind, x[3], both ? `${points(pts)} לכל אחד` : points(pts))}${talk(line, mood)}<div class="row"><button class="go" data-v="y">${kind === 'אמת' ? 'יש תשובה' : 'בוצע'}</button>${swapped ? '<button class="ghost" data-v="n">ויתור</button>' : '<button class="ghost" data-v="s">קלף אחר</button>'}</div>`);
+    if (v === 's') { swapped = true; x = draw(kind === 'אמת' ? 'truth' : at === 3 ? 'finale' : 'dare', x[2]); line = say(['קלף חדש, בלי שאלות.', 'אין בעיה. הנה אחר.', 'גם לי הוא לא התאים. בבקשה.', 'החלפנו. אף אחד לא ראה.']); mood = 'aww'; continue; }
+    last = v === 'y' ? kind === 'אמת' ? 'truth' : 'dare' : 'skip';
+    for (const k of both ? [i, 1 - i] : [i]) if (v === 'y') { score(k, pts); P[k][last]++; } else P[k].skip++;
+    if (v === 'y') win(); done++; return;
+  }
+}
+const TWIST = { double: ['הכול כפול', 'אני מתערב! בתור הזה כל תשובה וכל ביצוע שווים כפול.'], both: ['שניכם ביחד', 'אני מתערב! מה שיוצא בקלף, שניכם עושים. ושניכם מקבלים נקודות.'], other: ['הבחירה התהפכה', ''] };
+async function truthOrDare(i, heat, twist) {
+  const t = TWIST[twist], who = twist === 'other' ? 1 - i : i, m = twist === 'double' ? 2 : 1, both = twist === 'both';
+  const line = twist === 'other' ? `אני מתערב! ${N(1 - i)}, הבחירה שלך בשביל ${N(i)}. להחליף קלף מותר, כרגיל.` : t?.[1];
+  if (t) { last = ''; knock(660, .25, .2); }
+  const v = await ask(`${top(who)}<div class="grow">${t ? `<p class="rib">${t[0]}</p>` : ''}<h2 class="big" tabindex="-1">${twist === 'other' ? `מה מגיע ל${N(i)}?` : both ? 'שניכם, אמת או חובה?' : `${N(i)}, אמת או חובה?`}</h2><div class="two"><button class="tile" data-v="truth">אמת<small>${points(m)}${both ? ' לכל אחד' : ''}</small></button><button class="tile" data-v="dare">חובה<small>${points(2 * m)}${both ? ' לכל אחד' : ''}</small></button></div></div>${t ? talk(line, 'wow') : react([`${N(1 - i)}, הטלפון אליך. התפקיד שלך להקריא וליהנות.`, 'אין תשובה נכונה. יש תשובה יותר מצחיקה.', `קדימה ${N(i)}, הבקבוק לא נהיה צעיר יותר.`])}`);
+  const truth = v === 'truth';
+  await play(i, truth ? 'אמת' : 'חובה', draw(v, heat), (truth ? 1 : 2) * m, truth ? say(['אני יודע מתי משקרים. אני עשוי מעץ, לא טיפש.', 'תשובה של מילה אחת לא נחשבת.', 'לקחת נשימה, ואז את האמת.', 'מה שנאמר ליד הבקבוק נשאר ליד הבקבוק.', 'לא למהר. אני לא הולך לשום מקום.', 'גם שתיקה ארוכה היא סוג של רמז.']) : say(['ככל שזה מביך יותר, זה טוב יותר.', 'אני סופר בלב. בלי לחץ.', 'חצי עבודה לא נחשבת.', 'לעשות את זה כאילו אף אחד לא מסתכל. חוץ ממני.', 'יש לי מקום בשורה הראשונה.', 'ביטחון עצמי זה חצי מהביצוע.']), truth ? 'hi' : 'sly', both);
+}
+const bottle = `<svg class="bottle" viewBox="0 0 120 300" aria-hidden="true"><defs><linearGradient id="gl"><stop stop-color="#5d9484"/><stop offset=".3" stop-color="#1f5a4c"/><stop offset="1" stop-color="#123a31"/></linearGradient><clipPath id="cp"><path d="M45 40h30v62c0 26 33 36 33 72v104c0 12-6 20-18 20H30c-12 0-18-8-18-20V174c0-36 33-46 33-72Z"/></clipPath></defs>
+  <g id="ck"><path d="M47 40V18h26v22Z" fill="#d9ab72"/><path d="M43 18c0-16 34-16 34 0 0 6-34 6-34 0Z" fill="#e0a93e"/></g><path d="M45 40h30v62c0 26 33 36 33 72v104c0 12-6 20-18 20H30c-12 0-18-8-18-20V174c0-36 33-46 33-72Z" fill="url(#gl)"/><g clip-path="url(#cp)"><rect id="fz" x="0" y="300" width="120" height="300" fill="#ffdf7e" opacity=".85"/></g><path d="M44 40h32v34H44Z" fill="#e0a93e"/><path d="M12 188h96v62H12Z" fill="#f5e8d0"/><text id="sec" x="60" y="234" text-anchor="middle" font-family="Suez One,serif" font-size="42" fill="#2b0a12">20</text></svg>`;
+async function timer(i) {
+  const x = draw('timer');
+  await ask(`${top(i)}<div class="stage b">${bottle}</div><h2 tabindex="-1">${N(i)}, 20 שניות</h2>${talk(`${N(1 - i)}, להקריא מהר וברור ברגע שהמשימה מופיעה. מוכנים?`, 'wow')}<div class="row">${go('לפתוח משימה')}</div>`);
+  const v = await ask(`${top(i)}<div class="stage b">${bottle}</div><h2 tabindex="-1" style="min-height:68px">${esc(x[2])}</h2><div class="row">${go('הספקתי!', 'y')}</div>`, r => {
+    let id, t0, last = 20; const b = $('.bottle'), f = t => { t0 ??= t; const p = Math.min(1, (t - t0) / 20000), s = Math.ceil(20 * (1 - p));
+      $('#fz').setAttribute('y', 300 - 290 * p); if (!calm) b.style.transform = `rotate(${Math.sin(t / 28) * p * p * 5}deg)`;
+      if (s !== last) { last = s; $('#sec').textContent = s; knock(s < 6 ? 520 : 240, .05, s < 6 ? .2 : .08); if (s < 6) buzz(12); }
+      if (p < 1) id = requestAnimationFrame(f); else r('t'); };
+    id = requestAnimationFrame(f); clean = () => cancelAnimationFrame(id); });
+  if (v === 't') seal(); done++;
+  if (v === 'y') { score(i, 2); P[i].dare++; win(); await ask(`${top()}<div class="grow"><h2 class="big" tabindex="-1">בזמן!</h2>${big(say([`שתי נקודות ל${N(i)}. אני נשאר בבקבוק, בינתיים.`, `שתי נקודות ל${N(i)}. כמעט התעופפתי.`]), 'aww')}</div><div class="row">${go('הלאה')}</div>`); return; }
+  knock(110, .35, .45); buzz([60, 40, 120]); const q = draw('truth', 2);
+  const a = await ask(`${top(i)}<h2 class="big" tabindex="-1">הפקק עף!</h2>${card('truth', 'אמת', q[3], 'נקודה אחת')}${talk(`${N(i)}, התעופפתי בגללך. תשובה כנה אחת ואנחנו שווים.`, 'wow')}<div class="row"><button class="go" data-v="y">יש תשובה</button><button class="ghost" data-v="n">ויתור</button></div>`, () => {
+    if (calm) return; const s = $('.stage'); s.style.position = 'relative';
+    for (let k = 0; k < 18; k++) { const d = document.createElement('i'); d.className = 'drop'; s.append(d); const g = Math.random() * 6.300, l = 90 + Math.random() * 130; d.animate([{ transform: 'none' }, { transform: `translate(${Math.cos(g) * l}px,${Math.sin(g) * l}px)`, opacity: 0 }], { duration: 700 + Math.random() * 500, easing: 'ease-out', fill: 'forwards' }).onfinish = () => d.remove(); } });
+  if (a === 'y') { score(i, 1); P[i].truth++; } else P[i].skip++;
+}
+async function finale(i, pts) {                          // the heat never changes the points: nobody should pick "hot" just to win
+  const stake = (h, name) => `<button class="stake h${h}" data-v="${h}"><i>${name}</i></button>`;
+  const line = last === 'skip' ? 'ויתור זה בסדר גמור. לא ירדה אף נקודה, והשולחן עדיין פתוח.' : say(['שלוש אפשרויות, אותן נקודות. לבחור רק לפי מה שנעים.', 'אין כאן בחירה אמיצה יותר. יש בחירה שמתאימה לך עכשיו.', 'לי זה לא משנה מה בוחרים. באמת. אני פקק.', 'קריר, חם או לוהט, הניקוד זהה. בדקתי פעמיים.']); last = '';
+  const v = +await ask(`${top(i)}<div class="grow"><h2 class="big" tabindex="-1">${N(i)}, מה מתאים לך עכשיו?</h2><p class="fine">כל בחירה שווה ${points(pts)}. אפשר גם לוותר, ושום נקודה לא יורדת.</p><div class="bets">${stake(1, 'קריר')}${stake(2, 'חם')}${stake(3, 'לוהט')}</div></div>${talk(line, 'hi')}`);
+  await play(i, 'הרגע שלך', draw('finale', v), pts, say(v === 3 ? ['אני מסתובב לקיר.', 'חם פה, או שזה רק אני?'] : v === 2 ? ['עכשיו מתחיל להיות מעניין.', 'אני מתקרב לשמוע.'] : ['את הרגעים האלה זוכרים.', 'אוהב את הקצב הזה.']), v === 3 ? 'wow' : v === 2 ? 'hi' : 'aww', false, v);
+}
+async function evening() {
+  pos = 0; lock = 0; last = ''; quiet = log.length > 0; luck = seeded(seed); said = new Set(); used = new Set(); agree = [0, 0];
+  P.forEach(p => Object.assign(p, { pts: 0, truth: 0, dare: 0, guess: 0, skip: 0 }));
+  const n = long ? { who: 6, guess: 4, td: 10, timer: 4, fin: 4 } : { who: 3, guess: 2, td: 4, timer: 2, fin: 2 };
+  // the cork steps in on two turns in a row, one for each player, so nobody gets an edge
+  const kinds = ['double', 'both', 'other'].map(k => [luck(), k]).sort((a, b) => a[0] - b[0]).map(x => x[1]), twist = {};
+  (long ? [2, 5, 8] : [2]).forEach((k, j) => { twist[k] = twist[k + 1] = kinds[j]; });
+  await station(0, n.who + n.guess); for (let k = 0; k < n.who; k++) { await who(); if (k < n.guess) await guess(k % 2); }
+  await station(1, n.td); for (let k = 0; k < n.td; k++) await truthOrDare(k % 2, k < n.td / 2 ? 1 : k < n.td * .8 ? 2 : 3, twist[k]);
+  last = ''; await station(2, n.timer); for (let k = 0; k < n.timer; k++) await timer(k % 2);
+  await station(3, n.fin); const first = P[0].pts >= P[1].pts ? 0 : 1; for (let k = 0; k < n.fin; k++) await finale((first + k) % 2, long ? k < 2 ? 1 : 2 : 3);   // 3 points at most for each player
+  await end();
+}
+const title = i => { const p = P[i], q = P[1 - i]; return p.guess > q.guess ? 'חוש שישי' : p.truth > q.truth ? 'לב פתוח' : p.dare > q.dare ? 'בלי בושה' : i ? 'רוח טובה' : 'פני פוקר'; };
+async function end() {
+  at = 4; const w = P[0].pts === P[1].pts ? -1 : P[0].pts > P[1].pts ? 0 : 1;
+  await ask(`${top()}<div class="grow">${big('זהו, השולחן סגור. יש לי ביד מעטפה אחת לפתוח.', 'shh')}</div><div class="row">${go('מי ניצח?')}</div>`);
+  const i = w < 0 ? Math.round(luck()) : w; win(); buzz([30, 40, 30, 40, 90]);
+  const env = `<div class="env"><p>${esc(P[i].wish)}</p><i></i><u>${N(i)[0] === '&' ? '' : N(i)[0]}</u></div>`;
+  const reply = await ask(`<div class="grow"><h2 class="big" tabindex="-1">${w < 0 ? 'תיקו!' : `הניצחון של ${N(i)}`}</h2><p class="fine">${N(0)} ${P[0].pts}, ${N(1)} ${P[1].pts}. ${w < 0 ? `הטלתי מטבע, ונפתחת המעטפה של ${N(i)}.` : 'המעטפה נפתחת.'}</p>${env}</div><div class="row"><button class="go" id="open">לפתוח את המעטפה</button></div>`, r => {
+    $('#open').onclick = () => { $('.env').classList.add('open'); drawn = performance.now(); knock(500, .2, .2); win(); $('.row').outerHTML = `<p class="fine">פרס הוא הצעה, לא חובה. ${N(1 - i)}, מה התשובה שלך?</p><div class="ans"><button data-v="yes">כן</button><button data-v="but">כן, אבל אחרת</button><button data-v="later">בפעם אחרת</button></div>`; }; });
+  const [mood, line] = { yes: ['wow', 'איזה כיף. עכשיו נשאר רק להחליט מתי.'], but: ['hi', `יופי. ${N(1 - i)}, איך זה נראה אצלך? מוצאים ביחד גרסה ששניכם רוצים.`], later: ['aww', 'תשובה טובה, ותודה על הכנות. היה פה ערב יפה, והוא שלם גם ככה.'] }[reply];
+  await ask(`<div class="grow"><h2 class="big" tabindex="-1">${{ yes: 'יש הסכמה', but: 'כמעט אותו דבר', later: 'בפעם אחרת' }[reply]}</h2>${big(line, mood)}</div><div class="row">${go('ומה עם המעטפה השנייה?')}</div>`);
+  mem.set('eve_env', JSON.stringify({ pair: pair(P.map(p => p.name)), name: P[1 - i].name, wish: P[1 - i].wish }));
+  await ask(`<div class="grow"><h2 class="big" tabindex="-1">נשארת סגורה</h2><div class="env" style="rotate:-4deg"><p></p><i></i><u>${N(1 - i)[0] === '&' ? '' : N(1 - i)[0]}</u></div><div style="height:18px"></div>${talk(`מה ${N(1 - i)} כתב שם? לא אגיד. היא נשארת אצלי, ותחכה ל${N(1 - i)} בערב הבא שלכם.`.replace('כתב שם', 'רצה לקבל'), 'sly')}</div><div class="row">${go('לסיכום הערב')}</div>`);
+  const img = await poster(i, w), text = `הערב של ${P[0].name} ו${P[1].name}: ${P[0].name} עם ${title(0)}, ${P[1].name} עם ${title(1)}. מה ייצא לכם?`;
+  const v = await ask(`<div class="grow"><h2 tabindex="-1">תזכורת מהערב</h2><img class="shot" src="${img}" alt="${esc(text)}"><p class="fine" id="cp">לחיצה ארוכה על התמונה שומרת אותה. אין בה אף תשובה שנתתם.</p></div><div class="row"><button class="go" data-v="again">עוד ערב</button><button class="ghost" id="copy">העתקת טקסט</button></div><p class="fine"><a class="back" href="./">לכל המשחקים</a></p>`, () => {
+    $('#copy').onclick = async () => { try { await navigator.clipboard.writeText(text); $('#copy').textContent = 'הועתק'; } catch { $('#cp').textContent = text; } }; });
+  if (v) { mem.del('eve_save'); setup(); }
+}
+async function poster(i, w) {                            // the picture people share: no answers, no limits
+  const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = 1080; c.height = 1350;
+  try { await Promise.all([document.fonts.load('400 90px "Suez One"', 'אב'), document.fonts.load('800 40px Assistant', 'אב')]); } catch {}
+  const bg = g.createRadialGradient(540, 1350, 60, 540, 1350, 1400); bg.addColorStop(0, '#f0762a'); bg.addColorStop(.35, '#b8261f'); bg.addColorStop(1, '#3a0814'); g.fillStyle = bg; g.fillRect(0, 0, 1080, 1350);
+  g.direction = 'rtl'; g.textAlign = 'center';
+  const t = (s, y, size, color = '#fff3e2', font = '"Suez One",serif', x = 540, max = 960) => { g.font = `${font[0] === '"' ? 400 : 800} ${size}px ${font}`; g.fillStyle = color; g.fillText(s, x, y, max); };
+  t('הערב של', 130, 58, '#ecc9bc'); t(`${P[0].name} ו${P[1].name}`, 245, 116);
+  const im = new Image(); im.src = 'data:image/svg+xml,' + encodeURIComponent(host('aww').replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="760"')); try { await im.decode(); g.drawImage(im, 330, 290, 420, 499); } catch {}
+  [0, 1].forEach(k => { const x = k ? 290 : 790; g.fillStyle = '#b99c6e'; g.beginPath(); g.roundRect(x - 215, 832, 430, 236, 34); g.fill(); g.fillStyle = '#f5e8d0'; g.beginPath(); g.roundRect(x - 215, 818, 430, 236, 34); g.fill();
+    t(P[k].name, 888, 44, '#7a1329', 'Assistant,Arial', x, 380); t(title(k), 966, 58, '#2b0a12', undefined, x, 390); t(`${P[k].pts} נקודות`, 1024, 36, '#5b3a2a', 'Assistant,Arial', x, 380); });
+  t(`הסכמנו על ${agree[0]} מתוך ${agree[1]}, ומעטפה אחת נשארה סגורה`, 1160, 42, '#fff3e2', 'Assistant,Arial'); t('דייט או חובה', 1275, 74, '#ffd98a');
+  return c.toDataURL('image/jpeg', .9);
+}
+main.addEventListener('click', e => {
+  if (e.target.closest('[data-quit]')) document.getElementById('quit').showModal();
+  if (e.target.closest('[data-undo]')) { knock(240); undo(); }
+  const h = e.target.closest('.host'); if (h) { knock(760, .12, .15); h.classList.remove('pop'); void h.getBoundingClientRect(); h.classList.add('pop'); }   // poke the cork
+});
+document.getElementById('quit').onclose = e => { if (e.target.returnValue === 'leave') { clean(); clean = () => {}; start(); } e.target.returnValue = ''; };
+start();
+}
+</script>
+</body>
+</html>
