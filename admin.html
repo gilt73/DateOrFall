@@ -253,9 +253,9 @@
                     <label class="text-white/40 text-xs mb-1 block">רמה</label>
                     <select id="gen-level">
                         <option value="all" selected>all (כולם)</option>
-                        <option value="hot">hot (רומנטי)</option>
-                        <option value="deep">deep (עמוק)</option>
-                        <option value="wild">wild (נועז)</option>
+                        <option value="date">date (דייט ראשון)</option>
+                        <option value="couple">couple (זוגות)</option>
+                        <option value="spicy">spicy (נועז)</option>
                     </select>
                 </div>
             </div>
@@ -327,9 +327,9 @@
                         <label class="text-white/40 text-xs mb-1.5 block">רמה</label>
                         <select id="editLevel">
                             <option value="all">all</option>
-                            <option value="hot">hot</option>
-                            <option value="deep">deep</option>
-                            <option value="wild">wild</option>
+                            <option value="date">date</option>
+                            <option value="couple">couple</option>
+                            <option value="spicy">spicy</option>
                         </select>
                     </div>
                 </div>
@@ -360,6 +360,9 @@
         let editingId = null;
         let deletingId = null;
 
+        // Files saved before v2.0.2 used other level names
+        const oldLevels = { hot: 'couple', deep: 'couple', wild: 'spicy' };
+
         function loadFile(event) {
             const file = event.target.files[0];
             if (!file) return;
@@ -368,6 +371,7 @@
                 try {
                     const parsed = JSON.parse(e.target.result);
                     if (!parsed.cube || !Array.isArray(parsed.cube)) throw new Error('המפתח "cube" חסר או לא תקין');
+                    parsed.cube.forEach(q => { q.level = oldLevels[q.level] || q.level; });
                     data = parsed;
                     renderAll();
                     showToast(`נטענו ${data.cube.length} שאלות בהצלחה ✓`);
@@ -608,7 +612,7 @@
 - לשאלות unisex: השתמש בסיומת גבר\\אשה (למשל: "דבר\\י", "ספר\\י", "את\\ה", "הלכת\\הלכת")
 - truth: שאלות אישיות, מעמיקות, חושפות, מעניינות
 - dare: משימות כיפיות, קצת אמיצות, מתאימות לדייט רומנטי
-- all=מתאים לכולם, hot=רומנטי, deep=רגשי/עמוק, wild=נועז יותר
+- all=מתאים לכל רמה כולל דייט ראשון, date=רק לדייט ראשון של אנשים שלא מכירים, couple=לזוגות קיימים, spicy=נועז לזוגות
 
 החזר JSON בלבד, ללא הסברים או טקסט נוסף:
 [{"content":"...","type":"truth","gender":"unisex","level":"all"},...]`;
