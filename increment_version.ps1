@@ -1,26 +1,18 @@
-$file = "c:\DEV_AI\DateOrFall\index.html"
-$content = Get-Content $file -Raw
+# Bumps the patch version in index.html and stamps it on every local asset (?v=X.Y.Z).
+# GitHub Pages ignores header files, so the version in the URL is what refreshes cached images.
+$file = Join-Path $PSScriptRoot 'index.html'
+$utf8 = New-Object System.Text.UTF8Encoding($false)   # keep Hebrew intact, no BOM
+$content = [System.IO.File]::ReadAllText($file, $utf8)
 
-# Pattern to look for: v<span id="app-version">1.0.0</span>
-# We capture the three numbers: Major.Minor.Patch
-if ($content -match 'v<span id="app-version">(\d+)\.(\d+)\.(\d+)</span>') {
-    $major = $matches[1]
-    $minor = $matches[2]
-    $patch = [int]$matches[3]
-
-    # Increment Patch Version
-    $newPatch = $patch + 1
-    $newVersion = "$major.$minor.$newPatch"
-
-    # Replace old version string with new one in BOTH locations
-    $newContent = $content -replace 'v<span id="app-version">\d+\.\d+\.\d+</span>', "v<span id=`"app-version`">$newVersion</span>"
-    $newContent = $newContent -replace '<meta name="app-version" content="\d+\.\d+\.\d+">', "<meta name=`"app-version`" content=`"$newVersion`">"
-    $newContent = $newContent -replace 'href="icon.png\?v=\d+\.\d+\.\d+"', "href=`"icon.png?v=$newVersion`""
-    
-    Set-Content $file $newContent
-    Write-Host "✅ Version successfully updated to: $newVersion" -ForegroundColor Green
-    Write-Host "   Updated in footer display and meta tag" -ForegroundColor Cyan
+if ($content -notmatch '<span id="app-version">(\d+)\.(\d+)\.(\d+)</span>') {
+    Write-Host 'Error: could not find the version tag in index.html' -ForegroundColor Red
+    exit 1
 }
-else {
-    Write-Host "❌ Error: Could not find version tag in index.html" -ForegroundColor Red
-}
+$newVersion = '{0}.{1}.{2}' -f $matches[1], $matches[2], ([int]$matches[3] + 1)
+
+$content = $content -replace '(<span id="app-version">)\d+\.\d+\.\d+(</span>)', "`${1}$newVersion`${2}"
+$content = $content -replace '(<meta name="app-version" content=")\d+\.\d+\.\d+(")', "`${1}$newVersion`${2}"
+$content = $content -replace '(\.(?:webp|png)\?v=)\d+\.\d+\.\d+', "`${1}$newVersion"
+
+[System.IO.File]::WriteAllText($file, $content, $utf8)
+Write-Host "Version updated to $newVersion" -ForegroundColor Green

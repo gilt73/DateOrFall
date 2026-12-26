@@ -6,6 +6,10 @@ deep_woman.png
 wild_man.png
 wild_woman.png
 
+# Local Claude settings
+.claude/settings.local.json
+.claude/worktrees/
+
 # Archive files
 *.zip
 
