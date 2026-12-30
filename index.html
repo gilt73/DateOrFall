@@ -10,14 +10,14 @@
 <meta name="theme-color" content="#5c1024">
 
 <!-- Asset URLs carry ?v=<version>; increment_version.ps1 updates them -->
-<meta name="app-version" content="2.1.2">
+<meta name="app-version" content="2.16.0">
 
 <title>דייט או חובה</title>
 <meta property="og:title" content="דייט או חובה">
 <meta property="og:description" content="המשחק ששבר לדייטים את הקרח">
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icon.png?v=2.1.2">
-<link rel="icon" type="image/png" href="icon.png?v=2.1.2">
+<link rel="apple-touch-icon" href="icon.png?v=2.16.0">
+<link rel="icon" type="image/png" href="icon.png?v=2.16.0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@500;700;800&family=Suez+One&display=swap">
@@ -36,9 +36,13 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;touch-
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 h1,h2,p{margin:0}
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--bg)}
-#app{max-width:460px;min-height:100dvh;margin:auto;padding:calc(6px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
+/* 100%, not 100dvh: in the installed app some Android phones count dvh about 55px taller than the visible screen */
+#app{max-width:460px;min-height:100%;margin:auto;padding:calc(6px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
 .view{flex:1;display:flex;flex-direction:column;align-items:center;gap:14px;padding-top:14px;text-align:center}
-.top{width:100%;display:grid;grid-template-columns:76px 1fr 76px;align-items:center}
+.top{width:100%;display:grid;grid-template-columns:76px 1fr 76px;align-items:center;position:sticky;top:calc(8px + env(safe-area-inset-top));z-index:4}
+/* if a screen does scroll, the header stays in view on a solid band */
+.top::before{content:"";position:absolute;z-index:-1;inset:calc(-8px - env(safe-area-inset-top)) -16px -24px;background:linear-gradient(#4a0c1d 82%,transparent);opacity:0;transition:opacity .15s;pointer-events:none}
+.scrolled .top::before{opacity:1}
 .top h2{font:400 26px/1.1 var(--title)}
 /* home button: a casino chip */
 .chip,.top button{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;--c:var(--mark);--i:var(--btn);color:var(--i);background:radial-gradient(circle,var(--c) 0 56%,var(--obj) 57% 61%,transparent 62%),repeating-conic-gradient(from -15deg,var(--obj) 0 30deg,var(--c) 30deg 60deg);box-shadow:0 4px 0 #0005,0 9px 14px #0008}
@@ -56,6 +60,7 @@ h1{font:400 clamp(44px,14vw,60px)/.95 var(--title)}
 .go:disabled{opacity:.55;cursor:default}
 .say{min-height:104px;width:100%;display:grid;place-items:center;padding:14px 18px;border-radius:var(--r);background:var(--panel);font-weight:700;font-size:20px;line-height:1.35;transition:opacity .25s,transform .35s cubic-bezier(.2,1.5,.4,1)}
 .say.wait{opacity:0;transform:translateY(16px) scale(.96)}
+.say,#turn,.fine{overflow-wrap:anywhere}
 .say small{display:block;font-size:15px;font-weight:500;color:var(--soft)}
 .stage{position:relative;flex:1;width:100%;min-height:290px;display:grid;place-items:center;perspective:900px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .p3{transform-style:preserve-3d}
@@ -128,6 +133,10 @@ h1{font:400 clamp(44px,14vw,60px)/.95 var(--title)}
 .tile span{position:absolute;inset:0;display:grid;place-items:center;padding:8px;border-radius:24px;border:7px solid var(--obj);background:var(--mark) center/cover;box-shadow:0 13px 0 var(--edge),0 26px 24px color-mix(in srgb,var(--shadow) 60%,transparent);color:#fff;font:400 34px/1.05 var(--title);text-shadow:0 2px 12px #000,0 1px 3px #000}
 .tile+.tile span{background-color:var(--mark2)}
 .tile.press{transform:rotateX(18deg) translateZ(-34px)}
+/* this or that: the match at the end */
+.match{margin:auto;display:grid;justify-items:center;gap:14px}
+.match strong{font:400 clamp(84px,28vw,120px)/1 var(--title);color:var(--btn)}
+.match h3{margin:0;font:400 28px/1.2 var(--title)}
 /* home extras, dialogs */
 .row{display:flex;gap:10px;justify-content:center;align-items:center}
 .ghost{min-height:58px;padding:0 20px;border-radius:var(--r);border:2px solid var(--line);font-weight:700}
@@ -195,7 +204,7 @@ let leave = () => {};           // stops whatever the open screen is running
 // ── content ──
 const lvl = a => a.filter(x => LEVELS[level].includes.includes(x.level));
 const playable = a => lvl(a).filter(x => (!x.personalized || partner) && (gender === 'both' || !x.gender || x.gender === 'unisex' || x.gender === gender));
-const text = x => partner ? x.content.replaceAll('[שם]', partner) : x.content;
+const text = (x, name = partner) => name ? x.content.replaceAll('[שם]', name) : x.content;
 const pickOne = a => a[Math.floor(Math.random() * a.length)];
 const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 // What was already played is remembered on the phone, so nothing repeats until a deck is used up,
@@ -210,6 +219,13 @@ const fresh = items => {
   return shuffle(left);
 };
 const draw = items => { const x = fresh(items)[0]; if (x) saw(x); return x; };
+// Whose turn it is, by name, once both names are known. Without them every message stays general.
+// turn[game] is 0 for "my name" and 1 for the partner: who rolls, pulls or picks first; in cards and bottle, who answers or performs.
+const names = () => myName && partner ? [myName, partner] : null;
+const turn = { dice: 0, cards: 1, bottle: 1, slot: 0, pick: 0 };
+const pass = g => { turn[g] = 1 - turn[g]; };
+const now = g => { const n = names(); return n && { me: esc(n[turn[g]]), other: esc(n[1 - turn[g]]) }; };   // safe to put in HTML
+const esc = s => s.replace(/[&<>"]/g, c => `&#${c.charCodeAt()};`);
 const NOTHING = 'אין עדיין תוכן ברמה הזו. נסו רמה אחרת.';
 
 // ── icons ──
@@ -269,7 +285,7 @@ const screens = {
         <button data-go="slot"><svg viewBox="0 0 84 62"><rect x="12" y="6" width="54" height="52" rx="11" fill="var(--btn)"/><rect x="19" y="18" width="19" height="26" rx="3" fill="var(--obj)"/><rect x="41" y="18" width="19" height="26" rx="3" fill="var(--obj)"/><g fill="var(--mark)"><g transform="translate(20.500 23) scale(.33)">${HEART}</g><g transform="translate(42.500 23) scale(.33)">${HEART}</g></g><path d="M69 38V16" stroke="var(--soft)" stroke-width="5"/><circle cx="69" cy="13" r="7" fill="var(--mark)"/></svg>${GAMES.slot}</button>
         <button data-go="pick"><svg viewBox="0 0 84 62"><rect x="8" y="6" width="42" height="26" rx="7" fill="var(--obj)" stroke="var(--edge)"/><rect x="38" y="34" width="42" height="26" rx="7" fill="var(--mark2)" transform="rotate(16 59 47)"/><path d="m20 19 6 6 12-13" fill="none" stroke="var(--mark)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>${GAMES.pick}</button>
       </div>
-      <footer><a href="https://gilt73.github.io/GT-AI-Studio/" target="_blank" rel="noopener"><img src="GT_logo.png?v=2.1.2" alt="">G.T AI Studio</a><br>גרסה ${VERSION}</footer>`;
+      <footer><a href="https://gilt73.github.io/GT-AI-Studio/" target="_blank" rel="noopener"><img src="GT_logo.png?v=2.16.0" alt="">G.T AI Studio</a><br>גרסה ${VERSION}</footer>`;
     showPlayers();
     // the die turns slowly so its sides show; it is the only thing moving here
     const spin = $('.spin'); let id, t0;
@@ -278,7 +294,8 @@ const screens = {
   },
 
   dice() {
-    main.innerHTML = head('dice') + `<div class="stage" style="touch-action:none;cursor:grab">${dieHTML()}</div><div class="say" aria-live="polite"><div>מטילים ומקריאים בקול<small>מי שמולך עונה או מבצע. אם כתוב "לגבר" או "לאישה", זה התור שלו או שלה.</small></div></div><div class="row"><button class="go">הטלת קובייה</button>${share}</div>`;
+    const dice = now('dice');
+    main.innerHTML = head('dice') + `<div class="stage" style="touch-action:none;cursor:grab">${dieHTML()}</div><div class="say" aria-live="polite">${dice ? `<div>ההטלה של ${dice.me}<small>אחר כך ${dice.me} בהקראה, והתשובה או הביצוע של ${dice.other}. אם כתוב "לגבר" או "לאישה", זה התור שלו או שלה.</small></div>` : '<div>מטילים ומקריאים בקול<small>מי שמולך עונה או מבצע. אם כתוב "לגבר" או "לאישה", זה התור שלו או שלה.</small></div>'}</div><div class="row"><button class="go">הטלת קובייה</button>${share}</div>`;
     const spin = $('.spin'), die = $('.die'), floor = $('.floor'), say = $('.say'), go = $('.go'), stage = $('.stage');
     let x = 0, y = 0, busy = false, stop = () => {};
     const bounce = p => {                                 // height of three shrinking bounces
@@ -302,7 +319,8 @@ const screens = {
         if (n < 3 && p >= hits[n]) { knock(210 - n * 25, .1, .3 / (n + 1)); buzz(18 - n * 5); n++; }
       }, () => {
         const title = (f[0] === 'truth' ? 'אמת' : 'חובה') + { unisex: '', male: ' לגבר', female: ' לאישה' }[f[1]];
-        say.innerHTML = '<div><small></small><span></span></div>'; say.querySelector('small').textContent = title; say.querySelector('span').textContent = text(q); canShare(text(q));
+        const t = now('dice'); pass('dice');
+        say.innerHTML = `<div><small>${title}${t && f[1] === 'unisex' ? ` ל${t.other}` : ''}</small><span></span>${t ? `<small>ההטלה הבאה של ${t.other}</small>` : ''}</div>`; say.querySelector('span').textContent = text(q); canShare(text(q));
         say.classList.remove('wait'); busy = false; go.disabled = false; go.textContent = 'הטלה נוספת';
       });
     };
@@ -314,7 +332,7 @@ const screens = {
   },
 
   cards() {
-    main.innerHTML = head('cards') + `<div class="stage"><div class="deck p3" id="deck"></div></div><p class="fine">מקריאים בקול, מי שמולך עונה או מבצע, ומתחלפים. לא מתאים? עוברים לקלף הבא.</p><p id="left" aria-live="polite"></p><div class="row"><button class="go">קלף הבא</button>${share}</div>`;
+    main.innerHTML = head('cards') + `<div class="stage"><div class="deck p3" id="deck"></div></div><p class="fine" id="how" aria-live="polite">מקריאים בקול, מי שמולך עונה או מבצע, ומתחלפים. לא מתאים? עוברים לקלף הבא.</p><p id="left" aria-live="polite"></p><div class="row"><button class="go">קלף הבא</button>${share}</div>`;
     let top = null, card = null, busy = false, stop = () => {}, drag = null;
     const pile = fresh(playable(data.cards)), back = pile.indexOf(held); if (back >= 0) pile.push(...pile.splice(back, 1));   // the card left on the table is still there
     const deck = $('#deck'), go = $('.go');
@@ -323,7 +341,9 @@ const screens = {
     const deal = () => {
       const c = card = pile.pop(); if (!c) { $('#left').textContent = NOTHING; go.disabled = true; return; }
       deck.innerHTML = under() + `<div class="p3" id="top"><div class="f bk">${svg(HEART)}</div><div class="f fr">${icon(c.type)}<b class="${c.type}">${c.type === 'truth' ? 'אמת' : 'חובה'}</b><span></span>${icon(c.type)}</div></div>`;
-      top = $('#top'); top.querySelector('span').textContent = text(c); canShare(text(c));
+      const t = now('cards'), words = text(c, names()?.[turn.cards]);
+      if (t) $('#how').innerHTML = `<b style="color:var(--ink)">התור של ${t.me}, ${t.other} בהקראה</b><br>לא מתאים? קלף הבא, והתור עובר.`;
+      top = $('#top'); top.querySelector('span').textContent = words; canShare(words);
       $('#left').textContent = pile.length ? `נשארו ${pile.length} קלפים` : 'זה הקלף האחרון'; go.textContent = pile.length ? 'קלף הבא' : 'סיום';
       busy = true; knock(420, .05, .12);
       stop = run(560, p => { const e = 1 - (1 - p) ** 3; pose(0, -Math.sin(p * Math.PI) * 34, 0, 180 * e, Math.sin(p * Math.PI) * 120); }, () => { busy = false; });
@@ -332,7 +352,7 @@ const screens = {
       if (busy) return; busy = true; buzz(12); knock(300, .07, .15);
       const s = Math.sign(dx) || 1, x0 = drag ? dx : 0;
       stop = run(300, p => pose(x0 + s * 520 * p, dy - 60 * p, (x0 / 14) + s * 42 * p, 180, 60 * p), () => {
-        saw(card); top = card = null; busy = false; played++;
+        saw(card); pass('cards'); top = card = null; busy = false; played++;
         if (!pile.length) { deck.innerHTML = ''; canShare(''); go.disabled = true; finish(); return; }
         deal(); if (played % 10 === 0) milestone(played);
       });
@@ -347,6 +367,7 @@ const screens = {
   },
 
   bottle() {
+    const intro = () => { const t = now('bottle'); return t ? `<div>המשימה הבאה היא של ${t.me}<small>${t.other} בהקראה. צריך להספיק לפני שהפקק עף. לא הספקתם? עונים על שאלה.</small></div>` : '<div>מקריאים משימה בקול<small>מי שמולך צריך להספיק לפני שהפקק עף. לא הספיק? עונה על שאלה.</small></div>'; };
     let secs = 30, stop = () => {}, on = false, bell;
     main.innerHTML = head('bottle') + `<div class="times" role="group" aria-label="זמן">${[15, 30, 60].map(s => `<button data-s="${s}" aria-pressed="${s === secs}">${s} שנ׳</button>`).join('')}</div>
       <div class="stage"><svg class="bottle" viewBox="0 0 150 400" role="img" aria-label="בקבוק שמפניה">
@@ -357,17 +378,18 @@ const screens = {
         <text id="num" x="75" y="318" text-anchor="middle" font-size="62" font-weight="800" fill="#2b0a12" style="font-family:var(--title)">30</text>
         <path d="M54 62h42v46c-14 8-28 8-42 0Z" fill="var(--btn)"/><path d="M54 62h42v46c-14 8-28 8-42 0Z" fill="url(#gl)" opacity=".6"/>
         <g id="cork" style="transform-box:fill-box;transform-origin:center"><path d="M59 34h32v32H59Z" fill="#c99457"/><path d="M52 14q23-18 46 0v22H52Z" fill="#e0b077"/></g></svg></div>
-      <div class="say" aria-live="polite"><div>מקריאים משימה בקול<small>מי שמולך צריך להספיק לפני שהפקק עף. לא הספיק? עונה על שאלה.</small></div></div><button class="go">פתיחת משימה</button>`;
-    const bottle = $('.bottle'), num = $('#num'), fizz = $('#fizz'), intro = $('.say').innerHTML, bub = $('#bub'), cork = $('#cork'), say = $('.say'), go = $('.go'), stage = $('.stage');
+      <div class="say" aria-live="polite">${intro()}</div><button class="go">פתיחת משימה</button>`;
+    const bottle = $('.bottle'), num = $('#num'), fizz = $('#fizz'), bub = $('#bub'), cork = $('#cork'), say = $('.say'), go = $('.go'), stage = $('.stage');
     bub.innerHTML = Array.from({ length: 22 }, () => `<circle r="${2 + Math.random() * 4}" cx="${22 + Math.random() * 106}"/>`).join('');
     const bubs = [...bub.children].map(c => [c, Math.random(), .15 + Math.random() * .3]);
     const reset = () => { stop(); on = false; num.textContent = secs; fizz.setAttribute('y', 400); bub.style.display = 'none'; bottle.style.transform = cork.style.transform = ''; cork.style.opacity = 1; };
     const end = win => {
       stop(); on = false; go.textContent = 'משימה נוספת'; go.disabled = false; bottle.style.transform = '';
-      if (win) { knock(660, .18, .2); bell = setTimeout(() => knock(880, .25, .2), 110); say.innerHTML = '<div>בזמן! הבקבוק ניצל<small>מתחלפים: עכשיו המשימה הבאה שלך</small></div>'; return; }
+      const t = now('bottle'); pass('bottle');
+      if (win) { knock(660, .18, .2); bell = setTimeout(() => knock(880, .25, .2), 110); say.innerHTML = `<div>בזמן! הבקבוק ניצל<small>מתחלפים: ${t ? `המשימה הבאה היא של ${t.other}` : 'עכשיו המשימה הבאה שלך'}</small></div>`; return; }
       knock(900, .06, .5); knock(90, .3, .5); buzz([60, 40, 120]); num.textContent = '!';
       const q = draw(lvl(data.cards).filter(c => c.type === 'truth' && !c.personalized));
-      say.innerHTML = '<div><small>הפקק עף! מי שלא הספיק עונה בכנות:</small><span></span></div>';
+      say.innerHTML = `<div><small>הפקק עף! ${t ? `תשובה כנה של ${t.me}` : 'מי שלא הספיק עונה בכנות'}:</small><span></span>${t ? `<small>המשימה הבאה היא של ${t.other}</small>` : ''}</div>`;
       say.querySelector('span').textContent = q ? text(q) : 'מה הדבר שהכי קשה לך להספיק בזמן?';
       stop = run(800, p => { cork.style.transform = `translate(${70 * p}px,${-260 * p + 180 * p * p}px) rotate(${620 * p}deg) scale(${1 + p * 5})`; cork.style.opacity = 1 - Math.max(0, p - .6) / .4; });
       if (!calm) for (let i = 0; i < 34; i++) {
@@ -377,6 +399,7 @@ const screens = {
     };
     const start = () => {
       reset(); const q = draw(playable(data.timer_missions)); say.textContent = q ? text(q) : NOTHING; say.classList.remove('wait'); if (!q) return;
+      const who = now('bottle'); if (who) { say.innerHTML = `<div><small>המשימה של ${who.me}</small><span></span></div>`; say.querySelector('span').textContent = text(q); }
       on = true; go.textContent = 'הספקתי!'; bub.style.display = ''; const total = secs; let shown = total, t0 = performance.now(), id;
       const f = t => {
         const s = Math.max(0, (t - t0) / 1000), p = Math.min(1, s / total), left = Math.ceil(total - s);
@@ -389,14 +412,15 @@ const screens = {
       id = requestAnimationFrame(f); stop = () => cancelAnimationFrame(id);
     };
     reset(); go.onclick = () => on ? end(true) : start();
-    $('.times').onclick = e => { const b = e.target.closest('button'); if (!b) return; secs = +b.dataset.s; for (const x of $('.times').children) x.setAttribute('aria-pressed', x === b); reset(); say.innerHTML = intro; say.classList.remove('wait'); go.textContent = 'פתיחת משימה'; };
+    $('.times').onclick = e => { const b = e.target.closest('button'); if (!b) return; secs = +b.dataset.s; for (const x of $('.times').children) x.setAttribute('aria-pressed', x === b); reset(); say.innerHTML = intro(); say.classList.remove('wait'); go.textContent = 'פתיחת משימה'; };
     leave = () => { stop(); clearTimeout(bell); };
   },
 
   slot() {
+    const first = now('slot');
     const N = 12, R = 32 / Math.tan(Math.PI / N), pools = [lvl(data.lotto.actions).map(x => x.text), lvl(data.lotto.parts).map(x => x.text)];
     const reel = `<div class="win"><div class="reel" style="transform:translateZ(${-R}px)">${Array.from({ length: N }, (_, i) => `<span style="transform:rotateX(${i * 360 / N}deg) translateZ(${R}px)"></span>`).join('')}</div></div>`;
-    main.innerHTML = head('slot') + `<div class="stage"><div class="slot"><div class="reels">${reel}${reel}</div><button class="lever" aria-label="משיכה בידית"><span class="arm"></span></button></div></div><div class="say" aria-live="polite"><div>מושכים בידית ורואים מה יצא<small>מי שמשך עושה את זה למי שמולו, 10 שניות. לא נעים? מושכים שוב.</small></div></div><button class="go">משיכה בידית</button>`;
+    main.innerHTML = head('slot') + `<div class="stage"><div class="slot"><div class="reels">${reel}${reel}</div><button class="lever" aria-label="משיכה בידית"><span class="arm"></span></button></div></div><div class="say" aria-live="polite">${first ? `<div>המשיכה של ${first.me}<small>${first.me} עושה את זה ל${first.other}, 10 שניות. לא נעים? מדלגים, והתור עובר.</small></div>` : '<div>מושכים בידית ורואים מה יצא<small>מי שמשך עושה את זה למי שמולו, 10 שניות. לא נעים? מושכים שוב.</small></div>'}</div><button class="go">משיכה בידית</button>`;
     const label = s => s.replace(/\s*ב?\.\.\.$/, '');
     const fill = (r, pool, at, win) => { const a = shuffle(pool); [...r.children].forEach((s, i) => { s.textContent = label(i === at ? win : a[i % a.length] || ''); }); };
     const reels = [...main.querySelectorAll('.reel')], arm = $('.arm'), lever = $('.lever'), go = $('.go'), say = $('.say'), at = [0, 0]; let busy = false, stops = [];
@@ -414,7 +438,7 @@ const screens = {
           r.style.transform = `translateZ(${-R}px) rotateX(${a}deg)`;
           if (!filled && p > .25) { filled = true; fill(r, pools[k], hit[k], won[k]); }   // new labels while it is a blur
           const t = Math.floor(a / 30); if (t !== tick) { tick = t; if (p > .35) knock(700, .02, .05); }
-        }, () => { knock(220, .1, .3); buzz(20); if (k) { say.innerHTML = '<div><span></span><small>עושים את זה למי שמולך, 10 שניות, ואז מתחלפים</small></div>'; say.querySelector('span').textContent = won[0].replace(/\.\.\.$/, '') + won[1]; say.classList.remove('wait'); busy = false; go.disabled = false; go.textContent = 'עוד סיבוב'; } }));
+        }, () => { knock(220, .1, .3); buzz(20); if (k) { const t = now('slot'); pass('slot'); say.innerHTML = `<div><span></span><small>${t ? `${t.me} עושה את זה ל${t.other}, 10 שניות<br>המשיכה הבאה של ${t.other}` : 'עושים את זה למי שמולך, 10 שניות, ואז מתחלפים'}</small></div>`; say.querySelector('span').textContent = won[0].replace(/\.\.\.$/, '') + won[1]; say.classList.remove('wait'); busy = false; go.disabled = false; go.textContent = 'עוד סיבוב'; } }));
       });
     };
     let y0 = null, d = 0, used = false;
@@ -427,17 +451,19 @@ const screens = {
   },
 
   pick() {
-    let current, queue = [], first = null, busy = false, same = 0, all = 0, timers = [], stop = () => {};
-    main.innerHTML = head('pick') + `<p id="turn" aria-live="polite" style="font-weight:700;font-size:19px;min-height:56px"></p><div class="stage"><div class="pair"><button class="tile"><span></span></button><button class="tile"><span></span></button></div></div><p id="score"></p><button class="go" hidden>לזוג הבא</button>`;
-    const more = $('.go'), tiles = [...main.querySelectorAll('.tile')], turn = $('#turn'), score = $('#score'), later = (f, ms) => timers.push(setTimeout(f, ms));
+    let current, first = null, busy = false, same = 0, all = 0, timers = [], stop = () => {};
+    // one game goes once over every pair: first the ones not seen yet, then the rest
+    const unseen = fresh(data.this_or_that), queue = [...shuffle(data.this_or_that.filter(x => !unseen.includes(x))), ...unseen];
+    main.innerHTML = head('pick') + `<p id="turn" aria-live="polite" style="font-weight:700;font-size:19px;min-height:56px"></p><div class="stage"><div class="pair"><button class="tile"><span></span></button><button class="tile"><span></span></button></div></div><p id="score"></p><div class="row"><button class="go" hidden>לזוג הבא</button><button class="ghost" id="end">סיום המשחק</button></div>`;
+    const more = $('.go'), tiles = [...main.querySelectorAll('.tile')], line = $('#turn'), score = $('#score'), later = (f, ms) => timers.push(setTimeout(f, ms));
+    let who = null;                                      // [picks first, picks second]
     const next = () => {
-      if (!queue.length) queue = fresh(data.this_or_that);
       const q = current = queue.pop(); first = null; busy = false; more.hidden = true;
-      if (!q) { turn.textContent = NOTHING; busy = true; return; }
+      if (!q) { line.textContent = NOTHING; busy = true; return; }
       const coming = queue.at(-1); if (coming) for (const u of [coming.img1, coming.img2]) if (u) new Image().src = u;
       tiles.forEach((t, i) => { t.style.transition = ''; t.style.transform = ''; t.style.opacity = 1; t.firstChild.textContent = q['opt' + (i + 1)];
         const u = q['img' + (i + 1)]; t.firstChild.style.backgroundImage = u ? `linear-gradient(#2b0a1266,#2b0a1266),url(${JSON.stringify(u)})` : ''; });
-      turn.textContent = 'בחירה ראשונה: לוחצים בלי להראות'; score.textContent = all ? `הסכמתם על ${same} מתוך ${all}` : 'בוחרים בנפרד, ובודקים אם הסכמתם';
+      who = names() && [names()[turn.pick], names()[1 - turn.pick]]; line.textContent = who ? `עכשיו התור של ${who[0]}: לוחצים בלי להראות` : 'בחירה ראשונה: לוחצים בלי להראות'; score.textContent = all ? `הסכמתם על ${same} מתוך ${all}` : 'בוחרים בנפרד, ובודקים אם הסכמתם';
     };
     const fall = t => { t.style.transition = 'none'; stop = run(750, p => { t.style.transform = `translateY(${p * p * 620}px) rotateX(${18 - 150 * p}deg) rotateZ(${26 * p}deg)`; t.style.opacity = 1 - Math.max(0, p - .7) / .3; }); };
     tiles.forEach((t, i) => t.onclick = () => {
@@ -445,15 +471,25 @@ const screens = {
       if (first === null) {
         first = i; busy = true;                           // both tiles dip, so the choice stays secret
         tiles.forEach(x => x.classList.add('press')); later(() => { tiles.forEach(x => x.classList.remove('press')); busy = false; }, 260);
-        turn.textContent = 'נבחר! מעבירים את הטלפון לבחירה שנייה'; return;
+        line.textContent = who ? `נבחר! עכשיו מעבירים את הטלפון ל${who[1]}` : 'נבחר! מעבירים את הטלפון לבחירה שנייה'; return;
       }
-      busy = true; all++; saw(current);
-      if (first === i) { same++; turn.textContent = `בול! שניכם בחרתם ${current['opt' + (i + 1)]}`; fall(tiles[1 - i]); t.style.transform = 'rotateX(0) translateZ(60px)'; later(() => knock(90, .25, .4), 560); buzz([20, 60, 40]); }
-      else { turn.textContent = `בחירה ראשונה: ${current['opt' + (first + 1)]}. בחירה שנייה: ${current['opt' + (i + 1)]}. לכל צד 10 שניות לשכנע!`; tiles[0].style.transform = 'rotateX(18deg) rotateZ(-5deg)'; tiles[1].style.transform = 'rotateX(18deg) rotateZ(5deg)'; }
+      busy = true; all++; saw(current); pass('pick');
+      if (first === i) { same++; line.textContent = `בול! שניכם בחרתם ${current['opt' + (i + 1)]}`; fall(tiles[1 - i]); t.style.transform = 'rotateX(0) translateZ(60px)'; later(() => knock(90, .25, .4), 560); buzz([20, 60, 40]); }
+      else { line.textContent = `${who ? who[0] : 'בחירה ראשונה'}: ${current['opt' + (first + 1)]}. ${who ? who[1] : 'בחירה שנייה'}: ${current['opt' + (i + 1)]}. לכל צד 10 שניות לשכנע!`; tiles[0].style.transform = 'rotateX(18deg) rotateZ(-5deg)'; tiles[1].style.transform = 'rotateX(18deg) rotateZ(5deg)'; }
       score.textContent = `הסכמתם על ${same} מתוך ${all}`; later(() => { more.hidden = false; }, 700);
+      if (!queue.length) { more.textContent = 'לתוצאה'; later(result, 4500); }   // time to read the last answer
     });
-    more.onclick = () => { stop(); next(); };
-    next(); leave = () => { stop(); timers.forEach(clearTimeout); };
+    const quiet = () => { stop(); timers.forEach(clearTimeout); };
+    // only pairs that both players answered are counted
+    const result = () => {
+      quiet(); const n = names(), pct = Math.round(same / all * 100);
+      main.innerHTML = head('pick') + `<div class="match">${all ? `<p>${n ? `ההתאמה של ${esc(n[0])} ו${esc(n[1])}` : 'ההתאמה שלכם'}</p><strong dir="ltr">${pct}%</strong><h3>הסכמתם על ${same} מתוך ${all}</h3>` : '<h3>עוד אין תוצאה</h3><p>כדי לראות את ההתאמה, שניכם צריכים לענות על שאלה אחת לפחות.</p>'}</div><div class="row"><button class="go">משחק חדש</button><button class="ghost" data-home>למסך הבית</button></div>`;
+      $('.go').onclick = () => { screens.pick(); scrollTo(0, 0); }; scrollTo(0, 0); $('.top h2').focus({ preventScroll: true });
+      if (all) { knock(660, .18, .2); buzz([20, 60, 40]); }
+    };
+    $('#end').onclick = result;
+    more.onclick = () => { if (!queue.length) return result(); stop(); next(); };
+    next(); leave = quiet;
   }
 };
 
@@ -500,6 +536,7 @@ async function awake() {
   try { if (want && (!lock || lock.released)) lock = await navigator.wakeLock?.request('screen'); else if (!want && lock) { lock.release(); lock = null; } } catch {}
 }
 document.addEventListener('visibilitychange', awake);
+addEventListener('scroll', () => main.classList.toggle('scrolled', scrollY > 2), { passive: true });
 
 // ── screens: each game is a #hash, so the phone's back button returns home ──
 let openGame = 'home', cameFromHome = false;
@@ -536,6 +573,6 @@ async function start() {
 start();
 }
 </script>
-<!-- increment_version.ps1 reads the version here --><div hidden><span id="app-version">2.1.2</span></div>
+<!-- increment_version.ps1 reads the version here --><div hidden><span id="app-version">2.16.0</span></div>
 </body>
 </html>
